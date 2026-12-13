@@ -1,0 +1,5 @@
+Source: https://github.com/codethejason/checkers
+Branch: master
+Folder: /
+Commit: 1612d4dbc1d44895d8ca7e3e77bfecba8cc7dab4
+License: GPL-2.0 (LICENSE)

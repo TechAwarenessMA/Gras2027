@@ -1,0 +1,5 @@
+Source: https://github.com/jeantimex/klotski
+Branch: gh-pages
+Folder: /
+Commit: 5a732cf9e5b673d0f274822c167b97a6ed198189
+License: MIT

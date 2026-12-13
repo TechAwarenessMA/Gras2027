@@ -1,0 +1,5 @@
+Source: https://github.com/Hextris/hextris
+Branch: gh-pages
+Folder: /
+Commit: 3f4847dc8fd7dab3d1c87e6324b9159d92fbd396
+License: GPL-3.0 (LICENSE.md)

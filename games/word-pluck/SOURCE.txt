@@ -1,0 +1,5 @@
+Source: https://github.com/knadh/wordpluck
+Branch: master
+Folder: /
+Commit: 3fc5e18ccd2aeb982cfb5d91eef2ac7f8f4a7aca
+License: MIT (LICENSE)

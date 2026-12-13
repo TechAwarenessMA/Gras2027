@@ -1,0 +1,5 @@
+Source: https://github.com/maettig/starship-sorades-13k
+Branch: master
+Folder: /
+Commit: 02acb39d4af5ee85246fadd6996380eb10d98034
+License: CC-BY-SA-3.0-DE (LICENSE)

@@ -1,0 +1,5 @@
+Source: https://github.com/copy/life
+Branch: master
+Folder: /
+Commit: 924c90afb529ad5d417f11d795bc1b400fff8d18
+License: BSD-2-Clause (LICENSE)

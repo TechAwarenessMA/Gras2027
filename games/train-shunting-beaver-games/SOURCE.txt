@@ -1,0 +1,5 @@
+Source: https://github.com/NeilFraser/beaver-games
+Branch: master
+Folder: /
+Commit: e22986ffd3ab3bc808d6bcaa6a2bd1faf092ba6e
+License: Apache-2.0 (LICENSE)

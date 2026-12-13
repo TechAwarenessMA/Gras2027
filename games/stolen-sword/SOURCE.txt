@@ -1,0 +1,5 @@
+Source: https://github.com/chiaogu/stolen-sword
+Branch: gh-pages
+Folder: /
+Commit: 6ec88c3540b214fa9cb28229f833b3b079cef6ef
+License: MIT

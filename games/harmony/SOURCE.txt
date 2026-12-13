@@ -1,0 +1,5 @@
+Source: https://github.com/mrdoob/harmony
+Branch: master
+Folder: /
+Commit: a891256a7c6296a215edc332121594a7cf9d4e49
+License: GPL-3.0 (LICENSE)

@@ -1,0 +1,5 @@
+Source: https://github.com/magwo/elevatorsaga
+Branch: master
+Folder: /
+Commit: e0c55bf8cf59243c32dc371b2cc7b2e3ec1664af
+License: MIT (LICENSE.txt)

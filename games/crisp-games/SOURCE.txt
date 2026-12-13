@@ -1,0 +1,4 @@
+Source: https://github.com/abagames/crisp-game-lib-11-games
+Branch: main
+Commit: 6fea4eefe2deaa42706051d96a04ec9e36104696
+License: MIT

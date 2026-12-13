@@ -1,0 +1,5 @@
+Source: https://github.com/hughsk/ludum-dare-27
+Branch: gh-pages
+Folder: /
+Commit: d224544979db88fef2731b826893efffefa6318b
+License: MIT (LICENSE.md)

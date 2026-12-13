@@ -1,0 +1,1898 @@
+{
+  "redirects": [
+    {
+      "source": "/tools.html",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/2048/index.html",
+      "destination": "/g/2048/",
+      "permanent": false
+    },
+    {
+      "source": "/2048",
+      "destination": "/g/2048/",
+      "permanent": false
+    },
+    {
+      "source": "/2048/",
+      "destination": "/g/2048/",
+      "permanent": false
+    },
+    {
+      "source": "/wordle/index.html",
+      "destination": "/g/wordle/",
+      "permanent": false
+    },
+    {
+      "source": "/wordle",
+      "destination": "/g/wordle/",
+      "permanent": false
+    },
+    {
+      "source": "/wordle/",
+      "destination": "/g/wordle/",
+      "permanent": false
+    },
+    {
+      "source": "/DogeMiner/index.html",
+      "destination": "/g/dogeminer/",
+      "permanent": false
+    },
+    {
+      "source": "/DogeMiner",
+      "destination": "/g/dogeminer/",
+      "permanent": false
+    },
+    {
+      "source": "/DogeMiner/",
+      "destination": "/g/dogeminer/",
+      "permanent": false
+    },
+    {
+      "source": "/slope/index.html",
+      "destination": "/g/slope/",
+      "permanent": false
+    },
+    {
+      "source": "/slope",
+      "destination": "/g/slope/",
+      "permanent": false
+    },
+    {
+      "source": "/slope/",
+      "destination": "/g/slope/",
+      "permanent": false
+    },
+    {
+      "source": "/survevio.html",
+      "destination": "/g/survev-io/",
+      "permanent": false
+    },
+    {
+      "source": "/bitlife/index.html",
+      "destination": "/g/bitlife/",
+      "permanent": false
+    },
+    {
+      "source": "/bitlife",
+      "destination": "/g/bitlife/",
+      "permanent": false
+    },
+    {
+      "source": "/bitlife/",
+      "destination": "/g/bitlife/",
+      "permanent": false
+    },
+    {
+      "source": "/snake/index.html",
+      "destination": "/g/snake/",
+      "permanent": false
+    },
+    {
+      "source": "/snake",
+      "destination": "/g/snake/",
+      "permanent": false
+    },
+    {
+      "source": "/snake/",
+      "destination": "/g/snake/",
+      "permanent": false
+    },
+    {
+      "source": "/retro-bowl/index.html",
+      "destination": "/g/retro-bowl/",
+      "permanent": false
+    },
+    {
+      "source": "/retro-bowl",
+      "destination": "/g/retro-bowl/",
+      "permanent": false
+    },
+    {
+      "source": "/retro-bowl/",
+      "destination": "/g/retro-bowl/",
+      "permanent": false
+    },
+    {
+      "source": "/cell/index.html",
+      "destination": "/g/cell-machine/",
+      "permanent": false
+    },
+    {
+      "source": "/cell",
+      "destination": "/g/cell-machine/",
+      "permanent": false
+    },
+    {
+      "source": "/cell/",
+      "destination": "/g/cell-machine/",
+      "permanent": false
+    },
+    {
+      "source": "/cookieclicker/index.html",
+      "destination": "/g/cookie-clicker/",
+      "permanent": false
+    },
+    {
+      "source": "/cookieclicker",
+      "destination": "/g/cookie-clicker/",
+      "permanent": false
+    },
+    {
+      "source": "/cookieclicker/",
+      "destination": "/g/cookie-clicker/",
+      "permanent": false
+    },
+    {
+      "source": "/Subway2/index.html",
+      "destination": "/g/subway-surfers/",
+      "permanent": false
+    },
+    {
+      "source": "/Subway2",
+      "destination": "/g/subway-surfers/",
+      "permanent": false
+    },
+    {
+      "source": "/Subway2/",
+      "destination": "/g/subway-surfers/",
+      "permanent": false
+    },
+    {
+      "source": "/touch/index.html",
+      "destination": "/g/touch/",
+      "permanent": false
+    },
+    {
+      "source": "/touch",
+      "destination": "/g/touch/",
+      "permanent": false
+    },
+    {
+      "source": "/touch/",
+      "destination": "/g/touch/",
+      "permanent": false
+    },
+    {
+      "source": "/tunnelrush/index.html",
+      "destination": "/g/tunnel-rush/",
+      "permanent": false
+    },
+    {
+      "source": "/tunnelrush",
+      "destination": "/g/tunnel-rush/",
+      "permanent": false
+    },
+    {
+      "source": "/tunnelrush/",
+      "destination": "/g/tunnel-rush/",
+      "permanent": false
+    },
+    {
+      "source": "/tetris/index.html",
+      "destination": "/g/tetris/",
+      "permanent": false
+    },
+    {
+      "source": "/tetris",
+      "destination": "/g/tetris/",
+      "permanent": false
+    },
+    {
+      "source": "/tetris/",
+      "destination": "/g/tetris/",
+      "permanent": false
+    },
+    {
+      "source": "/happy/index.html",
+      "destination": "/g/happy-wheels/",
+      "permanent": false
+    },
+    {
+      "source": "/happy",
+      "destination": "/g/happy-wheels/",
+      "permanent": false
+    },
+    {
+      "source": "/happy/",
+      "destination": "/g/happy-wheels/",
+      "permanent": false
+    },
+    {
+      "source": "/robogo/index.html",
+      "destination": "/g/robogo/",
+      "permanent": false
+    },
+    {
+      "source": "/robogo",
+      "destination": "/g/robogo/",
+      "permanent": false
+    },
+    {
+      "source": "/robogo/",
+      "destination": "/g/robogo/",
+      "permanent": false
+    },
+    {
+      "source": "/soccer-random/index.html",
+      "destination": "/g/soccer-random/",
+      "permanent": false
+    },
+    {
+      "source": "/soccer-random",
+      "destination": "/g/soccer-random/",
+      "permanent": false
+    },
+    {
+      "source": "/soccer-random/",
+      "destination": "/g/soccer-random/",
+      "permanent": false
+    },
+    {
+      "source": "/portaboy/index.html",
+      "destination": "/g/portaboy/",
+      "permanent": false
+    },
+    {
+      "source": "/portaboy",
+      "destination": "/g/portaboy/",
+      "permanent": false
+    },
+    {
+      "source": "/portaboy/",
+      "destination": "/g/portaboy/",
+      "permanent": false
+    },
+    {
+      "source": "/sword/index.html",
+      "destination": "/g/sword/",
+      "permanent": false
+    },
+    {
+      "source": "/sword",
+      "destination": "/g/sword/",
+      "permanent": false
+    },
+    {
+      "source": "/sword/",
+      "destination": "/g/sword/",
+      "permanent": false
+    },
+    {
+      "source": "/fruitninja/index.html",
+      "destination": "/g/fruit-ninja/",
+      "permanent": false
+    },
+    {
+      "source": "/fruitninja",
+      "destination": "/g/fruit-ninja/",
+      "permanent": false
+    },
+    {
+      "source": "/fruitninja/",
+      "destination": "/g/fruit-ninja/",
+      "permanent": false
+    },
+    {
+      "source": "/crossy/index.html",
+      "destination": "/g/crossy-road/",
+      "permanent": false
+    },
+    {
+      "source": "/crossy",
+      "destination": "/g/crossy-road/",
+      "permanent": false
+    },
+    {
+      "source": "/crossy/",
+      "destination": "/g/crossy-road/",
+      "permanent": false
+    },
+    {
+      "source": "/jetpackjoyride/index.html",
+      "destination": "/g/jetpack-joyride/",
+      "permanent": false
+    },
+    {
+      "source": "/jetpackjoyride",
+      "destination": "/g/jetpack-joyride/",
+      "permanent": false
+    },
+    {
+      "source": "/jetpackjoyride/",
+      "destination": "/g/jetpack-joyride/",
+      "permanent": false
+    },
+    {
+      "source": "/breaklock/index.html",
+      "destination": "/g/breaklock/",
+      "permanent": false
+    },
+    {
+      "source": "/breaklock",
+      "destination": "/g/breaklock/",
+      "permanent": false
+    },
+    {
+      "source": "/breaklock/",
+      "destination": "/g/breaklock/",
+      "permanent": false
+    },
+    {
+      "source": "/bison/index.html",
+      "destination": "/g/bison/",
+      "permanent": false
+    },
+    {
+      "source": "/bison",
+      "destination": "/g/bison/",
+      "permanent": false
+    },
+    {
+      "source": "/bison/",
+      "destination": "/g/bison/",
+      "permanent": false
+    },
+    {
+      "source": "/doodle/index.html",
+      "destination": "/g/doodle-jump/",
+      "permanent": false
+    },
+    {
+      "source": "/doodle",
+      "destination": "/g/doodle-jump/",
+      "permanent": false
+    },
+    {
+      "source": "/doodle/",
+      "destination": "/g/doodle-jump/",
+      "permanent": false
+    },
+    {
+      "source": "/adcap/index.html",
+      "destination": "/g/adventure-capitalist/",
+      "permanent": false
+    },
+    {
+      "source": "/adcap",
+      "destination": "/g/adventure-capitalist/",
+      "permanent": false
+    },
+    {
+      "source": "/adcap/",
+      "destination": "/g/adventure-capitalist/",
+      "permanent": false
+    },
+    {
+      "source": "/assessment/index.html",
+      "destination": "/g/assessment/",
+      "permanent": false
+    },
+    {
+      "source": "/assessment",
+      "destination": "/g/assessment/",
+      "permanent": false
+    },
+    {
+      "source": "/assessment/",
+      "destination": "/g/assessment/",
+      "permanent": false
+    },
+    {
+      "source": "/boxing-physics2/index.html",
+      "destination": "/g/boxing-physics-2/",
+      "permanent": false
+    },
+    {
+      "source": "/boxing-physics2",
+      "destination": "/g/boxing-physics-2/",
+      "permanent": false
+    },
+    {
+      "source": "/boxing-physics2/",
+      "destination": "/g/boxing-physics-2/",
+      "permanent": false
+    },
+    {
+      "source": "/burger/index.html",
+      "destination": "/g/burger/",
+      "permanent": false
+    },
+    {
+      "source": "/burger",
+      "destination": "/g/burger/",
+      "permanent": false
+    },
+    {
+      "source": "/burger/",
+      "destination": "/g/burger/",
+      "permanent": false
+    },
+    {
+      "source": "/chrome-dino/index.html",
+      "destination": "/g/chrome-dino/",
+      "permanent": false
+    },
+    {
+      "source": "/chrome-dino",
+      "destination": "/g/chrome-dino/",
+      "permanent": false
+    },
+    {
+      "source": "/chrome-dino/",
+      "destination": "/g/chrome-dino/",
+      "permanent": false
+    },
+    {
+      "source": "/dreader/index.html",
+      "destination": "/g/dreader/",
+      "permanent": false
+    },
+    {
+      "source": "/dreader",
+      "destination": "/g/dreader/",
+      "permanent": false
+    },
+    {
+      "source": "/dreader/",
+      "destination": "/g/dreader/",
+      "permanent": false
+    },
+    {
+      "source": "/exhibit/index.html",
+      "destination": "/g/exhibit/",
+      "permanent": false
+    },
+    {
+      "source": "/exhibit",
+      "destination": "/g/exhibit/",
+      "permanent": false
+    },
+    {
+      "source": "/exhibit/",
+      "destination": "/g/exhibit/",
+      "permanent": false
+    },
+    {
+      "source": "/freezeria/index.html",
+      "destination": "/g/papas-freezeria/",
+      "permanent": false
+    },
+    {
+      "source": "/freezeria",
+      "destination": "/g/papas-freezeria/",
+      "permanent": false
+    },
+    {
+      "source": "/freezeria/",
+      "destination": "/g/papas-freezeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas/papas-freezeria.html",
+      "destination": "/g/papas-freezeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/papas-freezeria.html",
+      "destination": "/g/papas-freezeria/",
+      "permanent": false
+    },
+    {
+      "source": "/friendlyfire/index.html",
+      "destination": "/g/friendly-fire/",
+      "permanent": false
+    },
+    {
+      "source": "/friendlyfire",
+      "destination": "/g/friendly-fire/",
+      "permanent": false
+    },
+    {
+      "source": "/friendlyfire/",
+      "destination": "/g/friendly-fire/",
+      "permanent": false
+    },
+    {
+      "source": "/greybox/index.html",
+      "destination": "/g/greybox/",
+      "permanent": false
+    },
+    {
+      "source": "/greybox",
+      "destination": "/g/greybox/",
+      "permanent": false
+    },
+    {
+      "source": "/greybox/",
+      "destination": "/g/greybox/",
+      "permanent": false
+    },
+    {
+      "source": "/slither.io-clone-master/slither-container.html",
+      "destination": "/g/slither/",
+      "permanent": false
+    },
+    {
+      "source": "/Mario.Run-master/index.html",
+      "destination": "/g/mario-run/",
+      "permanent": false
+    },
+    {
+      "source": "/Mario.Run-master",
+      "destination": "/g/mario-run/",
+      "permanent": false
+    },
+    {
+      "source": "/Mario.Run-master/",
+      "destination": "/g/mario-run/",
+      "permanent": false
+    },
+    {
+      "source": "/Hill-master/index.html",
+      "destination": "/g/hill-climb/",
+      "permanent": false
+    },
+    {
+      "source": "/Hill-master",
+      "destination": "/g/hill-climb/",
+      "permanent": false
+    },
+    {
+      "source": "/Hill-master/",
+      "destination": "/g/hill-climb/",
+      "permanent": false
+    },
+    {
+      "source": "/suika-game-main-2/index.html",
+      "destination": "/g/suika-game/",
+      "permanent": false
+    },
+    {
+      "source": "/suika-game-main-2",
+      "destination": "/g/suika-game/",
+      "permanent": false
+    },
+    {
+      "source": "/suika-game-main-2/",
+      "destination": "/g/suika-game/",
+      "permanent": false
+    },
+    {
+      "source": "/infinite-cars-main/index.html",
+      "destination": "/g/infinite-cars/",
+      "permanent": false
+    },
+    {
+      "source": "/infinite-cars-main",
+      "destination": "/g/infinite-cars/",
+      "permanent": false
+    },
+    {
+      "source": "/infinite-cars-main/",
+      "destination": "/g/infinite-cars/",
+      "permanent": false
+    },
+    {
+      "source": "/Super-Mario-Bros-master/index.html",
+      "destination": "/g/super-mario-bros/",
+      "permanent": false
+    },
+    {
+      "source": "/Super-Mario-Bros-master",
+      "destination": "/g/super-mario-bros/",
+      "permanent": false
+    },
+    {
+      "source": "/Super-Mario-Bros-master/",
+      "destination": "/g/super-mario-bros/",
+      "permanent": false
+    },
+    {
+      "source": "/CutTheRope-master/index.html",
+      "destination": "/g/cut-the-rope/",
+      "permanent": false
+    },
+    {
+      "source": "/CutTheRope-master",
+      "destination": "/g/cut-the-rope/",
+      "permanent": false
+    },
+    {
+      "source": "/CutTheRope-master/",
+      "destination": "/g/cut-the-rope/",
+      "permanent": false
+    },
+    {
+      "source": "/highway/index.html",
+      "destination": "/g/highway-traffic/",
+      "permanent": false
+    },
+    {
+      "source": "/highway",
+      "destination": "/g/highway-traffic/",
+      "permanent": false
+    },
+    {
+      "source": "/highway/",
+      "destination": "/g/highway-traffic/",
+      "permanent": false
+    },
+    {
+      "source": "/Snow-Rider/index.html",
+      "destination": "/g/snow-rider-3d/",
+      "permanent": false
+    },
+    {
+      "source": "/Snow-Rider",
+      "destination": "/g/snow-rider-3d/",
+      "permanent": false
+    },
+    {
+      "source": "/Snow-Rider/",
+      "destination": "/g/snow-rider-3d/",
+      "permanent": false
+    },
+    {
+      "source": "/fireboy_watergirl/index.html",
+      "destination": "/g/fireboy-and-watergirl/",
+      "permanent": false
+    },
+    {
+      "source": "/fireboy_watergirl",
+      "destination": "/g/fireboy-and-watergirl/",
+      "permanent": false
+    },
+    {
+      "source": "/fireboy_watergirl/",
+      "destination": "/g/fireboy-and-watergirl/",
+      "permanent": false
+    },
+    {
+      "source": "/lose95/index.html",
+      "destination": "/g/lose-95/",
+      "permanent": false
+    },
+    {
+      "source": "/lose95",
+      "destination": "/g/lose-95/",
+      "permanent": false
+    },
+    {
+      "source": "/lose95/",
+      "destination": "/g/lose-95/",
+      "permanent": false
+    },
+    {
+      "source": "/getaway-shootout/index.html",
+      "destination": "/g/getaway-shootout/",
+      "permanent": false
+    },
+    {
+      "source": "/getaway-shootout",
+      "destination": "/g/getaway-shootout/",
+      "permanent": false
+    },
+    {
+      "source": "/getaway-shootout/",
+      "destination": "/g/getaway-shootout/",
+      "permanent": false
+    },
+    {
+      "source": "/monkey/index.html",
+      "destination": "/g/monkey-mart/",
+      "permanent": false
+    },
+    {
+      "source": "/monkey",
+      "destination": "/g/monkey-mart/",
+      "permanent": false
+    },
+    {
+      "source": "/monkey/",
+      "destination": "/g/monkey-mart/",
+      "permanent": false
+    },
+    {
+      "source": "/yohoho/index.html",
+      "destination": "/g/yohoho-io/",
+      "permanent": false
+    },
+    {
+      "source": "/yohoho",
+      "destination": "/g/yohoho-io/",
+      "permanent": false
+    },
+    {
+      "source": "/yohoho/",
+      "destination": "/g/yohoho-io/",
+      "permanent": false
+    },
+    {
+      "source": "/worlds-hardest-game-2/index.html",
+      "destination": "/g/worlds-hardest-game-2/",
+      "permanent": false
+    },
+    {
+      "source": "/worlds-hardest-game-2",
+      "destination": "/g/worlds-hardest-game-2/",
+      "permanent": false
+    },
+    {
+      "source": "/worlds-hardest-game-2/",
+      "destination": "/g/worlds-hardest-game-2/",
+      "permanent": false
+    },
+    {
+      "source": "/Missiles/index.html",
+      "destination": "/g/missiles/",
+      "permanent": false
+    },
+    {
+      "source": "/Missiles",
+      "destination": "/g/missiles/",
+      "permanent": false
+    },
+    {
+      "source": "/Missiles/",
+      "destination": "/g/missiles/",
+      "permanent": false
+    },
+    {
+      "source": "/DriveMad/index.html",
+      "destination": "/g/drive-mad/",
+      "permanent": false
+    },
+    {
+      "source": "/DriveMad",
+      "destination": "/g/drive-mad/",
+      "permanent": false
+    },
+    {
+      "source": "/DriveMad/",
+      "destination": "/g/drive-mad/",
+      "permanent": false
+    },
+    {
+      "source": "/BallisticChickens/index.html",
+      "destination": "/g/ballistic-chickens/",
+      "permanent": false
+    },
+    {
+      "source": "/BallisticChickens",
+      "destination": "/g/ballistic-chickens/",
+      "permanent": false
+    },
+    {
+      "source": "/BallisticChickens/",
+      "destination": "/g/ballistic-chickens/",
+      "permanent": false
+    },
+    {
+      "source": "/sticky-road/index.html",
+      "destination": "/g/sticky-road/",
+      "permanent": false
+    },
+    {
+      "source": "/sticky-road",
+      "destination": "/g/sticky-road/",
+      "permanent": false
+    },
+    {
+      "source": "/sticky-road/",
+      "destination": "/g/sticky-road/",
+      "permanent": false
+    },
+    {
+      "source": "/Fireboy-and-Watergirl-main/index.html",
+      "destination": "/g/fireboy-and-watergirl-2/",
+      "permanent": false
+    },
+    {
+      "source": "/Fireboy-and-Watergirl-main",
+      "destination": "/g/fireboy-and-watergirl-2/",
+      "permanent": false
+    },
+    {
+      "source": "/Fireboy-and-Watergirl-main/",
+      "destination": "/g/fireboy-and-watergirl-2/",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/papas_pizzeria.html",
+      "destination": "/g/papas-pizzeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas/papas_pizzeria.html",
+      "destination": "/g/papas-pizzeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/papas-bakeria.html",
+      "destination": "/g/papas-bakeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas/papas-bakeria.html",
+      "destination": "/g/papas-bakeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/papas-burgeria.html",
+      "destination": "/g/papas-burgeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas/papas-burgeria.html",
+      "destination": "/g/papas-burgeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/papas-cheeseria.html",
+      "destination": "/g/papas-cheeseria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas/papas-cheeseria.html",
+      "destination": "/g/papas-cheeseria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/papas-cupcakeria.html",
+      "destination": "/g/papas-cupcakeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas/papas-cupcakeria.html",
+      "destination": "/g/papas-cupcakeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/papas-donuteria.html",
+      "destination": "/g/papas-donuteria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas/papas-donuteria.html",
+      "destination": "/g/papas-donuteria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/papas-hot-doggeria.html",
+      "destination": "/g/papas-hot-doggeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas/papas-hot-doggeria.html",
+      "destination": "/g/papas-hot-doggeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/papas-pastaria.html",
+      "destination": "/g/papas-pastaria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas/papas-pastaria.html",
+      "destination": "/g/papas-pastaria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/papas-sushiria.html",
+      "destination": "/g/papas-sushiria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas/papas-sushiria.html",
+      "destination": "/g/papas-sushiria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/papas-taco-mia.html",
+      "destination": "/g/papas-taco-mia/",
+      "permanent": false
+    },
+    {
+      "source": "/papas/papas-taco-mia.html",
+      "destination": "/g/papas-taco-mia/",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/papas-wingeria.html",
+      "destination": "/g/papas-wingeria/",
+      "permanent": false
+    },
+    {
+      "source": "/papas/papas-wingeria.html",
+      "destination": "/g/papas-wingeria/",
+      "permanent": false
+    },
+    {
+      "source": "/maze.html",
+      "destination": "/g/maze/",
+      "permanent": false
+    },
+    {
+      "source": "/pokemon/index.html",
+      "destination": "/g/pokemon/",
+      "permanent": false
+    },
+    {
+      "source": "/pokemon",
+      "destination": "/g/pokemon/",
+      "permanent": false
+    },
+    {
+      "source": "/pokemon/",
+      "destination": "/g/pokemon/",
+      "permanent": false
+    },
+    {
+      "source": "/brick-breaker.html",
+      "destination": "/g/brick-breaker/",
+      "permanent": false
+    },
+    {
+      "source": "/Connect%20the%20Pipes.html",
+      "destination": "/g/connect-the-pipes/",
+      "permanent": false
+    },
+    {
+      "source": "/HTML%20Tower%20Defence.html",
+      "destination": "/g/tower-defence/",
+      "permanent": false
+    },
+    {
+      "source": "/mini_car_game.html",
+      "destination": "/g/mini-car-game/",
+      "permanent": false
+    },
+    {
+      "source": "/tic-tac-toe.html",
+      "destination": "/g/tic-tac-toe/",
+      "permanent": false
+    },
+    {
+      "source": "/Snakegame.html",
+      "destination": "/g/snake-classic/",
+      "permanent": false
+    },
+    {
+      "source": "/audio-game/index.htm",
+      "destination": "/g/audio-game/",
+      "permanent": false
+    },
+    {
+      "source": "/audio-game",
+      "destination": "/g/audio-game/",
+      "permanent": false
+    },
+    {
+      "source": "/audio-game/",
+      "destination": "/g/audio-game/",
+      "permanent": false
+    },
+    {
+      "source": "/ball-shooting/index.html",
+      "destination": "/g/ball-shooting/",
+      "permanent": false
+    },
+    {
+      "source": "/ball-shooting",
+      "destination": "/g/ball-shooting/",
+      "permanent": false
+    },
+    {
+      "source": "/ball-shooting/",
+      "destination": "/g/ball-shooting/",
+      "permanent": false
+    },
+    {
+      "source": "/box2d-car-game/index.htm",
+      "destination": "/g/box2d-car/",
+      "permanent": false
+    },
+    {
+      "source": "/box2d-car-game",
+      "destination": "/g/box2d-car/",
+      "permanent": false
+    },
+    {
+      "source": "/box2d-car-game/",
+      "destination": "/g/box2d-car/",
+      "permanent": false
+    },
+    {
+      "source": "/canvas-untangle-game/index.html",
+      "destination": "/g/untangle/",
+      "permanent": false
+    },
+    {
+      "source": "/canvas-untangle-game",
+      "destination": "/g/untangle/",
+      "permanent": false
+    },
+    {
+      "source": "/canvas-untangle-game/",
+      "destination": "/g/untangle/",
+      "permanent": false
+    },
+    {
+      "source": "/count-99/index.html",
+      "destination": "/g/count-99/",
+      "permanent": false
+    },
+    {
+      "source": "/count-99",
+      "destination": "/g/count-99/",
+      "permanent": false
+    },
+    {
+      "source": "/count-99/",
+      "destination": "/g/count-99/",
+      "permanent": false
+    },
+    {
+      "source": "/css3-matching-game/index.html",
+      "destination": "/g/matching-game/",
+      "permanent": false
+    },
+    {
+      "source": "/css3-matching-game",
+      "destination": "/g/matching-game/",
+      "permanent": false
+    },
+    {
+      "source": "/css3-matching-game/",
+      "destination": "/g/matching-game/",
+      "permanent": false
+    },
+    {
+      "source": "/multiply-defense/index.html",
+      "destination": "/g/multiply-defense/",
+      "permanent": false
+    },
+    {
+      "source": "/multiply-defense",
+      "destination": "/g/multiply-defense/",
+      "permanent": false
+    },
+    {
+      "source": "/multiply-defense/",
+      "destination": "/g/multiply-defense/",
+      "permanent": false
+    },
+    {
+      "source": "/pingpoing/index.html",
+      "destination": "/g/ping-pong/",
+      "permanent": false
+    },
+    {
+      "source": "/pingpoing",
+      "destination": "/g/ping-pong/",
+      "permanent": false
+    },
+    {
+      "source": "/pingpoing/",
+      "destination": "/g/ping-pong/",
+      "permanent": false
+    },
+    {
+      "source": "/rush/index.html",
+      "destination": "/g/rush/",
+      "permanent": false
+    },
+    {
+      "source": "/rush",
+      "destination": "/g/rush/",
+      "permanent": false
+    },
+    {
+      "source": "/rush/",
+      "destination": "/g/rush/",
+      "permanent": false
+    },
+    {
+      "source": "/wbwwb/index.html",
+      "destination": "/g/we-become-what-we-behold/",
+      "permanent": false
+    },
+    {
+      "source": "/wbwwb",
+      "destination": "/g/we-become-what-we-behold/",
+      "permanent": false
+    },
+    {
+      "source": "/wbwwb/",
+      "destination": "/g/we-become-what-we-behold/",
+      "permanent": false
+    },
+    {
+      "source": "/xx142-b2exe/index.html",
+      "destination": "/g/xx142-b2-exe/",
+      "permanent": false
+    },
+    {
+      "source": "/xx142-b2exe",
+      "destination": "/g/xx142-b2-exe/",
+      "permanent": false
+    },
+    {
+      "source": "/xx142-b2exe/",
+      "destination": "/g/xx142-b2-exe/",
+      "permanent": false
+    },
+    {
+      "source": "/sketchbook/index.html",
+      "destination": "/g/sketchbook/",
+      "permanent": false
+    },
+    {
+      "source": "/sketchbook",
+      "destination": "/g/sketchbook/",
+      "permanent": false
+    },
+    {
+      "source": "/sketchbook/",
+      "destination": "/g/sketchbook/",
+      "permanent": false
+    },
+    {
+      "source": "/drift",
+      "destination": "/g/hexgl/",
+      "permanent": false
+    },
+    {
+      "source": "/drift/:path*",
+      "destination": "/g/hexgl/",
+      "permanent": false
+    },
+    {
+      "source": "/BlumgiMagicBall",
+      "destination": "/g/mini-golf/",
+      "permanent": false
+    },
+    {
+      "source": "/BlumgiMagicBall/:path*",
+      "destination": "/g/mini-golf/",
+      "permanent": false
+    },
+    {
+      "source": "/HeadSoccer2022",
+      "destination": "/g/air-hockey-webgl/",
+      "permanent": false
+    },
+    {
+      "source": "/HeadSoccer2022/:path*",
+      "destination": "/g/air-hockey-webgl/",
+      "permanent": false
+    },
+    {
+      "source": "/stickduel",
+      "destination": "/g/the-last-spartan/",
+      "permanent": false
+    },
+    {
+      "source": "/stickduel/:path*",
+      "destination": "/g/the-last-spartan/",
+      "permanent": false
+    },
+    {
+      "source": "/basketball-legends",
+      "destination": "/g/free-throw/",
+      "permanent": false
+    },
+    {
+      "source": "/basketball-legends/:path*",
+      "destination": "/g/free-throw/",
+      "permanent": false
+    },
+    {
+      "source": "/basketball-stars",
+      "destination": "/g/free-throw/",
+      "permanent": false
+    },
+    {
+      "source": "/basketball-stars/:path*",
+      "destination": "/g/free-throw/",
+      "permanent": false
+    },
+    {
+      "source": "/doodlegod",
+      "destination": "/g/loopy/",
+      "permanent": false
+    },
+    {
+      "source": "/doodlegod/:path*",
+      "destination": "/g/loopy/",
+      "permanent": false
+    },
+    {
+      "source": "/Road-master",
+      "destination": "/g/hue-jumper/",
+      "permanent": false
+    },
+    {
+      "source": "/Road-master/:path*",
+      "destination": "/g/hue-jumper/",
+      "permanent": false
+    },
+    {
+      "source": "/teritorial",
+      "destination": "/g/elematter/",
+      "permanent": false
+    },
+    {
+      "source": "/teritorial/:path*",
+      "destination": "/g/elematter/",
+      "permanent": false
+    },
+    {
+      "source": "/Stickmanhook",
+      "destination": "/g/pin-climb/",
+      "permanent": false
+    },
+    {
+      "source": "/Stickmanhook/:path*",
+      "destination": "/g/pin-climb/",
+      "permanent": false
+    },
+    {
+      "source": "/aquapark-slides",
+      "destination": "/g/speedway/",
+      "permanent": false
+    },
+    {
+      "source": "/aquapark-slides/:path*",
+      "destination": "/g/speedway/",
+      "permanent": false
+    },
+    {
+      "source": "/subway-surfers",
+      "destination": "/g/subway-surfers/",
+      "permanent": false
+    },
+    {
+      "source": "/subway-surfers/:path*",
+      "destination": "/g/subway-surfers/",
+      "permanent": false
+    },
+    {
+      "source": "/mario",
+      "destination": "/g/space-huggers/",
+      "permanent": false
+    },
+    {
+      "source": "/mario/:path*",
+      "destination": "/g/space-huggers/",
+      "permanent": false
+    },
+    {
+      "source": "/baldi",
+      "destination": "/g/logout/",
+      "permanent": false
+    },
+    {
+      "source": "/baldi/:path*",
+      "destination": "/g/logout/",
+      "permanent": false
+    },
+    {
+      "source": "/Dogeminer2",
+      "destination": "/g/particle-clicker/",
+      "permanent": false
+    },
+    {
+      "source": "/Dogeminer2/:path*",
+      "destination": "/g/particle-clicker/",
+      "permanent": false
+    },
+    {
+      "source": "/paper.io",
+      "destination": "/g/coil/",
+      "permanent": false
+    },
+    {
+      "source": "/paper.io/:path*",
+      "destination": "/g/coil/",
+      "permanent": false
+    },
+    {
+      "source": "/knifehit",
+      "destination": "/g/tower-building/",
+      "permanent": false
+    },
+    {
+      "source": "/knifehit/:path*",
+      "destination": "/g/tower-building/",
+      "permanent": false
+    },
+    {
+      "source": "/Agar.io-master",
+      "destination": "/g/robo-rescue/",
+      "permanent": false
+    },
+    {
+      "source": "/Agar.io-master/:path*",
+      "destination": "/g/robo-rescue/",
+      "permanent": false
+    },
+    {
+      "source": "/2048/:path*",
+      "destination": "/games/2048/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/wordle/:path*",
+      "destination": "/games/wordle/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/DogeMiner/:path*",
+      "destination": "/games/dogeminer/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/slope/:path*",
+      "destination": "/games/slope/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/bitlife/:path*",
+      "destination": "/games/bitlife/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/snake/:path*",
+      "destination": "/games/snake/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/retro-bowl/:path*",
+      "destination": "/games/retro-bowl/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/cell/:path*",
+      "destination": "/games/cell-machine/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/cookieclicker/:path*",
+      "destination": "/games/cookie-clicker/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/Subway2/:path*",
+      "destination": "/games/subway-surfers/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/touch/:path*",
+      "destination": "/games/touch/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/tunnelrush/:path*",
+      "destination": "/games/tunnel-rush/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/tetris/:path*",
+      "destination": "/games/tetris/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/happy/:path*",
+      "destination": "/games/happy-wheels/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/robogo/:path*",
+      "destination": "/games/robogo/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/soccer-random/:path*",
+      "destination": "/games/soccer-random/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/portaboy/:path*",
+      "destination": "/games/portaboy/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/sword/:path*",
+      "destination": "/games/sword/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/fruitninja/:path*",
+      "destination": "/games/fruit-ninja/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/crossy/:path*",
+      "destination": "/games/crossy-road/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/jetpackjoyride/:path*",
+      "destination": "/games/jetpack-joyride/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/breaklock/:path*",
+      "destination": "/games/breaklock/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/bison/:path*",
+      "destination": "/games/bison/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/doodle/:path*",
+      "destination": "/games/doodle-jump/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/adcap/:path*",
+      "destination": "/games/adventure-capitalist/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/assessment/:path*",
+      "destination": "/games/assessment/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/boxing-physics2/:path*",
+      "destination": "/games/boxing-physics-2/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/burger/:path*",
+      "destination": "/games/burger/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/chrome-dino/:path*",
+      "destination": "/games/chrome-dino/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/dreader/:path*",
+      "destination": "/games/dreader/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/exhibit/:path*",
+      "destination": "/games/exhibit/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/freezeria/:path*",
+      "destination": "/games/papas-freezeria/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/friendlyfire/:path*",
+      "destination": "/games/friendly-fire/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/greybox/:path*",
+      "destination": "/games/greybox/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/slither.io-clone-master/:path*",
+      "destination": "/games/slither/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/Mario.Run-master/:path*",
+      "destination": "/games/mario-run/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/Hill-master/:path*",
+      "destination": "/games/hill-climb/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/suika-game-main-2/:path*",
+      "destination": "/games/suika-game/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/infinite-cars-main/:path*",
+      "destination": "/games/infinite-cars/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/Super-Mario-Bros-master/:path*",
+      "destination": "/games/super-mario-bros/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/CutTheRope-master/:path*",
+      "destination": "/games/cut-the-rope/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/highway/:path*",
+      "destination": "/games/highway-traffic/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/Snow-Rider/:path*",
+      "destination": "/games/snow-rider-3d/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/fireboy_watergirl/:path*",
+      "destination": "/games/fireboy-and-watergirl/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/lose95/:path*",
+      "destination": "/games/lose-95/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/getaway-shootout/:path*",
+      "destination": "/games/getaway-shootout/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/monkey/:path*",
+      "destination": "/games/monkey-mart/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/yohoho/:path*",
+      "destination": "/games/yohoho-io/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/worlds-hardest-game-2/:path*",
+      "destination": "/games/worlds-hardest-game-2/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/Missiles/:path*",
+      "destination": "/games/missiles/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/DriveMad/:path*",
+      "destination": "/games/drive-mad/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/BallisticChickens/:path*",
+      "destination": "/games/ballistic-chickens/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/sticky-road/:path*",
+      "destination": "/games/sticky-road/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/Fireboy-and-Watergirl-main/:path*",
+      "destination": "/games/fireboy-and-watergirl-2/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/pizzeria/:path*",
+      "destination": "/games/papas-pizzeria/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/papasb/:path*",
+      "destination": "/games/papas-burgeria/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/hotdoggeria/:path*",
+      "destination": "/games/papas-hot-doggeria/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/tacomia/:path*",
+      "destination": "/games/papas-taco-mia/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/pokemon/:path*",
+      "destination": "/games/pokemon/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/audio-game/:path*",
+      "destination": "/games/audio-game/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/ball-shooting/:path*",
+      "destination": "/games/ball-shooting/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/box2d-car-game/:path*",
+      "destination": "/games/box2d-car/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/canvas-untangle-game/:path*",
+      "destination": "/games/untangle/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/count-99/:path*",
+      "destination": "/games/count-99/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/css3-matching-game/:path*",
+      "destination": "/games/matching-game/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/multiply-defense/:path*",
+      "destination": "/games/multiply-defense/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/pingpoing/:path*",
+      "destination": "/games/ping-pong/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/rush/:path*",
+      "destination": "/games/rush/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/wbwwb/:path*",
+      "destination": "/games/we-become-what-we-behold/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/xx142-b2exe/:path*",
+      "destination": "/games/xx142-b2-exe/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/sketchbook/:path*",
+      "destination": "/games/sketchbook/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/FBWG1/:path*",
+      "destination": "/unlisted/FBWG1/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/FNAF4/:path*",
+      "destination": "/unlisted/FNAF4/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/Temple/:path*",
+      "destination": "/unlisted/Temple/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/adofai/:path*",
+      "destination": "/unlisted/adofai/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/audio/:path*",
+      "destination": "/unlisted/audio/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/away-player-embed/:path*",
+      "destination": "/unlisted/away-player-embed/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/court/:path*",
+      "destination": "/unlisted/court/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/flappy/:path*",
+      "destination": "/unlisted/flappy/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/flappy-bird/:path*",
+      "destination": "/unlisted/flappy-bird/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/fnf-w7/:path*",
+      "destination": "/unlisted/fnf-w7/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/game-inside/:path*",
+      "destination": "/unlisted/game-inside/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/georgeandtheprinter/:path*",
+      "destination": "/unlisted/georgeandtheprinter/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/imgs/:path*",
+      "destination": "/unlisted/imgs/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/knight/:path*",
+      "destination": "/unlisted/knight/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/louie/:path*",
+      "destination": "/unlisted/louie/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/mariovsluigi/:path*",
+      "destination": "/unlisted/mariovsluigi/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/mcbeta0.30/:path*",
+      "destination": "/unlisted/mcbeta0.30/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/open/:path*",
+      "destination": "/unlisted/open/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/paceman/:path*",
+      "destination": "/unlisted/paceman/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/pacman/:path*",
+      "destination": "/unlisted/pacman/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/papas/:path*",
+      "destination": "/unlisted/papas/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/papas2/:path*",
+      "destination": "/unlisted/papas2/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/pressing/:path*",
+      "destination": "/unlisted/pressing/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/ruffle/:path*",
+      "destination": "/unlisted/ruffle/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/run3/:path*",
+      "destination": "/unlisted/run3/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/sansfight/:path*",
+      "destination": "/unlisted/sansfight/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/shellshocker-master/:path*",
+      "destination": "/unlisted/shellshocker-master/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/sm64/:path*",
+      "destination": "/unlisted/sm64/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/subway/:path*",
+      "destination": "/unlisted/subway/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/superhot/:path*",
+      "destination": "/unlisted/superhot/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/v4-main/:path*",
+      "destination": "/unlisted/v4-main/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/waflash/:path*",
+      "destination": "/unlisted/waflash/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/wounded-summer/:path*",
+      "destination": "/unlisted/wounded-summer/:path*",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/thumbs/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(css|js|img)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/games/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}

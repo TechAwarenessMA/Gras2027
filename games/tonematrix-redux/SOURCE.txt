@@ -1,0 +1,5 @@
+Source: https://github.com/lupine-dev/ToneMatrixRedux
+Branch: gh-pages
+Folder: /
+Commit: 7d14c230cbbfd5f5e560a9025b48196abf3f91bf
+License: GPL-3.0

@@ -1,0 +1,5 @@
+Source: https://github.com/leereilly/Coil
+Branch: master
+Folder: /
+Commit: ea6fd3afae10a6d8a53b07e82be4211619206ede
+License: MIT (LICENSE)

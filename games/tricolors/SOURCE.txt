@@ -1,0 +1,5 @@
+Source: https://github.com/LastLeaf/tricolors
+Branch: gh-pages
+Folder: /
+Commit: 0d128cd918f2146fc5e3e7d24163550bd463ff80
+License: MIT (LICENSE)

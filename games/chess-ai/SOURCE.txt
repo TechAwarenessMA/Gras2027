@@ -1,0 +1,5 @@
+Source: https://github.com/zeyu2001/chess-ai
+Branch: main
+Folder: /
+Commit: 30e96db3b77495ea462c5d9990fc375ba5a1ae7e
+License: MIT (LICENSE)

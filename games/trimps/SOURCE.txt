@@ -1,0 +1,5 @@
+Source: https://github.com/Trimps/Trimps.github.io
+Branch: master
+Folder: /
+Commit: b9edb1dfee270ebf81bef8d934dc71276bf8d963
+License: GPL-2.0 (LICENSE.txt)

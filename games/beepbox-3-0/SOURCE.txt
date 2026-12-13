@@ -1,0 +1,5 @@
+Source: https://github.com/johnnesky/beepbox
+Branch: main
+Folder: website/3_0
+Commit: 355e510099d230d066d95074c16d748d59fe054c
+License: MIT (LICENSE.md)

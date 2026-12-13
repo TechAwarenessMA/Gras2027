@@ -1,0 +1,5 @@
+Source: https://github.com/tulustul/shutter-asylum
+Branch: gh-pages
+Folder: /
+Commit: 582e1d7c46733779a59fc21618860f5c4be7a976
+License: MIT

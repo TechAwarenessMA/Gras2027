@@ -1,0 +1,5 @@
+Source: https://github.com/tricsi/spacecraft
+Branch: master
+Folder: dist
+Commit: ba5a274ef392a399077acca23d1588a2efbf1912
+License: MIT (LICENSE)

@@ -1,0 +1,5 @@
+Source: https://github.com/lvandeve/etherealfarm
+Branch: main
+Folder: /
+Commit: 05a2d00e024da9315abafd727421b200e22d75ba
+License: GPL-3.0 (LICENSE)

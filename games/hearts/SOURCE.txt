@@ -1,0 +1,5 @@
+Source: https://github.com/yyjhao/html5-hearts
+Branch: master
+Folder: /
+Commit: 501fffd98964ff1a543020be09e7efe4cc7c8f6a
+License: BSD-2-Clause (LICENSE)

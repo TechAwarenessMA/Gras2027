@@ -1,0 +1,5 @@
+Source: https://github.com/arikwex/infernal-sigil
+Branch: master
+Folder: /
+Commit: c028aec636165c955f7d22aa77ed80ba67b0fca7
+License: MIT (LICENSE)

@@ -1,0 +1,5 @@
+Source: https://github.com/landgreen/n-gon
+Branch: master
+Folder: /
+Commit: 8fdd8337ca98eed87235fb3faf6da0b953a11fc1
+License: GPL-3.0 (LICENSE)

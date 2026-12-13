@@ -1,0 +1,5 @@
+Source: https://github.com/joshdon/ProjectSand
+Branch: master
+Folder: /
+Commit: 467894210979dc0ce34b670858004431e704992c
+License: GPL-3.0 (LICENSE)

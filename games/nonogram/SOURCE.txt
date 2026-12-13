@@ -1,0 +1,5 @@
+Source: https://github.com/monkeyArms/nonogram
+Branch: master
+Folder: /
+Commit: a61efe2cb85452417fcdcdb6e2399eb4f7bd45b1
+License: MIT (LICENSE)

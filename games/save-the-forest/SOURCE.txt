@@ -1,0 +1,5 @@
+Source: https://github.com/softvar/save-the-forest
+Branch: master
+Folder: dist
+Commit: cd843419a742423446175ea77e9372751978a0e1
+License: MIT (LICENSE)

@@ -1,0 +1,5 @@
+Source: https://github.com/susam/invaders
+Branch: main
+Folder: /
+Commit: a8830218e7a9034ac7d671f436abd4d6e30e8066
+License: MIT (LICENSE.md)

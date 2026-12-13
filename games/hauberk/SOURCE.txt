@@ -1,0 +1,5 @@
+Source: https://github.com/munificent/hauberk
+Branch: gh-pages
+Folder: /
+Commit: ab616ec7eba5645bb68df83a3119541d78f6676d
+License: MIT

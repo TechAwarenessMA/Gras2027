@@ -1,0 +1,5 @@
+Source: https://github.com/susam/quickqwerty
+Branch: main
+Folder: /
+Commit: f98498f10d0d9808086b4bc8a171388c9c30379e
+License: MIT (LICENCE.md)

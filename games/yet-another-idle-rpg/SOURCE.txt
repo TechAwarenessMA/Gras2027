@@ -1,0 +1,5 @@
+Source: https://github.com/miktaew/yet-another-idle-rpg
+Branch: master
+Folder: /
+Commit: e3356432ad5112f30842cfe6a6b5c3a4ced77de9
+License: MIT (LICENSE)

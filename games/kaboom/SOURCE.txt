@@ -1,0 +1,5 @@
+Source: https://github.com/pwmarcz/kaboom
+Branch: master
+Folder: /
+Commit: 2c5cc170ae7a2ac6faf4da348e13b50c5c3dddb4
+License: MIT (LICENSE)

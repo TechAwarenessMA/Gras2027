@@ -1,0 +1,5 @@
+Source: https://github.com/MattiaFortunati/a_day_in_the_life
+Branch: master
+Folder: dist
+Commit: dfeb82f9bd9b7c7a7c53b6c3271474e3fb155827
+License: MIT (LICENSE.txt)

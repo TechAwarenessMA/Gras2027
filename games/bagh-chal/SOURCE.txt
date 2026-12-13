@@ -1,0 +1,5 @@
+Source: https://github.com/sumn2u/baghchal
+Branch: gh-pages
+Folder: /
+Commit: 446cd796a01075f64a44ca424c258576e8aff7ae
+License: BSD-3-Clause

@@ -1,0 +1,5 @@
+Source: https://github.com/ferronsays/js13k-TheLastSpartan
+Branch: master
+Folder: dist
+Commit: 2fd8dc38a6c0869e895b995b4090d5a9d117fbfe
+License: MIT (LICENSE)

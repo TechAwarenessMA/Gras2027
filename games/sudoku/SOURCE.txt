@@ -1,0 +1,5 @@
+Source: https://github.com/andreynering/sudoku
+Branch: master
+Folder: /
+Commit: f8a58fcdcf15d1594850a3021d74f17795b0a4bf
+License: MIT (LICENSE)

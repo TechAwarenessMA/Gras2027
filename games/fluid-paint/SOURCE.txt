@@ -1,0 +1,5 @@
+Source: https://github.com/dli/paint
+Branch: master
+Folder: /
+Commit: 6b8adfa226ecda14546c90b14a3d2a0d4898ad89
+License: MIT (LICENSE)

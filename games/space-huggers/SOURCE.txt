@@ -1,0 +1,5 @@
+Source: https://github.com/KilledByAPixel/SpaceHuggers
+Branch: main
+Folder: /
+Commit: c31a5aaa116842bed4b7385921eaef54dea9681d
+License: GPL-3.0 (LICENSE)

@@ -1,0 +1,5 @@
+Source: https://github.com/pshenok/server-survival
+Branch: main
+Folder: /
+Commit: 26f4f62a28de49950150696f85f7381c2e3b07e9
+License: MIT (LICENSE)

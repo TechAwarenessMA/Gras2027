@@ -1,0 +1,5 @@
+Source: https://github.com/gre/dta
+Branch: gh-pages
+Folder: /
+Commit: a69282be082ccb3f2c80129b02f9d20a1cdb2f78
+License: MIT

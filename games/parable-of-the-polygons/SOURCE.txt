@@ -1,0 +1,5 @@
+Source: https://github.com/ncase/polygons
+Branch: gh-pages
+Folder: /
+Commit: 3ec3fd74a52ce24f74790a47f117d1a3abefbbb7
+License: CC0-1.0 (LICENSE.txt)

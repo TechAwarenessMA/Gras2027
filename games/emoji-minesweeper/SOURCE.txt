@@ -1,0 +1,5 @@
+Source: https://github.com/muan/emoji-minesweeper
+Branch: gh-pages
+Folder: /
+Commit: 2187e371e9a0f87cf54a207031760fc33b858a9a
+License: MIT (LICENSE)

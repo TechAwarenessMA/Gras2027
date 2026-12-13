@@ -1,0 +1,5 @@
+Source: https://github.com/slmnsh/typing-test
+Branch: gh-pages
+Folder: /
+Commit: 088b6a2cf1d32a78cacd80b0edf67d996114b75d
+License: MIT

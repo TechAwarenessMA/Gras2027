@@ -1,0 +1,5 @@
+Source: https://github.com/abejfehr/parity
+Branch: master
+Folder: /
+Commit: 730ecbd24d4cd821bd236f2a441f4e5e2b22654f
+License: MIT (LICENSE.txt)

@@ -1,0 +1,5 @@
+Source: https://github.com/skeeto/fun-liquid
+Branch: gh-pages
+Folder: webgl
+Commit: ad73d68a6cbe6131695b2995dd18cffdebcbb09c
+License: Unlicense

@@ -1,0 +1,5 @@
+Source: https://github.com/silent-lad/VueSolitaire
+Branch: gh-pages
+Folder: /
+Commit: b1673cd0635965c52acb795952423e7fc005f7ed
+License: MIT

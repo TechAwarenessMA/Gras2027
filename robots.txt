@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /games/
+
+Sitemap: https://www.gras2027.com/sitemap.xml

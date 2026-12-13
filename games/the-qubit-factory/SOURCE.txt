@@ -1,0 +1,5 @@
+Source: https://github.com/awslabs/the-qubit-factory
+Branch: main
+Folder: /
+Commit: 42cd5958a55efc7142e74811acf6ff44f899c010
+License: Apache-2.0 (LICENSE)

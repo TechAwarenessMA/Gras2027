@@ -1,0 +1,379 @@
+a {
+  color: #88f;
+}
+
+a:visited {
+  color: #800;
+}
+
+/*scrollbar styles for Chromium based browsers. This especially for the dark
+color schemes since Chrome's default scrollbar is very bright.
+These styles don't work in firefox (which supports CSS's scrollbar-color
+instead, see below)*/
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #222;
+  border-radius: 20px;
+}
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 20px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+/*scrollbar styles for Firefox, and possible for future versions of Chrome (as
+of feb 2022)*/
+body {
+  scrollbar-color:#888 #555;
+}
+
+.efBackground {
+  background-color: #345;
+  color: #bbb;
+}
+
+.efBordered {
+  border: 1px solid #888;
+}
+
+.efDialog {
+  background-color: #444;
+  border: 2px solid #bbb;
+  color: #bbb;
+  box-shadow: 5px 2px 2px #000;
+}
+
+.efDialogTranslucent {
+  background-color: #444d;
+  border: 2px solid #aaa;
+  color: #bbb;
+  box-shadow: 5px 2px 2px #000;
+}
+
+.efDialogEthereal {
+  background-color: #225e;
+  border: 2px solid #bbb;
+  color: #bbb;
+  box-shadow: 5px 2px 2px #000;
+}
+
+.efDialogLongPress {
+  background-color: #565e;
+  border: 2px solid #bbb;
+  color: #ddd;
+  box-shadow: 5px 2px 2px #000;
+}
+
+.efDialogTop {
+  background-color: #fff2;
+}
+
+.efFlatButton {
+  background-color: #555;
+  border: 1px solid #aaa;
+  color: #ccc;
+}
+
+.efFlatButtonHighlighted {
+  background-color: #888;
+  border: 1px solid #ddd;
+  color: #ddd;
+}
+
+.efButton {
+  background-color: #555;
+  border: 1px solid #aaa;
+  color: #ccc;
+  box-shadow: 3px 1px 1px #000;
+}
+
+.efButtonCantAfford {
+  background-color: #555;
+  border: 1px solid #666;
+  color: #777;
+  box-shadow: 3px 1px 1px #000;
+}
+
+.efTextCantAfford {
+  color: #777;
+}
+
+.efButtonHighlighted {
+  background-color: #888;
+  border: 1px solid #ddd;
+  color: #ddd;
+  box-shadow: 3px 1px 1px #000;
+}
+
+.efButtonTranslucent {
+  background-color: #0000;
+  border: 1px solid #bbb;
+  color: #bbb;
+}
+
+.efButtonTranslucent:hover {
+  background-color: #fff1;
+}
+
+.efButtonTranslucentCantAfford {
+  background-color: #0000;
+  border: 1px solid #777;
+  color: #777;
+}
+
+.efButtonTranslucentCantAfford:hover {
+  background-color: #fff1;
+}
+
+.efButtonTranslucentCantRestricted {
+  background-color: #0000;
+  border: 1px solid #777;
+  color: #966;
+}
+
+.efButtonMistletoeOngoing {
+  color: #c99;
+}
+
+.efButtonMistletoeBusy {
+  color: #959595;
+}
+
+.efButtonInfinityAscend {
+  color: #cc0;
+  text-shadow: 0px 0px 5px #ff8;
+}
+
+.efSeasonBgSpring {
+  background-color: #fff1;
+  color: #8d4;
+}
+
+.efSeasonBgSummer {
+  background-color: #fff1;
+  color: #dc0;
+}
+
+.efSeasonBgAutumn {
+  background-color: #fff1;
+  color: #c96;
+}
+
+.efSeasonBgWinter {
+  background-color: #fff1;
+  color: #dde;
+}
+
+.efSeasonBgInfernal {
+  background-color: #800;
+  color: #f88;
+}
+
+.efUpgradeChip {
+  background-color: #333;
+  border: 1px solid #990;
+}
+
+.efEtherealUpgradeChip {
+  background-color: #226;
+  border: 1px solid #880;
+}
+
+.efPlantChip {
+  background-color: #040;
+  border: 1px solid #090;
+}
+
+.efEtherealPlantChip {
+  background-color: #7bd;
+  border: 1px solid black;
+  color: #000;
+}
+
+.efWeatherOn {
+  text-shadow: 0 0 0.3em #fff, 0 0 0.3em #fff, 0 0 0.3em #fff, 0 0 0.3em #fff;
+  color: #f00;
+}
+
+.efWeatherOff {
+  text-shadow: 0 0 0.3em #fff, 0 0 0.3em #fff, 0 0 0.3em #fff, 0 0 0.3em #fff;
+  color: #000;
+}
+
+.efWeatherPerma {
+  background-color: #faa8;
+}
+
+.efWeatherPermaOff {
+  background-color: #aaa8;
+}
+
+.efWatercressHighlight {
+  text-shadow: 0 0 0.3em #0f0;
+}
+
+.efWarningOnDialogText {
+  color: #f88;
+}
+
+/* Indicates the element is scrollable, especially in case the device decides not to show scrollbars.
+There exists a scrollbox concept in CSS that can automatically make the shadows appear/disappear,
+but it doesn't work on translucent background, so cannot use it here. So this must be combined with some JS*/
+.efScrollGradient {
+  background:
+  radial-gradient(farthest-side at 50% 0, #fff5, #fff0), radial-gradient(farthest-side at 50% 100%, #fff5, #fff0) 0 100%;
+  background-repeat: no-repeat;
+	background-size: 100% 5%, 100% 5%, 100% 5%, 100% 5%;
+}
+
+.efAutomatonManual {
+  color: #fff;
+  background-color: #800;
+}
+
+.efAutomatonAuto {
+  color: #fff;
+  background-color: #080;
+}
+
+.efAutomatonAuto2 {
+  color: #fff;
+  background-color: #088;
+}
+
+.efAutomatonGlobalOff {
+  color: #fff;
+  background-color: #888;
+}
+
+.efDropDown {
+  color: #bbb;
+  background-color: #444;
+  border: 1px solid #bbb;
+}
+
+.efConnector {
+  background-color: #fff;
+}
+
+.efConnectorTriangle {
+  background-color: #fff;
+  clip-path: polygon(0% 0%, 50% 100%, 100% 0%)
+}
+
+.efSquirrelBought {
+  background-color: #4a4;
+  color: #0f0;
+  border: 1px solid #990;
+}
+
+.efSquirrelBuy {
+  background-color: #aa4;
+  color: #000;
+  border: 1px solid #990;
+}
+
+.efSquirrelCantAfford {
+  background-color: #aa4;
+  color: #222;
+  border: 1px solid #990;
+}
+
+.efSquirrelUnknown {
+  background-color: #444;
+  border: 1px solid #100;
+}
+
+.efSquirrelGated {
+  background-color: #4aa;
+  color: #033;
+  border: 1px solid #100;
+}
+
+.efButtonAmberActive {
+  background-color: #555;
+  border: 1px solid #d80;
+  color: #d80;
+}
+
+.efStatsValue {
+  color: #fff;
+}
+
+.efGoal {
+  background-color: #fff;
+  border: 2px solid red;
+  border-radius: 8px;
+  color: red;
+  padding-left: 4px;
+}
+
+.efGoalSmall {
+  background-color: #000;
+  border: 2px solid #e66;
+  border-radius: 8px;
+  color: #e66;
+  padding-left: 4px;
+}
+
+@keyframes efGoalAnimFrame {
+  from {
+    font-size: 100%;
+    opacity: 0%;
+  }
+  50% {
+    font-size: 98%;
+    opacity: 0%;
+  }
+  to {
+    font-size: 100%;
+    opacity: 100%;
+  }
+}
+
+.efNoOutline {
+  outline: unset;
+}
+.efNoOutline:focus {
+  outline: unset;
+}
+
+.efHighlightResource {
+  /*border: 2px solid #5555;*/
+  text-shadow: 0 0 0.1em #fbb, 0 0 0.1em #fbb, 0 0 0.1em #fbb, 0 0 0.1em #fbb;
+  border-color: #fbb !important;
+  border-width: 3px !important;
+}
+
+.efInfo {
+  border: 1px solid #888;
+}
+
+.efInfoAmber {
+  color: #d80;
+}
+
+.efInfoResouceConstrained {
+  color: #888;
+}
+
+.efInfoShadow {
+  text-shadow: 0px 0px 5px #ff0;
+}
+
+.efInfoPresentGrowSpeed {
+  color: #4f8;
+}
+
+.efInfoPresentProdBoost {
+  color: #f80;
+}
+
+.efFruitAbilityBox {
+  background-color: #242;
+  border: 1px solid black;
+}

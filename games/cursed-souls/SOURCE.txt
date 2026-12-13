@@ -1,0 +1,5 @@
+Source: https://github.com/Bozar/cursedSouls
+Branch: master
+Folder: /
+Commit: aac2d6203f2a519d307b0df34ea62eb9834ceb8a
+License: MIT (LICENSE)

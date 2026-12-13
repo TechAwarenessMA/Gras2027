@@ -1,0 +1,5 @@
+Source: https://github.com/razh/game-off-2013
+Branch: gh-pages
+Folder: /
+Commit: f5b93cbb57f653be4455f9dd5c130463b11abe2a
+License: MIT (LICENSE)

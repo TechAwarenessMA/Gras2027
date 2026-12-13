@@ -1,0 +1,5 @@
+Source: https://github.com/victorqribeiro/isocity
+Branch: master
+Folder: /
+Commit: c5772412d3e423318f2cf479ebdd50a2b9029d84
+License: MIT (LICENSE)

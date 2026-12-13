@@ -1,0 +1,5 @@
+Source: https://github.com/Saturnyn/ChessPursuit
+Branch: master
+Folder: bin-release
+Commit: 58ca8fc5d8f847eba884917d45dfa05c017bf6ae
+License: MIT (LICENSE)

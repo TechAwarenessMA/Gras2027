@@ -1,0 +1,5 @@
+Source: https://github.com/xqbase/xqwlight
+Branch: master
+Folder: JavaScript
+Commit: 6221733f1f79b3acb44cce6f83dc6100443cb2c9
+License: GPL-2.0 (LICENSE)

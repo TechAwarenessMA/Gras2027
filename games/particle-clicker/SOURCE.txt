@@ -1,0 +1,5 @@
+Source: https://github.com/particle-clicker/particle-clicker
+Branch: master
+Folder: /
+Commit: d6762d54eced10cca613262072fe5b44d157aa38
+License: MIT (LICENSE)

@@ -1,0 +1,5 @@
+Source: https://github.com/MortimerGoro/AirHockeyWebGL
+Branch: gh-pages
+Folder: /
+Commit: 9ad9bf421c2787a0b4a4cca2e7c12772f099ff68
+License: MIT (LICENSE)

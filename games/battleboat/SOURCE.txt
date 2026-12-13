@@ -1,0 +1,5 @@
+Source: https://github.com/billmei/battleboat
+Branch: gh-pages
+Folder: /
+Commit: e30edf293346d9068e26f0480baca4490b87b6cc
+License: MIT (LICENSE.txt)

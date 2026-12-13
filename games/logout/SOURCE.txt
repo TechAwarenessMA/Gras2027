@@ -1,0 +1,5 @@
+Source: https://github.com/piesku/LOGOUT
+Branch: gh-pages
+Folder: /
+Commit: 7778314d3f91f789185f619c75ff8603ab8e491f
+License: ISC

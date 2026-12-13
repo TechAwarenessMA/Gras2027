@@ -1,0 +1,5 @@
+Source: https://github.com/KilledByAPixel/HueJumper2k
+Branch: master
+Folder: /
+Commit: 0dc693f92812bf39e24964c83a7a28e03b604a54
+License: GPL-3.0 (LICENSE)

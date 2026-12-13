@@ -1,0 +1,5 @@
+Source: https://github.com/ismyrnow/Go
+Branch: gh-pages
+Folder: /
+Commit: 33d39c24a34c6b699f65c60b346d89ffb8870328
+License: MIT (LICENSE)

@@ -1,0 +1,4 @@
+Source: https://github.com/KilledByAPixel/LittleJSArcade
+Branch: main
+Commit: d9d874adc8e898d31b7d6689c9c25974e191d983
+License: MIT

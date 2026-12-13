@@ -1,0 +1,5 @@
+Source: https://github.com/stared/quantum-game
+Branch: master
+Folder: /
+Commit: 531710c7b2eff76f61ea2afc036398abf4741b34
+License: MIT (LICENSE.md)
