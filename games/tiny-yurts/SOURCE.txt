@@ -1,0 +1,5 @@
+Source: https://github.com/burntcustard/tiny-yurts
+Branch: (default)
+Folder: dist
+Commit: 682fdf012260e7b815f38bbd119cdd9ccc0aae30
+License: MIT (LICENSE)

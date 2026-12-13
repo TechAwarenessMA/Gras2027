@@ -1,0 +1,5 @@
+Source: https://github.com/Zolmeister/pond
+Branch: (default)
+Folder: /
+Commit: 68fa8b542bff6c405cce83a6bd433e16e7b4e7f6
+License: GPL-3.0 (LICENSE)

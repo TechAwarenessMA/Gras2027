@@ -1,72 +1,114 @@
 {
  "categories": [
   {
-   "id": "arcade",
-   "label": "Arcade"
+   "id": "popular",
+   "label": "Popular",
+   "icon": "flame"
+  },
+  {
+   "id": "new",
+   "label": "New",
+   "icon": "sparkle"
   },
   {
    "id": "action",
-   "label": "Action"
-  },
-  {
-   "id": "puzzle",
-   "label": "Puzzle"
-  },
-  {
-   "id": "racing",
-   "label": "Racing"
-  },
-  {
-   "id": "sports",
-   "label": "Sports"
-  },
-  {
-   "id": "platformer",
-   "label": "Platformer"
+   "label": "Action",
+   "icon": "zap"
   },
   {
    "id": "shooter",
-   "label": "Shooter"
+   "label": "Shooter",
+   "icon": "crosshair"
   },
   {
-   "id": "strategy",
-   "label": "Strategy"
+   "id": "arcade",
+   "label": "Arcade",
+   "icon": "gamepad"
   },
   {
-   "id": "board",
-   "label": "Board & Cards"
+   "id": "puzzle",
+   "label": "Puzzle",
+   "icon": "puzzle"
   },
   {
-   "id": "learn",
-   "label": "Learn & Type"
+   "id": "racing",
+   "label": "Racing",
+   "icon": "car"
   },
   {
-   "id": "idle",
-   "label": "Idle & Clicker"
+   "id": "sports",
+   "label": "Sports",
+   "icon": "ball"
   },
   {
-   "id": "sim",
-   "label": "Simulation"
+   "id": "running",
+   "label": "Running",
+   "icon": "speed"
   },
   {
-   "id": "rpg",
-   "label": "RPG & Adventure"
+   "id": "platformer",
+   "label": "Platformer",
+   "icon": "mushroom"
   },
   {
-   "id": "story",
-   "label": "Story"
+   "id": "clicker",
+   "label": "Clicker & Idle",
+   "icon": "mouse"
   },
   {
    "id": "io",
-   "label": "Multiplayer"
+   "label": ".io Games",
+   "icon": "globe"
   },
   {
-   "id": "rhythm",
-   "label": "Music"
+   "id": "two-player",
+   "label": "2 Player",
+   "icon": "users"
+  },
+  {
+   "id": "cooking",
+   "label": "Cooking",
+   "icon": "pan"
+  },
+  {
+   "id": "casual",
+   "label": "Casual",
+   "icon": "balloon"
+  },
+  {
+   "id": "horror",
+   "label": "Horror",
+   "icon": "ghost"
+  },
+  {
+   "id": "strategy",
+   "label": "Strategy",
+   "icon": "pawn"
+  },
+  {
+   "id": "board",
+   "label": "Board & Cards",
+   "icon": "cards"
+  },
+  {
+   "id": "learn",
+   "label": "Learn & Type",
+   "icon": "book"
   },
   {
    "id": "creative",
-   "label": "Creative"
+   "label": "Creative & Music",
+   "icon": "palette"
+  },
+  {
+   "id": "classic",
+   "label": "Classic",
+   "icon": "hourglass"
+  },
+  {
+   "id": "mini",
+   "label": "Mini Games",
+   "icon": "flask"
   }
  ],
  "moved_folders": {
@@ -190,6 +232,11 @@
    "featured": true,
    "old_paths": [
     "2048/index.html"
+   ],
+   "cats": [
+    "puzzle",
+    "popular",
+    "classic"
    ]
   },
   {
@@ -202,31 +249,42 @@
    "controls": "Type a word and press Enter.",
    "old_paths": [
     "wordle/index.html"
+   ],
+   "cats": [
+    "puzzle",
+    "popular"
    ]
   },
   {
    "slug": "dogeminer",
    "title": "DogeMiner",
    "path": "games/dogeminer/index.html",
-   "category": "idle",
+   "category": "clicker",
    "tags": [],
    "description": "Click the rock to mine Dogecoin, hire Shibes and buy upgrades until you can afford a rocket to the moon.",
    "controls": "Click to mine, then spend coins in the shop.",
    "old_paths": [
     "DogeMiner/index.html"
+   ],
+   "cats": [
+    "clicker"
    ]
   },
   {
    "slug": "slope",
    "title": "Slope",
    "path": "games/slope/index.html",
-   "category": "arcade",
+   "category": "running",
    "tags": [],
    "description": "Steer a ball down an endless neon slope. It only gets faster, and one fall off the edge ends the run.",
    "controls": "A / D or left / right arrows to steer.",
    "featured": true,
    "old_paths": [
     "slope/index.html"
+   ],
+   "cats": [
+    "running",
+    "popular"
    ]
   },
   {
@@ -239,18 +297,28 @@
    "controls": "WASD to move, mouse to aim and shoot, F to pick up.",
    "old_paths": [
     "survevio.html"
+   ],
+   "legacy_id": "survev",
+   "cats": [
+    "io",
+    "action",
+    "popular"
    ]
   },
   {
    "slug": "bitlife",
    "title": "BitLife",
    "path": "games/bitlife/index.html",
-   "category": "sim",
+   "category": "casual",
    "tags": [],
    "description": "Live a whole life one choice at a time, from birth to old age. School, jobs, relationships and bad decisions included.",
    "controls": "Click the choices to age up and decide what happens next.",
    "old_paths": [
     "bitlife/index.html"
+   ],
+   "cats": [
+    "casual",
+    "popular"
    ]
   },
   {
@@ -263,6 +331,10 @@
    "controls": "Arrow keys or WASD to turn.",
    "old_paths": [
     "snake/index.html"
+   ],
+   "cats": [
+    "arcade",
+    "classic"
    ]
   },
   {
@@ -276,6 +348,10 @@
    "featured": true,
    "old_paths": [
     "retro-bowl/index.html"
+   ],
+   "cats": [
+    "sports",
+    "popular"
    ]
   },
   {
@@ -288,26 +364,33 @@
    "controls": "Drag cells into place, then press play.",
    "old_paths": [
     "cell/index.html"
+   ],
+   "cats": [
+    "puzzle"
    ]
   },
   {
    "slug": "cookie-clicker",
    "title": "Cookie Clicker",
    "path": "games/cookie-clicker/index.html",
-   "category": "idle",
+   "category": "clicker",
    "tags": [],
    "description": "Click the giant cookie, then buy cursors, grandmas and factories to bake millions more while you watch.",
    "controls": "Click the cookie. Spend cookies on buildings and upgrades.",
    "featured": true,
    "old_paths": [
     "cookieclicker/index.html"
+   ],
+   "cats": [
+    "clicker",
+    "popular"
    ]
   },
   {
    "slug": "subway-surfers",
    "title": "Subway Surfers",
    "path": "games/subway-surfers/index.html",
-   "category": "arcade",
+   "category": "running",
    "tags": [
     "runner"
    ],
@@ -316,30 +399,40 @@
    "featured": true,
    "old_paths": [
     "Subway2/index.html"
+   ],
+   "cats": [
+    "running",
+    "popular"
    ]
   },
   {
    "slug": "touch",
    "title": "Please, Don't Touch Anything",
    "path": "games/touch/index.html",
-   "category": "puzzle",
+   "category": "arcade",
    "tags": [],
    "description": "You are left alone with a console and one big red button. You were told not to touch anything. There are a lot of endings to find.",
    "controls": "Mouse only. Click the things you were told not to click.",
    "old_paths": [
     "touch/index.html"
+   ],
+   "cats": [
+    "arcade"
    ]
   },
   {
    "slug": "tunnel-rush",
    "title": "Tunnel Rush",
    "path": "games/tunnel-rush/index.html",
-   "category": "arcade",
+   "category": "running",
    "tags": [],
    "description": "Fly through a spinning tunnel of colour at full speed and slip past every barrier.",
    "controls": "Left / right arrows or A / D.",
    "old_paths": [
     "tunnelrush/index.html"
+   ],
+   "cats": [
+    "running"
    ]
   },
   {
@@ -352,6 +445,10 @@
    "controls": "Arrow keys to move and rotate, space to drop.",
    "old_paths": [
     "tetris/index.html"
+   ],
+   "cats": [
+    "puzzle",
+    "classic"
    ]
   },
   {
@@ -365,6 +462,10 @@
    "featured": true,
    "old_paths": [
     "happy/index.html"
+   ],
+   "cats": [
+    "action",
+    "popular"
    ]
   },
   {
@@ -377,6 +478,9 @@
    "controls": "Arrow keys to move and jump. Press Enter to start.",
    "old_paths": [
     "robogo/index.html"
+   ],
+   "cats": [
+    "platformer"
    ]
   },
   {
@@ -391,13 +495,17 @@
    "controls": "Player 1: W. Player 2: up arrow.",
    "old_paths": [
     "soccer-random/index.html"
+   ],
+   "cats": [
+    "sports",
+    "two-player"
    ]
   },
   {
    "slug": "portaboy",
    "title": "PortaBoy+",
    "path": "games/portaboy/index.html",
-   "category": "story",
+   "category": "arcade",
    "tags": [
     "horror"
    ],
@@ -405,18 +513,24 @@
    "controls": "Mouse and keyboard. Follow the on-screen prompts.",
    "old_paths": [
     "portaboy/index.html"
+   ],
+   "cats": [
+    "arcade"
    ]
   },
   {
    "slug": "sword",
    "title": "Deepest Sword",
    "path": "games/sword/index.html",
-   "category": "platformer",
+   "category": "action",
    "tags": [],
    "description": "A tiny knight, a dragon at the bottom of a cave, and a sword that keeps getting longer. Use the sword to vault, wedge and climb your way down.",
    "controls": "Arrow keys or A / D to walk, Z / X or the mouse to swing the sword, space to jump.",
    "old_paths": [
     "sword/index.html"
+   ],
+   "cats": [
+    "action"
    ]
   },
   {
@@ -429,6 +543,9 @@
    "controls": "Hold and drag the mouse to slice.",
    "old_paths": [
     "fruitninja/index.html"
+   ],
+   "cats": [
+    "arcade"
    ]
   },
   {
@@ -442,18 +559,26 @@
    "featured": true,
    "old_paths": [
     "crossy/index.html"
+   ],
+   "cats": [
+    "arcade",
+    "popular"
    ]
   },
   {
    "slug": "jetpack-joyride",
    "title": "Jetpack Joyride",
    "path": "games/jetpack-joyride/index.html",
-   "category": "arcade",
+   "category": "running",
    "tags": [],
    "description": "Strap on a machine-gun jetpack and fly through the lab, dodging zappers, lasers and missiles.",
    "controls": "Hold the mouse button or space to rise, release to fall.",
    "old_paths": [
     "jetpackjoyride/index.html"
+   ],
+   "cats": [
+    "running",
+    "action"
    ]
   },
   {
@@ -468,49 +593,63 @@
    "source": "https://github.com/maxwellito/breaklock",
    "old_paths": [
     "breaklock/index.html"
+   ],
+   "cats": [
+    "puzzle"
    ]
   },
   {
    "slug": "bison",
    "title": "Burrito Bison",
    "path": "games/bison/index.html",
-   "category": "arcade",
+   "category": "action",
    "tags": [],
    "description": "Launch a masked wrestler out of the ring and bounce him across Candy Land on the heads of gummy bears. Spend your winnings on upgrades to fly further.",
    "controls": "Click to launch, click again to slam down for a bounce.",
    "old_paths": [
     "bison/index.html"
+   ],
+   "cats": [
+    "action"
    ]
   },
   {
    "slug": "doodle-jump",
    "title": "Doodle Jump",
    "path": "games/doodle-jump/index.html",
-   "category": "arcade",
+   "category": "platformer",
    "tags": [],
    "description": "Bounce from platform to platform and climb as high as you can without falling off the bottom of the screen.",
    "controls": "Left / right arrows to steer.",
    "old_paths": [
     "doodle/index.html"
+   ],
+   "cats": [
+    "platformer",
+    "arcade",
+    "classic"
    ]
   },
   {
    "slug": "adventure-capitalist",
    "title": "AdVenture Capitalist",
    "path": "games/adventure-capitalist/index.html",
-   "category": "idle",
+   "category": "clicker",
    "tags": [],
    "description": "Start with one lemonade stand and build a business empire that keeps earning while you are away.",
    "controls": "Click to run businesses, then hire managers to automate them.",
    "old_paths": [
     "adcap/index.html"
+   ],
+   "cats": [
+    "clicker"
    ]
   },
   {
    "slug": "assessment",
    "title": "Assessment Examination",
    "path": "games/assessment/index.html",
-   "category": "story",
+   "category": "casual",
    "tags": [
     "horror"
    ],
@@ -518,6 +657,9 @@
    "controls": "Mouse to answer. Headphones recommended.",
    "old_paths": [
     "assessment/index.html"
+   ],
+   "cats": [
+    "casual"
    ]
   },
   {
@@ -532,13 +674,17 @@
    "controls": "Player 1: W and E. Player 2: I and O.",
    "old_paths": [
     "boxing-physics2/index.html"
+   ],
+   "cats": [
+    "sports",
+    "two-player"
    ]
   },
   {
    "slug": "burger",
    "title": "Burger & Frights",
    "path": "games/burger/index.html",
-   "category": "story",
+   "category": "cooking",
    "tags": [
     "horror"
    ],
@@ -546,25 +692,33 @@
    "controls": "WASD or arrow keys to ride, mouse to look.",
    "old_paths": [
     "burger/index.html"
+   ],
+   "cats": [
+    "cooking",
+    "casual"
    ]
   },
   {
    "slug": "chrome-dino",
    "title": "Chrome Dino",
    "path": "games/chrome-dino/index.html",
-   "category": "arcade",
+   "category": "running",
    "tags": [],
    "description": "The offline dinosaur from Chrome. Jump the cacti, duck the pterodactyls and see how far you can run.",
    "controls": "Space or up arrow to jump, down arrow to duck.",
    "old_paths": [
     "chrome-dino/index.html"
+   ],
+   "cats": [
+    "running",
+    "classic"
    ]
   },
   {
    "slug": "dreader",
    "title": "Dreader",
    "path": "games/dreader/index.html",
-   "category": "story",
+   "category": "horror",
    "tags": [
     "horror"
    ],
@@ -572,13 +726,16 @@
    "controls": "Mouse and keyboard.",
    "old_paths": [
     "dreader/index.html"
+   ],
+   "cats": [
+    "horror"
    ]
   },
   {
    "slug": "exhibit",
    "title": "Exhibit of Sorrows",
    "path": "games/exhibit/index.html",
-   "category": "story",
+   "category": "horror",
    "tags": [
     "horror"
    ],
@@ -586,13 +743,16 @@
    "controls": "Mouse only. Headphones recommended.",
    "old_paths": [
     "exhibit/index.html"
+   ],
+   "cats": [
+    "horror"
    ]
   },
   {
    "slug": "papas-freezeria",
    "title": "Papa's Freezeria",
    "path": "games/papas-freezeria/index.html",
-   "category": "sim",
+   "category": "cooking",
    "tags": [],
    "description": "Take orders, blend sundaes and add the toppings just right to keep the island's customers happy.",
    "controls": "Mouse only.",
@@ -600,25 +760,33 @@
     "freezeria/index.html",
     "papas/papas-freezeria.html",
     "papas2/papas-freezeria.html"
+   ],
+   "cats": [
+    "cooking",
+    "popular"
    ]
   },
   {
    "slug": "friendly-fire",
    "title": "Friendly Fire",
    "path": "games/friendly-fire/index.html",
-   "category": "shooter",
+   "category": "action",
    "tags": [],
    "description": "A top-down shooter where every shot you fire stays dangerous to you as well. Clear the rooms without walking into your own bullets.",
    "controls": "WASD to move, mouse to aim and shoot.",
    "old_paths": [
     "friendlyfire/index.html"
+   ],
+   "cats": [
+    "action",
+    "two-player"
    ]
   },
   {
    "slug": "greybox",
    "title": "Grey-Box Testing",
    "path": "games/greybox/index.html",
-   "category": "story",
+   "category": "puzzle",
    "tags": [
     "horror"
    ],
@@ -626,6 +794,9 @@
    "controls": "WASD to move, mouse to look.",
    "old_paths": [
     "greybox/index.html"
+   ],
+   "cats": [
+    "puzzle"
    ]
   },
   {
@@ -639,6 +810,12 @@
    "license": "Apache-2.0",
    "old_paths": [
     "slither.io-clone-master/slither-container.html"
+   ],
+   "legacy_id": "slither-io",
+   "cats": [
+    "io",
+    "popular",
+    "classic"
    ]
   },
   {
@@ -651,6 +828,10 @@
    "controls": "Any arrow key to start, space or up arrow to jump.",
    "old_paths": [
     "Mario.Run-master/index.html"
+   ],
+   "cats": [
+    "platformer",
+    "running"
    ]
   },
   {
@@ -663,6 +844,9 @@
    "controls": "Left / right arrows to brake and accelerate.",
    "old_paths": [
     "Hill-master/index.html"
+   ],
+   "cats": [
+    "racing"
    ]
   },
   {
@@ -676,6 +860,10 @@
    "featured": true,
    "old_paths": [
     "suika-game-main-2/index.html"
+   ],
+   "cats": [
+    "puzzle",
+    "popular"
    ]
   },
   {
@@ -689,6 +877,9 @@
    "license": "GPL-3.0",
    "old_paths": [
     "infinite-cars-main/index.html"
+   ],
+   "cats": [
+    "racing"
    ]
   },
   {
@@ -702,6 +893,11 @@
    "license": "MIT",
    "old_paths": [
     "Super-Mario-Bros-master/index.html"
+   ],
+   "cats": [
+    "platformer",
+    "classic",
+    "popular"
    ]
   },
   {
@@ -714,6 +910,9 @@
    "controls": "Drag across a rope to cut it.",
    "old_paths": [
     "CutTheRope-master/index.html"
+   ],
+   "cats": [
+    "puzzle"
    ]
   },
   {
@@ -726,26 +925,34 @@
    "controls": "Arrow keys or WASD to drive.",
    "old_paths": [
     "highway/index.html"
+   ],
+   "cats": [
+    "racing"
    ]
   },
   {
    "slug": "snow-rider-3d",
    "title": "Snow Rider 3D",
    "path": "games/snow-rider-3d/index.html",
-   "category": "arcade",
+   "category": "racing",
    "tags": [],
    "description": "Sled down an endless snowy mountain, weave between trees and snowmen, and collect gifts to unlock new sleds.",
    "controls": "Left / right arrows to steer, up arrow to jump.",
    "featured": true,
    "old_paths": [
     "Snow-Rider/index.html"
+   ],
+   "legacy_id": "snow-rider",
+   "cats": [
+    "racing",
+    "popular"
    ]
   },
   {
    "slug": "fireboy-and-watergirl",
    "title": "Fireboy and Watergirl",
    "path": "games/fireboy-and-watergirl/index.html",
-   "category": "platformer",
+   "category": "two-player",
    "tags": [
     "2 player"
    ],
@@ -754,18 +961,27 @@
    "featured": true,
    "old_paths": [
     "fireboy_watergirl/index.html"
+   ],
+   "legacy_id": "fireboy-watergirl",
+   "cats": [
+    "two-player",
+    "platformer",
+    "popular"
    ]
   },
   {
    "slug": "lose-95",
    "title": "Lose 95",
    "path": "games/lose-95/index.html",
-   "category": "sim",
+   "category": "casual",
    "tags": [],
    "description": "A strange little desktop from 1995. Click around the windows and see what breaks.",
    "controls": "Mouse and keyboard. Click the window first to give it focus.",
    "old_paths": [
     "lose95/index.html"
+   ],
+   "cats": [
+    "casual"
    ]
   },
   {
@@ -781,18 +997,26 @@
    "featured": true,
    "old_paths": [
     "getaway-shootout/index.html"
+   ],
+   "cats": [
+    "action",
+    "two-player"
    ]
   },
   {
    "slug": "monkey-mart",
    "title": "Monkey Mart",
    "path": "games/monkey-mart/index.html",
-   "category": "sim",
+   "category": "casual",
    "tags": [],
    "description": "Run a supermarket as a monkey. Grow bananas, stock the shelves, hire helpers and keep the customers moving.",
    "controls": "WASD or arrow keys to walk. Everything else happens automatically.",
    "old_paths": [
     "monkey/index.html"
+   ],
+   "cats": [
+    "casual",
+    "popular"
    ]
   },
   {
@@ -805,6 +1029,11 @@
    "controls": "Move the mouse to steer, hold the button to charge an attack.",
    "old_paths": [
     "yohoho/index.html"
+   ],
+   "legacy_id": "yohoho",
+   "cats": [
+    "io",
+    "action"
    ]
   },
   {
@@ -817,6 +1046,10 @@
    "controls": "Arrow keys to move.",
    "old_paths": [
     "worlds-hardest-game-2/index.html"
+   ],
+   "cats": [
+    "arcade",
+    "puzzle"
    ]
   },
   {
@@ -829,6 +1062,9 @@
    "controls": "Left / right arrows or A / D to turn.",
    "old_paths": [
     "Missiles/index.html"
+   ],
+   "cats": [
+    "arcade"
    ]
   },
   {
@@ -842,37 +1078,47 @@
    "featured": true,
    "old_paths": [
     "DriveMad/index.html"
+   ],
+   "cats": [
+    "racing",
+    "popular"
    ]
   },
   {
    "slug": "ballistic-chickens",
    "title": "Ballistic Chickens",
    "path": "games/ballistic-chickens/index.html",
-   "category": "action",
+   "category": "arcade",
    "tags": [],
    "description": "Chickens with rocket launchers. Blast your way round the arena and knock out the other birds.",
    "controls": "WASD or arrow keys to move, mouse to aim and fire.",
    "old_paths": [
     "BallisticChickens/index.html"
+   ],
+   "cats": [
+    "arcade"
    ]
   },
   {
    "slug": "sticky-road",
    "title": "Sticky Road",
    "path": "games/sticky-road/index.html",
-   "category": "action",
+   "category": "racing",
    "tags": [],
    "description": "A side-scrolling zombie run. Drive and shoot your way down a road that is very much not empty.",
    "controls": "Arrow keys to move, mouse or space to shoot.",
    "old_paths": [
     "sticky-road/index.html"
+   ],
+   "cats": [
+    "racing"
    ]
   },
   {
    "slug": "fireboy-and-watergirl-2",
    "title": "Fireboy and Watergirl 2",
    "path": "games/fireboy-and-watergirl-2/index.html",
-   "category": "platformer",
+   "category": "two-player",
    "tags": [
     "2 player"
    ],
@@ -880,149 +1126,187 @@
    "controls": "Fireboy: arrow keys. Watergirl: A, W, D.",
    "old_paths": [
     "Fireboy-and-Watergirl-main/index.html"
+   ],
+   "legacy_id": "fireboy-watergirl-2",
+   "cats": [
+    "two-player",
+    "platformer"
    ]
   },
   {
    "slug": "papas-pizzeria",
    "title": "Papa's Pizzeria",
    "path": "games/papas-pizzeria/index.html",
-   "category": "sim",
+   "category": "cooking",
    "tags": [],
    "description": "Take orders, add toppings, bake and slice pizzas exactly the way each customer asked.",
    "controls": "Mouse only.",
    "old_paths": [
     "papas2/papas_pizzeria.html",
     "papas/papas_pizzeria.html"
+   ],
+   "cats": [
+    "cooking"
    ]
   },
   {
    "slug": "papas-bakeria",
    "title": "Papa's Bakeria",
    "path": "https://en.gameslol.net/data/awayjs/papa/bakeria.html",
-   "category": "sim",
+   "category": "cooking",
    "tags": [],
    "description": "Build, bake and decorate pies to order in Papa's bakery.",
    "controls": "Mouse only.",
    "old_paths": [
     "papas2/papas-bakeria.html",
     "papas/papas-bakeria.html"
+   ],
+   "cats": [
+    "cooking"
    ]
   },
   {
    "slug": "papas-burgeria",
    "title": "Papa's Burgeria",
    "path": "games/papas-burgeria/index.html",
-   "category": "sim",
+   "category": "cooking",
    "tags": [],
    "description": "Grill patties, stack the toppings in order and serve burgers before the customers lose patience.",
    "controls": "Mouse only.",
    "old_paths": [
     "papas2/papas-burgeria.html",
     "papas/papas-burgeria.html"
+   ],
+   "cats": [
+    "cooking"
    ]
   },
   {
    "slug": "papas-cheeseria",
    "title": "Papa's Cheeseria",
    "path": "https://en.gameslol.net/data/awayjs/papa/cheeseria.html",
-   "category": "sim",
+   "category": "cooking",
    "tags": [],
    "description": "Make grilled cheese sandwiches to order, with fries on the side.",
    "controls": "Mouse only.",
    "old_paths": [
     "papas2/papas-cheeseria.html",
     "papas/papas-cheeseria.html"
+   ],
+   "cats": [
+    "cooking"
    ]
   },
   {
    "slug": "papas-cupcakeria",
    "title": "Papa's Cupcakeria",
    "path": "https://www.gameslol.net/data/waflash/index.php?g=109",
-   "category": "sim",
+   "category": "cooking",
    "tags": [],
    "description": "Pour batter, bake and frost cupcakes for a line of picky customers.",
    "controls": "Mouse only.",
    "old_paths": [
     "papas2/papas-cupcakeria.html",
     "papas/papas-cupcakeria.html"
+   ],
+   "cats": [
+    "cooking"
    ]
   },
   {
    "slug": "papas-donuteria",
    "title": "Papa's Donuteria",
    "path": "https://www.archive.play-games.com/games/ruffle/?swf=papasdonuteria.swf&name=Papa%27s%20Donuteria&warn=false",
-   "category": "sim",
+   "category": "cooking",
    "tags": [],
    "description": "Cut, fry and decorate donuts at the theme park's donut shop.",
    "controls": "Mouse only.",
    "old_paths": [
     "papas2/papas-donuteria.html",
     "papas/papas-donuteria.html"
+   ],
+   "cats": [
+    "cooking"
    ]
   },
   {
    "slug": "papas-hot-doggeria",
    "title": "Papa's Hot Doggeria",
    "path": "games/papas-hot-doggeria/index.html",
-   "category": "sim",
+   "category": "cooking",
    "tags": [],
    "description": "Grill hot dogs, add toppings and pour drinks for the fans at the stadium.",
    "controls": "Mouse only.",
    "old_paths": [
     "papas2/papas-hot-doggeria.html",
     "papas/papas-hot-doggeria.html"
+   ],
+   "cats": [
+    "cooking"
    ]
   },
   {
    "slug": "papas-pastaria",
    "title": "Papa's Pastaria",
    "path": "https://www.archive.play-games.com/games/waflash/?swf=papaspastaria.swf&name=Papa%27s%20Pastaria",
-   "category": "sim",
+   "category": "cooking",
    "tags": [],
    "description": "Boil the pasta, add sauce and toppings, and toast the bread for each order.",
    "controls": "Mouse only.",
    "old_paths": [
     "papas2/papas-pastaria.html",
     "papas/papas-pastaria.html"
+   ],
+   "cats": [
+    "cooking"
    ]
   },
   {
    "slug": "papas-sushiria",
    "title": "Papa's Sushiria",
    "path": "https://www.gameslol.net/data/waflash/index.php?g=1285",
-   "category": "sim",
+   "category": "cooking",
    "tags": [],
    "description": "Cook the rice, roll and slice sushi, and brew bubble tea to match every ticket.",
    "controls": "Mouse only.",
    "old_paths": [
     "papas2/papas-sushiria.html",
     "papas/papas-sushiria.html"
+   ],
+   "cats": [
+    "cooking"
    ]
   },
   {
    "slug": "papas-taco-mia",
    "title": "Papa's Taco Mia",
    "path": "games/papas-taco-mia/index.html",
-   "category": "sim",
+   "category": "cooking",
    "tags": [],
    "description": "Cook the meat, build tacos and keep the customers happy at Papa's taco shop.",
    "controls": "Mouse only.",
    "old_paths": [
     "papas2/papas-taco-mia.html",
     "papas/papas-taco-mia.html"
+   ],
+   "cats": [
+    "cooking"
    ]
   },
   {
    "slug": "papas-wingeria",
    "title": "Papa's Wingeria",
    "path": "https://www.gameslol.net/data/waflash/index.php?g=1730",
-   "category": "sim",
+   "category": "cooking",
    "tags": [],
    "description": "Fry wings, toss them in sauce and arrange each plate just right.",
    "controls": "Mouse only.",
    "old_paths": [
     "papas2/papas-wingeria.html",
     "papas/papas-wingeria.html"
+   ],
+   "cats": [
+    "cooking"
    ]
   },
   {
@@ -1035,18 +1319,27 @@
    "controls": "Arrow keys to move.",
    "old_paths": [
     "maze.html"
+   ],
+   "cats": [
+    "puzzle",
+    "mini"
    ]
   },
   {
    "slug": "pokemon",
    "title": "2048 Pokémon",
    "path": "games/pokemon/index.html",
-   "category": "puzzle",
+   "category": "casual",
    "tags": [],
    "description": "2048 with monsters instead of numbers. Merge two of the same to evolve them into the next one.",
    "controls": "Arrow keys or swipe to slide the tiles.",
    "old_paths": [
     "pokemon/index.html"
+   ],
+   "cats": [
+    "casual",
+    "classic",
+    "mini"
    ]
   },
   {
@@ -1059,6 +1352,10 @@
    "controls": "Move the mouse or use the arrow keys to slide the paddle.",
    "old_paths": [
     "brick-breaker.html"
+   ],
+   "cats": [
+    "arcade",
+    "mini"
    ]
   },
   {
@@ -1071,6 +1368,10 @@
    "controls": "Click a piece to rotate it.",
    "old_paths": [
     "Connect the Pipes.html"
+   ],
+   "cats": [
+    "puzzle",
+    "mini"
    ]
   },
   {
@@ -1083,6 +1384,10 @@
    "controls": "Click to place and upgrade towers.",
    "old_paths": [
     "HTML Tower Defence.html"
+   ],
+   "cats": [
+    "strategy",
+    "mini"
    ]
   },
   {
@@ -1095,18 +1400,27 @@
    "controls": "Left / right arrows, or the on-screen arrows.",
    "old_paths": [
     "mini_car_game.html"
+   ],
+   "cats": [
+    "racing",
+    "mini"
    ]
   },
   {
    "slug": "tic-tac-toe",
    "title": "Tic Tac Toe",
    "path": "games/tic-tac-toe/index.html",
-   "category": "board",
+   "category": "puzzle",
    "tags": [],
    "description": "Three in a row wins. Play noughts and crosses against a friend or the computer.",
    "controls": "Click a square to place your mark.",
    "old_paths": [
     "tic-tac-toe.html"
+   ],
+   "cats": [
+    "puzzle",
+    "two-player",
+    "mini"
    ]
   },
   {
@@ -1119,18 +1433,27 @@
    "controls": "Arrow keys to turn.",
    "old_paths": [
     "Snakegame.html"
+   ],
+   "legacy_id": "snake-game",
+   "cats": [
+    "arcade",
+    "mini"
    ]
   },
   {
    "slug": "audio-game",
    "title": "Music Game",
    "path": "games/audio-game/index.htm",
-   "category": "rhythm",
+   "category": "casual",
    "tags": [],
    "description": "A simple rhythm game: hit the notes as they reach the line, in time with the music.",
    "controls": "Press the matching keys as the notes arrive.",
    "old_paths": [
     "audio-game/index.htm"
+   ],
+   "cats": [
+    "casual",
+    "mini"
    ]
   },
   {
@@ -1143,6 +1466,10 @@
    "controls": "Click and drag to aim, release to shoot.",
    "old_paths": [
     "ball-shooting/index.html"
+   ],
+   "cats": [
+    "arcade",
+    "mini"
    ]
   },
   {
@@ -1155,6 +1482,11 @@
    "controls": "Left / right arrows to drive, R to restart.",
    "old_paths": [
     "box2d-car-game/index.htm"
+   ],
+   "legacy_id": "box2d-car-game",
+   "cats": [
+    "racing",
+    "mini"
    ]
   },
   {
@@ -1167,18 +1499,26 @@
    "controls": "Drag the dots with the mouse.",
    "old_paths": [
     "canvas-untangle-game/index.html"
+   ],
+   "cats": [
+    "puzzle",
+    "mini"
    ]
   },
   {
    "slug": "count-99",
    "title": "Count 99",
    "path": "games/count-99/index.html",
-   "category": "puzzle",
+   "category": "casual",
    "tags": [],
    "description": "Click the numbered boxes in order, as fast as you can, all the way up.",
    "controls": "Mouse only.",
    "old_paths": [
     "count-99/index.html"
+   ],
+   "cats": [
+    "casual",
+    "mini"
    ]
   },
   {
@@ -1191,30 +1531,43 @@
    "controls": "Click a card to flip it.",
    "old_paths": [
     "css3-matching-game/index.html"
+   ],
+   "cats": [
+    "puzzle",
+    "mini"
    ]
   },
   {
    "slug": "multiply-defense",
    "title": "Multiply Defense",
    "path": "games/multiply-defense/index.html",
-   "category": "learn",
+   "category": "strategy",
    "tags": [],
    "description": "Numbered blocks are falling. Pick two numbers that multiply to match a block and clear it before the stack lands.",
    "controls": "Click the numbers at the bottom.",
    "old_paths": [
     "multiply-defense/index.html"
+   ],
+   "cats": [
+    "strategy",
+    "mini"
    ]
   },
   {
    "slug": "ping-pong",
    "title": "Ping Pong",
    "path": "games/ping-pong/index.html",
-   "category": "sports",
+   "category": "arcade",
    "tags": [],
    "description": "Bare-bones Pong. Keep the ball out of your goal and get it past the other paddle.",
    "controls": "Move the mouse to slide your paddle.",
    "old_paths": [
     "pingpoing/index.html"
+   ],
+   "cats": [
+    "arcade",
+    "sports",
+    "mini"
    ]
   },
   {
@@ -1227,13 +1580,17 @@
    "controls": "Any key to start, then left / right arrows.",
    "old_paths": [
     "rush/index.html"
+   ],
+   "cats": [
+    "arcade",
+    "mini"
    ]
   },
   {
    "slug": "we-become-what-we-behold",
    "title": "We Become What We Behold",
    "path": "games/we-become-what-we-behold/index.html",
-   "category": "story",
+   "category": "casual",
    "tags": [],
    "description": "A five-minute game about news cycles, vicious cycles and infinite cycles. Point your camera at what the crowd does and see what happens.",
    "controls": "Move the mouse to aim the camera, click to take a photo.",
@@ -1242,6 +1599,9 @@
    "source": "https://github.com/ncase/wbwwb",
    "old_paths": [
     "wbwwb/index.html"
+   ],
+   "cats": [
+    "casual"
    ]
   },
   {
@@ -1257,6 +1617,9 @@
    "source": "https://github.com/bencoder/js13k-2019",
    "old_paths": [
     "xx142-b2exe/index.html"
+   ],
+   "cats": [
+    "shooter"
    ]
   },
   {
@@ -1275,13 +1638,16 @@
    "source": "https://github.com/swift502/Sketchbook",
    "old_paths": [
     "sketchbook/index.html"
+   ],
+   "cats": [
+    "creative"
    ]
   },
   {
    "slug": "a-dark-room",
    "title": "A Dark Room",
    "path": "games/a-dark-room/index.html",
-   "category": "idle",
+   "category": "clicker",
    "tags": [],
    "description": "Minimalist text adventure that starts with lighting a fire in a dark room and slowly unfolds into village building, exploration and combat.",
    "controls": "Mouse; keyboard (arrows/WASD) on the world map.",
@@ -1289,7 +1655,12 @@
    "license": "MPL-2.0",
    "source": "https://github.com/doublespeakgames/adarkroom",
    "added": "2026-12-13",
-   "featured": true
+   "featured": true,
+   "cats": [
+    "clicker",
+    "popular",
+    "casual"
+   ]
   },
   {
    "slug": "hextris",
@@ -1303,7 +1674,11 @@
    "license": "GPL-3.0",
    "source": "https://github.com/Hextris/hextris",
    "added": "2026-12-13",
-   "featured": true
+   "featured": true,
+   "cats": [
+    "puzzle",
+    "popular"
+   ]
   },
   {
    "slug": "flexbox-froggy",
@@ -1318,20 +1693,28 @@
    "author": "Thomas Park",
    "license": "MIT",
    "source": "https://github.com/thomaspark/flexboxfroggy",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "learn",
+    "puzzle"
+   ]
   },
   {
    "slug": "parable-of-the-polygons",
    "title": "Parable of the Polygons",
    "path": "games/parable-of-the-polygons/index.html",
-   "category": "sim",
+   "category": "casual",
    "tags": [],
    "description": "Playable essay about segregation: drag unhappy triangles and squares around and watch how small individual biases shape a whole society.",
    "controls": "Mouse (drag and drop).",
    "author": "Vi Hart and Nicky Case",
    "license": "CC0-1.0",
    "source": "https://github.com/ncase/polygons",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "casual",
+    "learn"
+   ]
   },
   {
    "slug": "elevator-saga",
@@ -1346,7 +1729,11 @@
    "author": "Magnus Wolffelt",
    "license": "MIT",
    "source": "https://github.com/magwo/elevatorsaga",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "learn",
+    "puzzle"
+   ]
   },
   {
    "slug": "server-survival",
@@ -1359,7 +1746,10 @@
    "author": "Kostyantyn Pshenychnyy",
    "license": "MIT",
    "source": "https://github.com/pshenok/server-survival",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "strategy"
+   ]
   },
   {
    "slug": "0h-h1",
@@ -1372,7 +1762,10 @@
    "author": "Q42 (Martin Kool)",
    "license": "MIT",
    "source": "https://github.com/florisluiten/0hh1",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle"
+   ]
   },
   {
    "slug": "0h-n0",
@@ -1385,20 +1778,27 @@
    "author": "Q42 (Martin Kool)",
    "license": "MIT",
    "source": "https://github.com/Techdojo/0hn0",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle"
+   ]
   },
   {
    "slug": "hauberk",
    "title": "Hauberk",
    "path": "games/hauberk/index.html",
-   "category": "rpg",
+   "category": "action",
    "tags": [],
    "description": "Full-featured ASCII roguelike dungeon crawler with classes, races, hundreds of items and monsters, and procedurally generated dungeons.",
    "controls": "Keyboard (documented in quick-reference.html).",
    "author": "Bob Nystrom",
    "license": "MIT",
    "source": "https://github.com/munificent/hauberk",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "action",
+    "strategy"
+   ]
   },
   {
    "slug": "isocity",
@@ -1411,7 +1811,10 @@
    "author": "Victor Ribeiro",
    "license": "MIT",
    "source": "https://github.com/victorqribeiro/isocity",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "creative"
+   ]
   },
   {
    "slug": "css-diner",
@@ -1426,7 +1829,11 @@
    "author": "Luke Pacholski",
    "license": "MPL-2.0",
    "source": "https://github.com/flukeout/flukeout.github.io",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "learn",
+    "puzzle"
+   ]
   },
   {
    "slug": "grid-garden",
@@ -1441,7 +1848,11 @@
    "author": "Thomas Park",
    "license": "MIT",
    "source": "https://github.com/thomaspark/gridgarden",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "learn",
+    "puzzle"
+   ]
   },
   {
    "slug": "kaboom",
@@ -1456,7 +1867,10 @@
    "author": "Pawel Marczewski",
    "license": "MIT",
    "source": "https://github.com/pwmarcz/kaboom",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle"
+   ]
   },
   {
    "slug": "emoji-minesweeper",
@@ -1471,7 +1885,11 @@
    "author": "Mu-An Chiou",
    "license": "MIT",
    "source": "https://github.com/muan/emoji-minesweeper",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle",
+    "classic"
+   ]
   },
   {
    "slug": "quantum-game-with-photons",
@@ -1484,20 +1902,26 @@
    "author": "Piotr Migdal, Patryk Hes, Michal Krupinski",
    "license": "MIT",
    "source": "https://github.com/stared/quantum-game",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle"
+   ]
   },
   {
    "slug": "trimps",
    "title": "Trimps",
    "path": "games/trimps/index.html",
-   "category": "idle",
+   "category": "clicker",
    "tags": [],
    "description": "Long-running incremental game: trap Trimps, put them to work and send them to fight through zone after zone, with deep prestige layers.",
    "controls": "Mouse; keyboard shortcuts.",
    "author": "Trimps (github.com/Trimps)",
    "license": "GPL-2.0",
    "source": "https://github.com/Trimps/Trimps.github.io",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "clicker"
+   ]
   },
   {
    "slug": "webgl-fluid-simulation",
@@ -1511,72 +1935,92 @@
    "license": "MIT",
    "source": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
    "added": "2026-12-13",
-   "featured": true
+   "featured": true,
+   "cats": [
+    "creative",
+    "popular"
+   ]
   },
   {
    "slug": "particle-clicker",
    "title": "Particle Clicker",
    "path": "games/particle-clicker/index.html",
-   "category": "idle",
+   "category": "clicker",
    "tags": [],
    "description": "Incremental game made at a CERN hackathon: run a particle detector, publish research, hire physicists and discover the Higgs boson while learning real particle physics.",
    "controls": "Mouse.",
    "author": "Particle Clicker team (CERN Webfest 2014)",
    "license": "MIT",
    "source": "https://github.com/particle-clicker/particle-clicker",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "clicker"
+   ]
   },
   {
    "slug": "shark-game",
    "title": "Shark Game",
    "path": "games/shark-game/index.html",
-   "category": "idle",
+   "category": "clicker",
    "tags": [],
    "description": "Text-based incremental game where you start as a lone shark catching fish and grow an underwater civilization of sharks, rays and crabs across several worlds.",
    "controls": "Mouse.",
    "author": "Cirrial",
    "license": "MIT",
    "source": "https://github.com/Cirrial/SharkGame",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "clicker"
+   ]
   },
   {
    "slug": "space-company",
    "title": "Space Company",
    "path": "games/space-company/index.html",
-   "category": "idle",
+   "category": "clicker",
    "tags": [],
    "description": "Incremental game about space mining: gather resources, research technology, build machines and expand from Earth to the solar system and beyond.",
    "controls": "Mouse.",
    "author": "Alex Scruton (sparticle999)",
    "license": "MIT",
    "source": "https://github.com/sparticle999/SpaceCompany",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "clicker"
+   ]
   },
   {
    "slug": "the-prestige-tree",
    "title": "The Prestige Tree",
    "path": "games/the-prestige-tree/index.html",
-   "category": "idle",
+   "category": "clicker",
    "tags": [],
    "description": "Incremental game built around a branching tree of prestige layers, each resetting the ones below it for new upgrades and mechanics.",
    "controls": "Mouse; keyboard hotkeys.",
    "author": "Jacorb (engine: Acamaeda's The Modding Tree)",
    "license": "MIT",
    "source": "https://github.com/Jacorb90/Prestige-Tree",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "clicker"
+   ]
   },
   {
    "slug": "yet-another-idle-rpg",
    "title": "Yet Another Idle RPG",
    "path": "games/yet-another-idle-rpg/index.html",
-   "category": "rpg",
+   "category": "action",
    "tags": [],
    "description": "Text-heavy idle RPG: fight through locations, level dozens of skills by using them, craft gear, and unlock story dialogue.",
    "controls": "Mouse.",
    "author": "miktaew",
    "license": "MIT",
    "source": "https://github.com/miktaew/yet-another-idle-rpg",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "action",
+    "clicker"
+   ]
   },
   {
    "slug": "the-qubit-factory",
@@ -1589,7 +2033,10 @@
    "author": "Glen Evenbly (AWS Labs)",
    "license": "Apache-2.0",
    "source": "https://github.com/awslabs/the-qubit-factory",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle"
+   ]
   },
   {
    "slug": "chess-ai",
@@ -1604,7 +2051,11 @@
    "author": "Zeyu (Zayne) Zhang",
    "license": "MIT",
    "source": "https://github.com/zeyu2001/chess-ai",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "board",
+    "strategy"
+   ]
   },
   {
    "slug": "battleboat",
@@ -1617,7 +2068,11 @@
    "author": "Bill Mei",
    "license": "MIT",
    "source": "https://github.com/billmei/battleboat",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "board",
+    "strategy"
+   ]
   },
   {
    "slug": "hearts",
@@ -1630,7 +2085,11 @@
    "author": "Yao Yujian",
    "license": "BSD-2-Clause",
    "source": "https://github.com/yyjhao/html5-hearts",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "board",
+    "classic"
+   ]
   },
   {
    "slug": "bagh-chal",
@@ -1645,7 +2104,11 @@
    "author": "sumn2u",
    "license": "BSD-3-Clause",
    "source": "https://github.com/sumn2u/baghchal",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "board",
+    "strategy"
+   ]
   },
   {
    "slug": "xiangqi-wizard-light",
@@ -1658,7 +2121,11 @@
    "author": "xqbase.com",
    "license": "GPL-2.0",
    "source": "https://github.com/xqbase/xqwlight",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "board",
+    "strategy"
+   ]
   },
   {
    "slug": "go",
@@ -1673,7 +2140,11 @@
    "author": "Ishmael Smyrnow",
    "license": "MIT",
    "source": "https://github.com/ismyrnow/Go",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "board",
+    "classic"
+   ]
   },
   {
    "slug": "html5-checkers",
@@ -1688,7 +2159,11 @@
    "author": "Jason Wong",
    "license": "GPL-2.0",
    "source": "https://github.com/codethejason/checkers",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "board",
+    "classic"
+   ]
   },
   {
    "slug": "vue-solitaire",
@@ -1701,7 +2176,11 @@
    "author": "Divyansh Tripathi",
    "license": "MIT",
    "source": "https://github.com/silent-lad/VueSolitaire",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "board",
+    "classic"
+   ]
   },
   {
    "slug": "loopy",
@@ -1714,7 +2193,10 @@
    "author": "Nicky Case",
    "license": "CC0-1.0",
    "source": "https://github.com/ncase/loopy",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "creative"
+   ]
   },
   {
    "slug": "parity",
@@ -1727,7 +2209,10 @@
    "author": "Abe Fehr",
    "license": "MIT",
    "source": "https://github.com/abejfehr/parity",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle"
+   ]
   },
   {
    "slug": "black-hole-square",
@@ -1740,7 +2225,10 @@
    "author": "Quinten Clause",
    "license": "MIT",
    "source": "https://github.com/Quinten/black-hole-square",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle"
+   ]
   },
   {
    "slug": "tricolors",
@@ -1753,7 +2241,10 @@
    "author": "LastLeaf",
    "license": "MIT",
    "source": "https://github.com/LastLeaf/tricolors",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle"
+   ]
   },
   {
    "slug": "klotski",
@@ -1766,7 +2257,11 @@
    "author": "Yong Su (jeantimex)",
    "license": "MIT",
    "source": "https://github.com/jeantimex/klotski",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle",
+    "classic"
+   ]
   },
   {
    "slug": "sudoku",
@@ -1779,7 +2274,11 @@
    "author": "Andrey Nering",
    "license": "MIT",
    "source": "https://github.com/andreynering/sudoku",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle",
+    "classic"
+   ]
   },
   {
    "slug": "nonogram",
@@ -1792,33 +2291,42 @@
    "author": "monkeyArms",
    "license": "MIT",
    "source": "https://github.com/monkeyArms/nonogram",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle"
+   ]
   },
   {
    "slug": "cursed-souls",
    "title": "Cursed Souls",
    "path": "games/cursed-souls/index.html",
-   "category": "rpg",
+   "category": "action",
    "tags": [],
    "description": "Coffee-break ASCII roguelike built on rot.js: explore the dungeon, collect power orbs, fight enemies and dive to the bottom level to end your curse.",
    "controls": "Keyboard (vi-keys/arrows; see in-game help).",
    "author": "Bozar",
    "license": "MIT",
    "source": "https://github.com/Bozar/cursedSouls",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "action"
+   ]
   },
   {
    "slug": "ethereal-farm",
    "title": "Ethereal Farm",
    "path": "games/ethereal-farm/index.html",
-   "category": "idle",
+   "category": "clicker",
    "tags": [],
    "description": "Incremental farming game: plant crops on a grid for seeds and spores, then transcend to an ethereal field with permanent upgrades, automation and challenges.",
    "controls": "Mouse; keyboard shortcuts.",
    "author": "Lode Vandevenne",
    "license": "GPL-3.0",
    "source": "https://github.com/lvandeve/etherealfarm",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "clicker"
+   ]
   },
   {
    "slug": "project-sand",
@@ -1832,7 +2340,11 @@
    "license": "GPL-3.0",
    "source": "https://github.com/joshdon/ProjectSand",
    "added": "2026-12-13",
-   "featured": true
+   "featured": true,
+   "cats": [
+    "creative",
+    "popular"
+   ]
   },
   {
    "slug": "cellpond",
@@ -1845,20 +2357,28 @@
    "author": "Lu Wilson (TodePond)",
    "license": "MIT",
    "source": "https://github.com/TodePond/CellPond",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "creative"
+   ]
   },
   {
    "slug": "conway-s-game-of-life-hashlife",
    "title": "Game of Life",
    "path": "games/conway-s-game-of-life-hashlife/index.html",
-   "category": "sim",
+   "category": "casual",
    "tags": [],
    "description": "Fast Game of Life with an infinite zoomable field, pattern library import and the Hashlife algorithm for huge patterns.",
    "controls": "Mouse (draw, drag, wheel zoom), keyboard shortcuts.",
    "author": "Fabian Hemmer (copy)",
    "license": "BSD-2-Clause",
    "source": "https://github.com/copy/life",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "casual",
+    "creative",
+    "classic"
+   ]
   },
   {
    "slug": "fluid-paint",
@@ -1871,7 +2391,10 @@
    "author": "David Li",
    "license": "MIT",
    "source": "https://github.com/dli/paint",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "creative"
+   ]
   },
   {
    "slug": "harmony",
@@ -1884,7 +2407,10 @@
    "author": "Ricardo Cabello (Mr.doob)",
    "license": "GPL-3.0",
    "source": "https://github.com/mrdoob/harmony",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "creative"
+   ]
   },
   {
    "slug": "tonematrix-redux",
@@ -1897,7 +2423,10 @@
    "author": "Wolfy (lupine-dev), after Andre Michelle's ToneMatrix",
    "license": "GPL-3.0",
    "source": "https://github.com/lupine-dev/ToneMatrixRedux",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "creative"
+   ]
   },
   {
    "slug": "beepbox-3-0",
@@ -1910,7 +2439,10 @@
    "author": "John Nesky",
    "license": "MIT",
    "source": "https://github.com/johnnesky/beepbox",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "creative"
+   ]
   },
   {
    "slug": "word-pluck",
@@ -1926,7 +2458,11 @@
    "author": "Kailash Nadh",
    "license": "MIT",
    "source": "https://github.com/knadh/wordpluck",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "learn",
+    "puzzle"
+   ]
   },
   {
    "slug": "quickqwerty",
@@ -1941,7 +2477,10 @@
    "author": "Susam Pal",
    "license": "MIT",
    "source": "https://github.com/susam/quickqwerty",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "learn"
+   ]
   },
   {
    "slug": "typing-test",
@@ -1956,7 +2495,11 @@
    "author": "Salman Shaikh",
    "license": "MIT",
    "source": "https://github.com/slmnsh/typing-test",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "learn",
+    "mini"
+   ]
   },
   {
    "slug": "train-shunting-beaver-games",
@@ -1969,7 +2512,10 @@
    "author": "Neil Fraser",
    "license": "Apache-2.0",
    "source": "https://github.com/NeilFraser/beaver-games",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle"
+   ]
   },
   {
    "slug": "elematter",
@@ -1982,7 +2528,10 @@
    "author": "Jack Rugile",
    "license": "MIT",
    "source": "https://github.com/jackrugile/elematter-js13k",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "strategy"
+   ]
   },
   {
    "slug": "hexgl",
@@ -1998,7 +2547,11 @@
    "license": "MIT",
    "source": "https://github.com/BKcore/HexGL",
    "added": "2026-12-13",
-   "featured": true
+   "featured": true,
+   "cats": [
+    "racing",
+    "popular"
+   ]
   },
   {
    "slug": "space-huggers",
@@ -2012,7 +2565,11 @@
    "license": "GPL-3.0",
    "source": "https://github.com/KilledByAPixel/SpaceHuggers",
    "added": "2026-12-13",
-   "featured": true
+   "featured": true,
+   "cats": [
+    "platformer",
+    "popular"
+   ]
   },
   {
    "slug": "dante",
@@ -2027,7 +2584,10 @@
    "author": "Salvatore Previti, Ben Clark and team; music by Ryan Malm",
    "license": "MIT",
    "source": "https://github.com/SalvatorePreviti/js13k-2022",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "platformer"
+   ]
   },
   {
    "slug": "underrun",
@@ -2040,7 +2600,10 @@
    "author": "Dominic Szablewski (phoboslab)",
    "license": "MIT",
    "source": "https://github.com/phoboslab/underrun",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "shooter"
+   ]
   },
   {
    "slug": "n-gon",
@@ -2054,7 +2617,11 @@
    "license": "GPL-3.0",
    "source": "https://github.com/landgreen/n-gon",
    "added": "2026-12-13",
-   "featured": true
+   "featured": true,
+   "cats": [
+    "action",
+    "popular"
+   ]
   },
   {
    "slug": "radius-raid",
@@ -2068,7 +2635,11 @@
    "license": "MIT",
    "source": "https://github.com/jackrugile/radius-raid-js13k",
    "added": "2026-12-13",
-   "featured": true
+   "featured": true,
+   "cats": [
+    "shooter",
+    "popular"
+   ]
   },
   {
    "slug": "tower-building",
@@ -2082,7 +2653,11 @@
    "license": "MIT",
    "source": "https://github.com/iamkun/tower_game",
    "added": "2026-12-13",
-   "featured": true
+   "featured": true,
+   "cats": [
+    "arcade",
+    "popular"
+   ]
   },
   {
    "slug": "infernal-throne",
@@ -2095,7 +2670,10 @@
    "author": "Ariel Wexler (arikwex)",
    "license": "MIT",
    "source": "https://github.com/arikwex/infernal-sigil",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "platformer"
+   ]
   },
   {
    "slug": "onoff",
@@ -2108,7 +2686,10 @@
    "author": "Daniel Marino and Brad Dunbar",
    "license": "MIT",
    "source": "https://github.com/starzonmyarmz/js13k-2018",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "platformer"
+   ]
   },
   {
    "slug": "robo-rescue",
@@ -2121,7 +2702,10 @@
    "author": "Frank Force (KilledByAPixel)",
    "license": "MIT",
    "source": "https://github.com/KilledByAPixel/LittleJSArcade",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "shooter"
+   ]
   },
   {
    "slug": "emoji-survivors",
@@ -2134,7 +2718,10 @@
    "author": "Frank Force (KilledByAPixel)",
    "license": "MIT",
    "source": "https://github.com/KilledByAPixel/LittleJSArcade",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "action"
+   ]
   },
   {
    "slug": "the-wandering-wraith",
@@ -2147,7 +2734,10 @@
    "author": "Mateusz Tomczyk (tulustul)",
    "license": "MIT",
    "source": "https://github.com/tulustul/The-Wandering-Wraith",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "platformer"
+   ]
   },
   {
    "slug": "hue-jumper",
@@ -2160,7 +2750,10 @@
    "author": "Frank Force (KilledByAPixel)",
    "license": "GPL-3.0",
    "source": "https://github.com/KilledByAPixel/HueJumper2k",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "racing"
+   ]
   },
   {
    "slug": "pool",
@@ -2174,7 +2767,11 @@
    "license": "MIT",
    "source": "https://github.com/KilledByAPixel/LittleJSArcade",
    "added": "2026-12-13",
-   "featured": true
+   "featured": true,
+   "cats": [
+    "sports",
+    "popular"
+   ]
   },
   {
    "slug": "stolen-sword",
@@ -2187,7 +2784,10 @@
    "author": "Chiao Gu",
    "license": "MIT",
    "source": "https://github.com/chiaogu/stolen-sword",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "action"
+   ]
   },
   {
    "slug": "minipunk",
@@ -2202,7 +2802,10 @@
    "author": "Cody Ebberson",
    "license": "MIT",
    "source": "https://github.com/codyebberson/js13k-minipunk",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "shooter"
+   ]
   },
   {
    "slug": "the-last-spartan",
@@ -2215,7 +2818,10 @@
    "author": "ferronsays",
    "license": "MIT",
    "source": "https://github.com/ferronsays/js13k-TheLastSpartan",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "action"
+   ]
   },
   {
    "slug": "astray",
@@ -2230,7 +2836,10 @@
    "author": "Rye Terrell (wwwtyro)",
    "license": "Unlicense",
    "source": "https://github.com/wwwtyro/Astray",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "puzzle"
+   ]
   },
   {
    "slug": "chess-pursuit",
@@ -2245,7 +2854,11 @@
    "author": "Saturnyn",
    "license": "MIT",
    "source": "https://github.com/Saturnyn/ChessPursuit",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade",
+    "strategy"
+   ]
   },
   {
    "slug": "fluid-particles",
@@ -2258,7 +2871,10 @@
    "author": "David Li",
    "license": "MIT",
    "source": "https://github.com/dli/fluid",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "creative"
+   ]
   },
   {
    "slug": "powerwing",
@@ -2271,7 +2887,10 @@
    "author": "Frank Force (KilledByAPixel)",
    "license": "MIT",
    "source": "https://github.com/KilledByAPixel/LittleJSArcade",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "shooter"
+   ]
   },
   {
    "slug": "speedway",
@@ -2284,7 +2903,10 @@
    "author": "Frank Force (KilledByAPixel)",
    "license": "MIT",
    "source": "https://github.com/KilledByAPixel/LittleJSArcade",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "racing"
+   ]
   },
   {
    "slug": "micro-racer",
@@ -2297,7 +2919,10 @@
    "author": "Frank Force (KilledByAPixel)",
    "license": "MIT",
    "source": "https://github.com/KilledByAPixel/LittleJSArcade",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "racing"
+   ]
   },
   {
    "slug": "mini-golf",
@@ -2310,7 +2935,10 @@
    "author": "Frank Force (KilledByAPixel)",
    "license": "MIT",
    "source": "https://github.com/KilledByAPixel/LittleJSArcade",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "sports"
+   ]
   },
   {
    "slug": "free-throw",
@@ -2323,7 +2951,10 @@
    "author": "Frank Force (KilledByAPixel)",
    "license": "MIT",
    "source": "https://github.com/KilledByAPixel/LittleJSArcade",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "sports"
+   ]
   },
   {
    "slug": "pinball",
@@ -2336,7 +2967,11 @@
    "author": "Frank Force (KilledByAPixel)",
    "license": "MIT",
    "source": "https://github.com/KilledByAPixel/LittleJSArcade",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade",
+    "classic"
+   ]
   },
   {
    "slug": "andromeda-invaders",
@@ -2349,7 +2984,11 @@
    "author": "Susam Pal",
    "license": "MIT",
    "source": "https://github.com/susam/invaders",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "shooter",
+    "arcade"
+   ]
   },
   {
    "slug": "coil",
@@ -2362,7 +3001,10 @@
    "author": "Hakim El Hattab",
    "license": "MIT",
    "source": "https://github.com/leereilly/Coil",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade"
+   ]
   },
   {
    "slug": "highway-404",
@@ -2375,7 +3017,10 @@
    "author": "Jerome Lecomte (herebefrogs)",
    "license": "MIT",
    "source": "https://github.com/herebefrogs/highway-404",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "racing"
+   ]
   },
   {
    "slug": "spacecraft",
@@ -2388,7 +3033,10 @@
    "author": "Csaba Tuncsik (tricsi)",
    "license": "MIT",
    "source": "https://github.com/tricsi/spacecraft",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade"
+   ]
   },
   {
    "slug": "hyperspace-garbage-collection",
@@ -2401,7 +3049,10 @@
    "author": "Raymond Zhou (razh)",
    "license": "MIT",
    "source": "https://github.com/razh/game-off-2013",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade"
+   ]
   },
   {
    "slug": "bullet-hell",
@@ -2414,7 +3065,10 @@
    "author": "selenebun",
    "license": "MIT",
    "source": "https://github.com/selenebun/bullethell",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "shooter"
+   ]
   },
   {
    "slug": "hurry",
@@ -2427,7 +3081,10 @@
    "author": "Hugh Kennedy (hughsk)",
    "license": "MIT",
    "source": "https://github.com/hughsk/ludum-dare-27",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "shooter"
+   ]
   },
   {
    "slug": "starship-sorades-13k",
@@ -2440,7 +3097,10 @@
    "author": "Thiemo Maettig; sound by Sven Gramatke",
    "license": "CC-BY-SA-3.0-DE",
    "source": "https://github.com/maettig/starship-sorades-13k",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "shooter"
+   ]
   },
   {
    "slug": "submersible-warship-2063",
@@ -2453,7 +3113,10 @@
    "author": "Jerome Lecomte (herebefrogs); music by Mark Sparling",
    "license": "MIT",
    "source": "https://github.com/herebefrogs/submersible-warship-2063",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "action"
+   ]
   },
   {
    "slug": "logout",
@@ -2468,7 +3131,10 @@
    "author": "Michal Budzynski and Stas Malolepszy (piesku)",
    "license": "ISC",
    "source": "https://github.com/piesku/LOGOUT",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "action"
+   ]
   },
   {
    "slug": "escape",
@@ -2483,7 +3149,10 @@
    "author": "Michal Budzynski and Stas Malolepszy (piesku)",
    "license": "ISC",
    "source": "https://github.com/piesku/urwisek",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "platformer"
+   ]
   },
   {
    "slug": "drone-tank-arena",
@@ -2498,7 +3167,10 @@
    "author": "Gaetan Renaudeau (gre)",
    "license": "MIT",
    "source": "https://github.com/gre/dta",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "shooter"
+   ]
   },
   {
    "slug": "shutter-asylum",
@@ -2511,7 +3183,10 @@
    "author": "Mateusz Tomczyk (tulustul)",
    "license": "MIT",
    "source": "https://github.com/tulustul/shutter-asylum",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "shooter"
+   ]
   },
   {
    "slug": "a-day-in-the-life",
@@ -2526,7 +3201,10 @@
    "author": "Mattia Fortunati",
    "license": "MIT",
    "source": "https://github.com/MattiaFortunati/a_day_in_the_life",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade"
+   ]
   },
   {
    "slug": "jetdash",
@@ -2541,7 +3219,10 @@
    "author": "Frank Force (KilledByAPixel)",
    "license": "MIT",
    "source": "https://github.com/KilledByAPixel/LittleJSArcade",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade"
+   ]
   },
   {
    "slug": "save-the-forest",
@@ -2554,20 +3235,27 @@
    "author": "Varun Malhotra (softvar)",
    "license": "MIT",
    "source": "https://github.com/softvar/save-the-forest",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade"
+   ]
   },
   {
    "slug": "audio-dash",
    "title": "Audio Dash",
    "path": "games/audio-dash/index.html",
-   "category": "rhythm",
+   "category": "arcade",
    "tags": [],
    "description": "Rhythm dodger that generates its level from any song you load from your own device, so each track becomes a new course. js13kGames 2018.",
    "controls": "Pick a song from your device with the mouse, then use the keyboard to dodge.",
    "author": "Steven Lambert (straker)",
    "license": "MIT",
    "source": "https://github.com/straker/js13k-2018",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade",
+    "creative"
+   ]
   },
   {
    "slug": "astroblast",
@@ -2580,7 +3268,10 @@
    "author": "Frank Force (KilledByAPixel)",
    "license": "MIT",
    "source": "https://github.com/KilledByAPixel/LittleJSArcade",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "shooter"
+   ]
   },
   {
    "slug": "tank-combat",
@@ -2595,7 +3286,11 @@
    "author": "Frank Force (KilledByAPixel)",
    "license": "MIT",
    "source": "https://github.com/KilledByAPixel/LittleJSArcade",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "shooter",
+    "action"
+   ]
   },
   {
    "slug": "air-hockey-webgl",
@@ -2610,7 +3305,10 @@
    "author": "Imanol Fernandez (MortimerGoro)",
    "license": "MIT",
    "source": "https://github.com/MortimerGoro/AirHockeyWebGL",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "sports"
+   ]
   },
   {
    "slug": "pin-climb",
@@ -2623,7 +3321,10 @@
    "author": "Kenta Cho (ABA Games)",
    "license": "MIT",
    "source": "https://github.com/abagames/crisp-game-lib-11-games",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade"
+   ]
   },
   {
    "slug": "charge-beam",
@@ -2636,7 +3337,10 @@
    "author": "Kenta Cho (ABA Games)",
    "license": "MIT",
    "source": "https://github.com/abagames/crisp-game-lib-11-games",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade"
+   ]
   },
   {
    "slug": "flip-o",
@@ -2649,7 +3353,10 @@
    "author": "Kenta Cho (ABA Games)",
    "license": "MIT",
    "source": "https://github.com/abagames/crisp-game-lib-11-games",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade"
+   ]
   },
   {
    "slug": "pillars-3d",
@@ -2662,7 +3369,10 @@
    "author": "Kenta Cho (ABA Games)",
    "license": "MIT",
    "source": "https://github.com/abagames/crisp-game-lib-11-games",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade"
+   ]
   },
   {
    "slug": "spacepi",
@@ -2675,7 +3385,10 @@
    "author": "Jack Rugile",
    "license": "MIT",
    "source": "https://github.com/jackrugile/spacepi-js13k",
-   "added": "2026-12-13"
+   "added": "2026-12-13",
+   "cats": [
+    "arcade"
+   ]
   },
   {
    "slug": "fun-liquid",
@@ -2688,6 +3401,265 @@
    "author": "Christopher Wellons (skeeto)",
    "license": "Unlicense",
    "source": "https://github.com/skeeto/fun-liquid",
+   "added": "2026-12-13",
+   "cats": [
+    "creative"
+   ]
+  },
+  {
+   "slug": "the-evolution-of-trust",
+   "title": "The Evolution of Trust",
+   "path": "games/the-evolution-of-trust/index.html",
+   "category": "learn",
+   "cats": [
+    "learn",
+    "casual",
+    "popular"
+   ],
+   "tags": [],
+   "description": "Interactive guide to the game theory of trust. Play the repeated prisoner's dilemma against different characters, then watch whole populations evolve to see why cooperation spreads or collapses. Takes about 30 minutes.",
+   "controls": "Mouse.",
+   "author": "Nicky Case",
+   "license": "CC0-1.0",
+   "source": "https://github.com/ncase/trust",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "evolve",
+   "title": "Evolve",
+   "path": "games/evolve/index.html",
+   "category": "clicker",
+   "cats": [
+    "clicker",
+    "strategy",
+    "popular"
+   ],
+   "tags": [],
+   "description": "Incremental game about evolving a civilization from primordial ooze into a space-faring empire. Mixes clicking, idling and lots of resource management, with many species and prestige resets.",
+   "controls": "Mouse.",
+   "author": "Demagorddon (Peter Motschmann)",
+   "license": "MPL-2.0",
+   "source": "https://github.com/pmotschmann/Evolve",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "civclicker",
+   "title": "CivClicker",
+   "path": "games/civclicker/index.html",
+   "category": "clicker",
+   "cats": [
+    "clicker",
+    "strategy"
+   ],
+   "tags": [],
+   "description": "One of the original incremental games. Gather food, wood and stone by hand, grow a village into an empire, assign workers, buy upgrades and raid your neighbours.",
+   "controls": "Mouse.",
+   "author": "Katherine Stark, Scott A. Colcord and Luke Nickerson (Deathray Games)",
+   "license": "GPL-3.0",
+   "source": "https://github.com/deathraygames/civ-clicker",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "progress-knight",
+   "title": "Progress Knight",
+   "path": "games/progress-knight/index.html",
+   "category": "clicker",
+   "cats": [
+    "clicker",
+    "casual"
+   ],
+   "tags": [],
+   "description": "Life-sim incremental set in a fantasy kingdom. Start as a beggar, train skills and climb the job ladders, then carry part of your progress into the next life when age catches up with you.",
+   "controls": "Mouse.",
+   "author": "Ihtasham (ihtasham42)",
+   "license": "Unlicense",
+   "source": "https://github.com/ihtasham42/progress-knight",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "gridland",
+   "title": "Gridland",
+   "path": "games/gridland/index.html",
+   "category": "puzzle",
+   "cats": [
+    "puzzle",
+    "strategy"
+   ],
+   "tags": [],
+   "description": "Match-three with a twist from the maker of A Dark Room. Match tiles by day to gather resources and build your village, then match by night to fight off the monsters.",
+   "controls": "Mouse or touch: drag a tile onto its neighbour to swap them.",
+   "author": "Michael Townsend (doublespeak games), music by Vince Nitro",
+   "license": "MPL-2.0",
+   "source": "https://github.com/doublespeakgames/gridland",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "the-deadlock-empire",
+   "title": "The Deadlock Empire",
+   "path": "games/the-deadlock-empire/index.html",
+   "category": "learn",
+   "cats": [
+    "learn",
+    "puzzle"
+   ],
+   "tags": [],
+   "description": "Programming puzzle game about concurrency. You play the scheduler: step the threads of small C# programs one instruction at a time until they deadlock or crash.",
+   "controls": "Mouse (step buttons); keyboard shortcuts for stepping and undo.",
+   "author": "Petr Hudeček and Michal Pokorný",
+   "license": "GPL-2.0",
+   "source": "https://github.com/deadlockempire/deadlockempire.github.io",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "tiny-yurts",
+   "title": "Tiny Yurts",
+   "path": "games/tiny-yurts/index.html",
+   "category": "strategy",
+   "cats": [
+    "strategy",
+    "casual"
+   ],
+   "tags": [],
+   "description": "Calm path-drawing strategy game. Link each yurt to farms of the same colour so the animals get looked after, and keep the network working as the map fills up. js13kGames 2023 entry.",
+   "controls": "Left click and drag to draw paths, right click to delete them.",
+   "author": "burntcustard",
+   "license": "MIT",
+   "source": "https://github.com/burntcustard/tiny-yurts",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "genetic-cars",
+   "title": "Genetic Cars",
+   "path": "games/genetic-cars/index.html",
+   "category": "creative",
+   "cats": [
+    "creative",
+    "casual"
+   ],
+   "tags": [],
+   "description": "Watch a genetic algorithm design cars. Each generation, the wobbly two-wheelers that drive farthest are bred and mutated; change the mutation rate, gravity and terrain to steer evolution.",
+   "controls": "Mouse (settings only; the cars drive themselves).",
+   "author": "Rafael Matsunaga (red42)",
+   "license": "Zlib",
+   "source": "https://github.com/red42/HTML5_Genetic_Cars",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "candy-box-2",
+   "title": "Candy Box 2",
+   "path": "games/candy-box-2/index.html",
+   "category": "clicker",
+   "cats": [
+    "clicker",
+    "popular"
+   ],
+   "tags": [],
+   "description": "ASCII-art adventure that starts with nothing but a candy counter and slowly opens into a full RPG with a village, a world map, quests, potions and plenty of secrets.",
+   "controls": "Mouse; arrow keys and space in some quests.",
+   "author": "aniwey",
+   "license": "GPL-3.0",
+   "source": "https://github.com/candybox2/candybox2.github.io",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "swarm-simulator",
+   "title": "Swarm Simulator",
+   "path": "games/swarm-simulator/index.html",
+   "category": "clicker",
+   "cats": [
+    "clicker",
+    "popular"
+   ],
+   "tags": [],
+   "description": "Idle game about growing a swarm of giant bugs. Hatch drones to gather meat, breed queens and nests that hatch more for you, and watch the numbers climb past the trillions.",
+   "controls": "Mouse.",
+   "author": "Evan Rosson (erosson)",
+   "license": "GPL-3.0",
+   "source": "https://github.com/swarmsim/swarm",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "vim-master",
+   "title": "VIM Master",
+   "path": "games/vim-master/index.html",
+   "category": "learn",
+   "cats": [
+    "learn"
+   ],
+   "tags": [],
+   "description": "Learn the Vim text editor by playing. Short interactive lessons teach motions and commands one at a time, with XP, combos and badges along the way.",
+   "controls": "Keyboard (Vim keys).",
+   "author": "RNZ (renzorlive)",
+   "license": "MIT",
+   "source": "https://github.com/renzorlive/vimmaster",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "invaderz",
+   "title": "InvaderZ",
+   "path": "games/invaderz/index.html",
+   "category": "shooter",
+   "cats": [
+    "shooter",
+    "arcade"
+   ],
+   "tags": [],
+   "description": "Space shooter where the invaders evolve. A genetic algorithm breeds every new wave from the shapes that got closest to Earth, so they get harder to hit the longer you last.",
+   "controls": "Left/Right arrows or A/D to move, Space to shoot; on-screen buttons on touch screens.",
+   "author": "Victor Ribeiro",
+   "license": "MIT",
+   "source": "https://github.com/victorqribeiro/invaderz",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "fireflies",
+   "title": "Fireflies",
+   "path": "games/fireflies/index.html",
+   "category": "creative",
+   "cats": [
+    "creative",
+    "learn"
+   ],
+   "tags": [],
+   "description": "Short interactive explainer about how thousands of fireflies end up flashing in sync. Stir up the swarm, switch the rules on and off and watch order emerge.",
+   "controls": "Mouse (click and drag).",
+   "author": "Nicky Case",
+   "license": "CC0-1.0",
+   "source": "https://github.com/ncase/fireflies",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "the-pond",
+   "title": "The Pond",
+   "path": "games/the-pond/index.html",
+   "category": "casual",
+   "cats": [
+    "casual",
+    "arcade"
+   ],
+   "tags": [],
+   "description": "Minimalist survival game in a dark pond. You are a small glowing fish: eat the fish smaller than you to grow, and stay away from the bigger ones.",
+   "controls": "Hold the mouse button or touch to swim toward the pointer; arrow keys or WASD also work.",
+   "author": "Zolmeister, music by Chrissi J",
+   "license": "GPL-3.0",
+   "source": "https://github.com/Zolmeister/pond",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "simon-tathams-puzzles",
+   "title": "Simon Tatham's Puzzles",
+   "path": "games/simon-tathams-puzzles/index.html",
+   "category": "puzzle",
+   "cats": [
+    "puzzle",
+    "classic"
+   ],
+   "tags": [],
+   "description": "Simon Tatham's Portable Puzzle Collection in one app: dozens of logic puzzles such as Mines, Net, Bridges, Loopy, Solo, Untangle and Light Up, each with endless generated levels.",
+   "controls": "Mouse or touch; the top bar has New, Restart, Undo, Solve and Type, and the arrow goes back to the puzzle list.",
+   "author": "Simon Tatham and contributors; web app build by Chris Wellons (skeeto)",
+   "license": "MIT",
+   "source": "https://github.com/skeeto/tatham-puzzles",
    "added": "2026-12-13"
   }
  ],

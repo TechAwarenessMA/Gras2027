@@ -1,0 +1,6 @@
+Source: https://github.com/skeeto/tatham-puzzles
+Branch: gh-pages
+Folder: /
+Commit: 1e4f2c011e7ce625e92fefcb66e7582cba79cbed
+License: MIT
+Note: LICENCE copied from the main branch (gh-pages holds only the built files). Upstream collection: https://www.chiark.greenend.org.uk/~sgtatham/puzzles/

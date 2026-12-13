@@ -1,0 +1,6 @@
+Source: https://github.com/deadlockempire/deadlockempire.github.io
+Branch: master
+Folder: /
+Commit: c30c231fb8468f2b6e17d1bb0def6d304d88b539
+License: GPL-2.0 (COPYING)
+Note: three large background photos that no page references (img/italian-landscape-mountains-nature.jpg, img/landscape-mountains-nature-clouds.jpg, img/landscape-mountains-nature-lake.jpg) were left out to keep the folder small.

@@ -1,130 +1,189 @@
-/* Home page: search, category chips, favourites, "jump back in". */
+/* Home page: category pages (#c/<id>), favourites and recently played pages,
+   search, and the arrows on each carousel. The rows themselves are already in
+   the page; this only swaps between them and a grid of results. */
 (function () {
   'use strict';
   var Site = window.Site;
-  var all = document.getElementById('all-games');
-  if (!all) return;
+  var home = document.getElementById('home');
+  var view = document.getElementById('view');
+  if (!Site || !home || !view) return;
 
-  var cards = Array.prototype.slice.call(all.querySelectorAll('.card'));
-  var bySlug = {};
-  cards.forEach(function (c) {
-    bySlug[c.dataset.slug] = c;
-    c.dataset.search = (c.dataset.title + ' ' + c.dataset.cat + ' ' + (c.dataset.tags || '')).toLowerCase();
+  var GAMES = Site.games;
+  var CATS = window.GAME_CATEGORIES || [];
+  var icon = window.iconSVG;
+  var catById = {};
+  CATS.forEach(function (c) { catById[c.id] = c; });
+  GAMES.forEach(function (g) {
+    g.search = (g.name + ' ' + g.cats.map(function (c) { return catById[c] ? catById[c].name : c; }).join(' ') +
+      ' ' + (g.tags || []).join(' ')).toLowerCase();
   });
 
-  var input = document.getElementById('search');
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-cat]'));
-  var rails = Array.prototype.slice.call(document.querySelectorAll('[data-rail]'));
-  var heading = document.getElementById('all-title');
-  var count = document.getElementById('all-count');
-  var empty = document.getElementById('all-empty');
-  var infeed = Array.prototype.slice.call(all.querySelectorAll('.ad-infeed'));
-  var state = { q: '', cat: 'all' };
+  var searchInput = document.getElementById('game-search');
 
-  function favs() { return Site.store.get('g27:favs', []); }
-
-  function apply(push) {
-    var q = state.q.trim().toLowerCase();
-    var words = q.split(/\s+/).filter(Boolean);
-    var fav = state.cat === 'favorites' ? favs() : null;
-    var shown = 0;
-    cards.forEach(function (c) {
-      var ok = words.every(function (w) { return c.dataset.search.indexOf(w) !== -1; });
-      if (ok && fav) ok = fav.indexOf(c.dataset.slug) !== -1;
-      else if (ok && state.cat !== 'all') ok = c.dataset.cat === state.cat;
-      c.hidden = !ok;
-      if (ok) shown++;
-    });
-    var filtering = !!q || state.cat !== 'all';
-    rails.forEach(function (r) { r.hidden = filtering || r.dataset.empty === '1'; });
-    infeed.forEach(function (a) { a.hidden = filtering; });
-    chips.forEach(function (ch) { ch.setAttribute('aria-pressed', String(ch.dataset.cat === state.cat)); });
-    var label = 'All games';
-    if (state.cat === 'favorites') label = 'Your favorites';
-    else if (state.cat !== 'all') {
-      var active = chips.filter(function (ch) { return ch.dataset.cat === state.cat; })[0];
-      if (active) label = active.dataset.label;
-    }
-    if (q) label = 'Results for “' + state.q.trim() + '”' + (state.cat !== 'all' ? ' in ' + label : '');
-    heading.textContent = label;
-    count.textContent = shown + (shown === 1 ? ' game' : ' games');
-    empty.hidden = shown !== 0;
-    if (state.cat === 'favorites' && !q && shown === 0) {
-      empty.textContent = 'No favorites yet. Open a game and press the heart to save it here.';
-    } else {
-      empty.textContent = 'No games match that. Try a different word or category.';
-    }
-    if (push) {
-      var p = new URLSearchParams();
-      if (q) p.set('q', state.q.trim());
-      if (state.cat !== 'all') p.set('c', state.cat);
-      var qs = p.toString();
-      history.replaceState(null, '', qs ? '?' + qs : location.pathname);
-    }
+  function gamesInCat(id) {
+    var list = GAMES.filter(function (g) { return g.cats.indexOf(id) !== -1; });
+    // the catalogue is in the order games were added, so "New" reads from the end
+    return id === 'new' ? list.reverse() : list;
   }
 
-  var timer;
-  input.addEventListener('input', function () {
-    state.q = input.value;
-    apply(true);
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-      if (state.q.trim().length > 1) Site.track('search', { search_term: state.q.trim().toLowerCase() });
-    }, 1200);
+  function count(n) { return n + (n === 1 ? ' game' : ' games'); }
+
+  function showList(iconName, title, games, emptyText) {
+    view.innerHTML = '';
+    var h1 = document.createElement('h2');
+    h1.className = 'page-title';
+    h1.innerHTML = icon(iconName);
+    h1.appendChild(document.createTextNode(' ' + title));
+    view.appendChild(h1);
+    if (games.length) {
+      var sub = document.createElement('p');
+      sub.className = 'page-sub';
+      sub.textContent = count(games.length);
+      view.appendChild(sub);
+      var grid = document.createElement('div');
+      grid.className = 'games-grid';
+      games.forEach(function (g, i) {
+        // one labelled ad after the first dozen games, when a slot is set in data/site.json
+        if (i === AD_AFTER && view.dataset.adSlot && games.length > AD_AFTER + 4) grid.appendChild(listAd());
+        grid.appendChild(Site.makeCard(g));
+      });
+      view.appendChild(grid);
+      if (window.Ads) window.Ads.scan(view);
+    } else {
+      var none = document.createElement('p');
+      none.className = 'no-results';
+      none.textContent = emptyText;
+      view.appendChild(none);
+    }
+    home.hidden = true;
+    view.hidden = false;
+    document.body.classList.add('is-list');
+  }
+
+  var AD_AFTER = 12;
+  function listAd() {
+    var ad = document.createElement('div');
+    ad.className = 'ad ad-banner ad-infeed';
+    ad.dataset.adClient = view.dataset.adClient;
+    ad.dataset.adSlot = view.dataset.adSlot;
+    return ad;
+  }
+
+  function showHome() {
+    view.hidden = true;
+    view.innerHTML = '';
+    home.hidden = false;
+    document.body.classList.remove('is-list');
+  }
+
+  function fromIds(ids) {
+    return ids.map(function (id) { return Site.byId[id]; }).filter(Boolean);
+  }
+
+  function render(keepScroll) {
+    var q = searchInput ? searchInput.value.trim() : '';
+    var hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+    var title = document.querySelector('h1.sr-only');
+    if (q) {
+      var words = q.toLowerCase().split(/\s+/);
+      showList('search', 'Results for “' + q + '”', GAMES.filter(function (g) {
+        return words.every(function (w) { return g.search.indexOf(w) !== -1; });
+      }), 'No games match your search.');
+      Site.setActiveRoute('');
+    } else if (hash.indexOf('c/') === 0 && catById[hash.slice(2)]) {
+      var cat = catById[hash.slice(2)];
+      showList(cat.icon, cat.name + ' Games', gamesInCat(cat.id), 'No games here yet.');
+      Site.setActiveRoute(hash);
+    } else if (hash === 'favorites') {
+      showList('star', 'Favorites', fromIds(Site.favorites()), 'No favorites yet. Hover a game and hit the star.');
+      Site.setActiveRoute('favorites');
+    } else if (hash === 'recent') {
+      showList('clock', 'Recently Played', fromIds(Site.recent()), 'Games you play show up here.');
+      Site.setActiveRoute('recent');
+    } else {
+      showHome();
+      Site.setActiveRoute('home');
+    }
+    if (title) title.textContent = view.hidden ? 'Open Source Games' : view.querySelector('.page-title').textContent.trim();
+    if (!keepScroll) window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', function () {
+    if (searchInput && searchInput.value) searchInput.value = '';
+    render();
   });
 
-  chips.forEach(function (ch) {
-    ch.addEventListener('click', function () {
-      state.cat = ch.dataset.cat === state.cat ? 'all' : ch.dataset.cat;
-      apply(true);
-      if (state.cat !== 'all') {
-        document.getElementById('all').scrollIntoView({ block: 'start' });
+  // The favourites page updates as stars are toggled.
+  Site.onChange(function () {
+    if (!view.hidden && location.hash === '#favorites' && !(searchInput && searchInput.value.trim())) render(true);
+  });
+
+  // "Home" in the sidebar clears a search as well as the hash.
+  var homeLink = document.querySelector('.side-link[data-route="home"]');
+  if (homeLink) {
+    homeLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (searchInput) searchInput.value = '';
+      if (location.hash) history.pushState(null, '', location.pathname);
+      render();
+    });
+  }
+
+  if (searchInput) {
+    var timer;
+    searchInput.addEventListener('input', function () {
+      render();
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var q = searchInput.value.trim().toLowerCase();
+        if (q.length > 1) Site.track('search', { search_term: q });
+      }, 1200);
+    });
+    document.addEventListener('keydown', function (e) {
+      var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+      if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.value = '';
+        searchInput.blur();
+        render();
       }
     });
-  });
+  }
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && document.activeElement !== input && !e.metaKey && !e.ctrlKey) {
-      e.preventDefault();
-      input.focus();
-      input.select();
-    } else if (e.key === 'Escape' && document.activeElement === input) {
-      input.value = '';
-      state.q = '';
-      apply(true);
-      input.blur();
+  /* ---- carousel arrows ------------------------------------------------------ */
+  Array.prototype.forEach.call(document.querySelectorAll('.hrow-wrap'), function (wrap) {
+    var row = wrap.querySelector('.hrow');
+    function button(dir) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hrow-btn ' + dir;
+      b.setAttribute('aria-label', dir === 'prev' ? 'Scroll back' : 'Scroll forward');
+      b.innerHTML = icon(dir);
+      b.addEventListener('click', function () {
+        row.scrollBy({ left: (dir === 'prev' ? -1 : 1) * Math.max(200, row.clientWidth * 0.8) });
+      });
+      wrap.appendChild(b);
+      return b;
     }
+    var prev = button('prev');
+    var next = button('next');
+    function update() {
+      prev.disabled = row.scrollLeft < 8;
+      next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8;
+    }
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   });
 
-  /* "Jump back in": games this browser played most recently */
-  var recentRail = document.getElementById('recent');
-  if (recentRail) {
-    var grid = recentRail.querySelector('.grid');
-    var recent = Site.store.get('g27:recent', []).filter(function (s) { return bySlug[s]; }).slice(0, 10);
-    recent.forEach(function (slug) {
-      var copy = bySlug[slug].cloneNode(true);
-      copy.hidden = false;
-      grid.appendChild(copy);
-    });
-    recentRail.dataset.empty = recent.length ? '0' : '1';
-  }
-
-  var surprise = document.getElementById('surprise');
-  if (surprise) {
-    surprise.addEventListener('click', function () {
-      var pool = cards.filter(function (c) { return !c.hidden; });
-      if (!pool.length) pool = cards;
-      var pick = pool[Math.floor(Math.random() * pool.length)];
-      Site.track('surprise_me', { item_id: pick.dataset.slug });
-      location.href = pick.href;
-    });
-  }
-
+  /* ---- start: older links used ?c=<category> and ?q=<search> ---------------- */
   var params = new URLSearchParams(location.search);
-  state.q = params.get('q') || '';
-  state.cat = params.get('c') || 'all';
-  if (state.cat !== 'all' && state.cat !== 'favorites' &&
-      !chips.some(function (ch) { return ch.dataset.cat === state.cat; })) state.cat = 'all';
-  input.value = state.q;
-  apply(false);
+  if (params.get('c') && !location.hash) {
+    history.replaceState(null, '', location.pathname + '#c/' + params.get('c'));
+  }
+  if (params.get('q') && searchInput) searchInput.value = params.get('q');
+  render(true);
 })();

@@ -1,0 +1,8 @@
+Source: https://github.com/swarmsim/swarmsim.github.io
+Branch: (default)
+Folder: /
+Commit: 90ed2bb800f8262e7c6b02f4500cdae1c6cf1634
+License: GPL-3.0
+Note: built files come from swarmsim/swarmsim.github.io (generated from https://github.com/swarmsim/swarm); LICENSE (GPL-3.0) copied from the source repository.
+Note: httpsAllowInsecure was switched on in scripts/scripts.e38308b7.js so the game also loads over plain http (local preview and tests); nothing else was changed.
+Note: static/kittens/ and static/kittens.css (stock kitten photos for an April Fools theme, licences not stated) were left out; the theme loads them from an absolute path and would not work from a subfolder anyway.

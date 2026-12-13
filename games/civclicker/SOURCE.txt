@@ -1,0 +1,6 @@
+Source: https://github.com/deathraygames/civ-clicker
+Branch: (default)
+Folder: /
+Commit: ca77c8514eb542912bad819add97ab0693eec52b
+License: GPL-3.0 (LICENSE)
+Note: images/backgrounds/ (48 MB of public-domain John Constable painting scans that no page, stylesheet or script references) was left out to keep the folder small. Icons are from game-icons.net under CC BY 3.0 (see faq.html).

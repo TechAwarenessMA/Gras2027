@@ -1,0 +1,6 @@
+Source: https://github.com/ncase/trust
+Branch: (default)
+Folder: /
+Commit: 6ec45d73befdb922bd40654dd1c1c903a953562f
+License: CC0-1.0 (LICENSE)
+Note: the README credits two third-party sound packs with licences that restrict commercial use: 'click plink pop boop bonk' by Owdeo (CC BY-NC) and 'Slot machine' by lukaso (CC Sampling+). Every sound file that is not matched by a CC Zero credit in the README (button1, button2, button3, bonk, scratch_in, scratch_out, machine_start in assets/sounds/) was replaced with a short silent MP3. Music and the remaining sound effects are the CC Zero ones listed in README.md.

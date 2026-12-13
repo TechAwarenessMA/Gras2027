@@ -1,0 +1,6 @@
+Source: https://github.com/candybox2/candybox2.github.io
+Branch: jiyeonnn03-master
+Folder: /
+Commit: 6c57acd517632379219c4b3fc3693aa29f7a1ed2
+License: GPL-3.0
+Note: prebuilt candybox2.js comes from the upstream branch jiyeonnn03-master (master no longer keeps compiled files). LICENSE.txt is a copy of candybox2_sourceCodeLicense.txt (GPL-3.0-or-later notice).

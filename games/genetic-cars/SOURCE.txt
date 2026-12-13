@@ -1,0 +1,5 @@
+Source: https://github.com/red42/HTML5_Genetic_Cars
+Branch: (default)
+Folder: /
+Commit: 1a4c7b12d1cc175fcd4e711bd401b0ccc38ac458
+License: Zlib (LICENSE)

@@ -1,0 +1,5 @@
+Source: https://github.com/pmotschmann/Evolve
+Branch: (default)
+Folder: /
+Commit: 3436358dcd03d9f9e071d51ea071e0a78c0322e4
+License: MPL-2.0 (LICENSE)

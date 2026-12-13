@@ -1,5 +1,6 @@
 {
-  "name": "Gras2027",
+  "name": "Open Source Games",
+  "brand": "Gras2027",
   "url": "https://www.gras2027.com",
   "tagline": "Open source games, all in one place",
   "description": "A collection of free, open source browser games. Puzzle, arcade, racing, strategy and more. No downloads, no sign-up.",
@@ -10,14 +11,16 @@
   },
   "ads": {
     "client": "ca-pub-1082754358021798",
-    "_how_to": "Auto ads keep working with every slot empty. To add a fixed placement: create a Display ad unit in AdSense (Ads > By ad unit), paste its numeric data-ad-slot ID below, run python3 scripts/build.py. Leave a slot empty to switch that placement off.",
+    "_how_to": "Auto ads keep working with every slot empty. Easiest: create ONE responsive Display ad unit in AdSense (Ads > By ad unit), paste its numeric data-ad-slot ID into \"default\", run python3 scripts/build.py, and every placement below switches on. Give a placement its own ID to report on it separately. \"licensed_only\": true keeps ads off game pages that have no license listed.",
     "slots": {
+      "default": "",
       "home_top": "",
       "home_infeed": "",
-      "home_infeed_layout_key": "",
+      "list_infeed": "",
+      "play_top": "",
       "play_below": "",
-      "play_side": "",
       "footer": ""
-    }
+    },
+    "licensed_only": false
   }
 }

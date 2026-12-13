@@ -4,13 +4,15 @@
     python3 scripts/build.py
 
 Writes index.html, about.html, credits.html, watch.html, 404.html, one page per
-game under g/<slug>/, plus sitemap.xml, robots.txt, ads.txt and vercel.json.
+game under g/<slug>/, the browser catalogue (assets/js/games-data.js), plus
+sitemap.xml, robots.txt, ads.txt and vercel.json.
 Needs nothing but Python 3. Run it after editing anything in data/.
 """
 import hashlib
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -28,6 +30,8 @@ SITE = load("site.json")
 DATA = load("games.json")
 CATS = {c["id"]: c for c in DATA["categories"]}
 GAMES = DATA["games"]
+for _g in GAMES:
+    _g.setdefault("cats", [_g["category"]])   # `cats` lists every category a game shows up in
 BASE = SITE["url"].rstrip("/")
 ADS = SITE.get("ads", {})
 SLOTS = ADS.get("slots", {})
@@ -45,16 +49,18 @@ def write(rel, text):
         f.write(text)
 
 
+NEW_DAYS = 45   # a game counts as "New" for this many days after its `added` date
+ROW_MAX = 24    # most cards in one home-page row; "View all" shows the rest
+VER = ""        # set in main(), once the generated catalogue file exists
+
+
 def asset_version():
     h = hashlib.md5()
-    for rel in ("assets/css/site.css", "assets/js/site.js", "assets/js/home.js",
+    for rel in ("assets/css/site.css", "assets/js/games-data.js", "assets/js/site.js", "assets/js/home.js",
                 "assets/js/play.js", "assets/js/watch.js", "assets/js/ads.js"):
         with open(os.path.join(ROOT, rel), "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:8]
-
-
-VER = asset_version()
 
 
 # ------------------------------------------------------------------ thumbnails
@@ -85,24 +91,120 @@ def normalise_thumbs():
         print("  shrunk %d large thumbnails" % shrunk)
 
 
+# ----------------------------------------------------------------------- icons
+# Stroke icons on a 24x24 grid; they take the colour of the text around them.
+ICONS = {
+    "home": '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/>',
+    "dice": '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/>',
+    "star": '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.3 6.4 20.2l1.2-6.2L3 9.6l6.3-.8z"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+    "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none"/>',
+    "search": '<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
+    "menu": '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    "back": '<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>',
+    "prev": '<path d="M15 5l-7 7 7 7"/>',
+    "next": '<path d="M9 5l7 7-7 7"/>',
+    "close": '<path d="M6 6l12 12M18 6L6 18"/>',
+    "fullscreen": '<path d="M4 9V4h5"/><path d="M15 4h5v5"/><path d="M20 15v5h-5"/><path d="M9 20H4v-5"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/>',
+    "tv": '<rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="M10.5 9v5l4.2-2.5z"/><path d="M8 21h8"/>',
+    "link": '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    "list": '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.1" fill="currentColor" stroke="none"/>',
+    "flame": '<path d="M12 3c1 3-4 5-4 9a4 4 0 0 0 8 0c0-2-1-3.5-2-5-.5 1.5-1 2-2 2.5C12.5 7.5 13 5 12 3z"/>',
+    "sparkle": '<path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9z"/><path d="M19 15v4M17 17h4"/>',
+    "zap": '<path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/>',
+    "crosshair": '<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',
+    "gamepad": '<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor" stroke="none"/>',
+    "puzzle": '<path d="M14 3v2a2 2 0 1 0 4 0V3h3v7h-2a2 2 0 1 0 0 4h2v7h-7v-2a2 2 0 1 0-4 0v2H3v-7h2a2 2 0 1 0 0-4H3V3z"/>',
+    "car": '<path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/>',
+    "ball": '<circle cx="12" cy="12" r="9"/><path d="M12 8l3.2 2.3-1.2 3.7h-4l-1.2-3.7z"/><path d="M12 8V3.5M15.2 10.3l4.3-1.4M14 14l2.6 3.6M10 14l-2.6 3.6M8.8 10.3L4.5 8.9"/>',
+    "speed": '<path d="M5 6l6 6-6 6"/><path d="M13 6l6 6-6 6"/>',
+    "mushroom": '<path d="M4 12a8 8 0 0 1 16 0z"/><path d="M9 12v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1" fill="currentColor" stroke="none"/>',
+    "mouse": '<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/>',
+    "users": '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.8"/><path d="M17.5 14.2c2.6.6 4.5 2.9 4.5 5.8"/>',
+    "pan": '<circle cx="10" cy="12" r="6"/><circle cx="10" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M16 12h6"/>',
+    "balloon": '<ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M11 16.5h2l-1 1.8z"/><path d="M12 18.5c0 2-2 1.5-2 3.5"/>',
+    "ghost": '<path d="M5 11a7 7 0 0 1 14 0v9l-2.3-2-2.35 2-2.35-2-2.35 2L9.3 18 5 20z"/><circle cx="9.5" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="11" r="1.1" fill="currentColor" stroke="none"/>',
+    "pawn": '<circle cx="12" cy="7" r="3"/><path d="M10.5 9.5L8 17h8l-2.5-7.5"/><path d="M6 20h12"/>',
+    "cards": '<rect x="4" y="6" width="11" height="15" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/><path d="M9.5 11l-2 2.5 2 2.5 2-2.5z"/>',
+    "book": '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20"/><path d="M9 8h7"/>',
+    "palette": '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-2 0-1.5-1-2 0-3 1.3-1.3 7 .4 7-4a9 9 0 0 0-9-9z"/><circle cx="7.8" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="11" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/>',
+    "hourglass": '<path d="M7 3h10v4l-4 4v2l4 4v4H7v-4l4-4v-2L7 7z"/>',
+    "flask": '<path d="M10 3v6l-5.5 9a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M8.5 3h7"/><path d="M7 15h10"/>',
+}
+
+
+def icon(name, cls=""):
+    return ('<svg class="icon%s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
+            % (" " + cls if cls else "", ICONS[name]))
+
+
+# ----------------------------------------------------------------- categories
+def is_new(g):
+    try:
+        return date.fromisoformat(g.get("added", "")) >= TODAY - timedelta(days=NEW_DAYS)
+    except ValueError:
+        return False
+
+
+def cats_of(g):
+    """A game's categories; "new" is worked out from its `added` date, never typed in."""
+    cats = [c for c in g["cats"] if c != "new"]
+    if is_new(g):
+        cats.append("new")
+    return cats
+
+
+def games_in(cat_id):
+    games = [g for g in GAMES if cat_id in cats_of(g)]
+    if cat_id == "new":
+        # newest first; games added on the same day keep the latest addition (lowest in games.json) in front
+        games.reverse()
+        games.sort(key=lambda g: g.get("added", ""), reverse=True)
+    return games
+
+
+def build_catalog():
+    """assets/js/games-data.js: the catalogue the browser uses for search, categories and the sidebar."""
+    cats = [{"id": c["id"], "name": c["label"], "icon": c["icon"]} for c in DATA["categories"] if games_in(c["id"])]
+    games = []
+    for g in GAMES:
+        item = {"id": g["slug"], "name": g["title"], "cats": cats_of(g)}
+        if g.get("tags"):
+            item["tags"] = g["tags"]
+        games.append(item)
+    js = ("/* Generated by scripts/build.py from data/games.json. Do not edit here: change data/games.json and rebuild. */\n"
+          "window.GAME_CATEGORIES = %s;\n\n"
+          "window.SITE_ICONS = %s;\n\n"
+          "window.iconSVG = function (name, cls) {\n"
+          "\tvar body = window.SITE_ICONS[name];\n"
+          "\tif (!body) return \"\";\n"
+          "\treturn '<svg class=\"icon' + (cls ? \" \" + cls : \"\") + '\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" "
+          "stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">' + body + \"</svg>\";\n"
+          "};\n\n"
+          "window.GAMES = [\n%s\n];\n"
+          % (json.dumps(cats, indent="\t"), json.dumps(ICONS, indent="\t"),
+             ",\n".join("\t" + json.dumps(x, ensure_ascii=False) for x in games)))
+    write("assets/js/games-data.js", js)
+
+
 # -------------------------------------------------------------------- snippets
 def ad(name, kind, extra=""):
-    slot = SLOTS.get(name)
+    slot = SLOTS.get(name) or SLOTS.get("default")
     if not (slot and ADS.get("client")):
         return ""
-    layout = ""
-    if name == "home_infeed" and SLOTS.get("home_infeed_layout_key"):
-        layout = ' data-ad-layout-key="%s"' % e(SLOTS["home_infeed_layout_key"])
-    return ('<div class="ad ad-%s%s" data-ad-client="%s" data-ad-slot="%s"%s></div>'
-            % (kind, extra, e(ADS["client"]), e(slot), layout))
+    return ('<div class="ad ad-%s%s" data-ad-client="%s" data-ad-slot="%s"></div>'
+            % (kind, extra, e(ADS["client"]), e(slot)))
 
 
-def head(title, description, path, ads=True, image=None, extra=""):
+def head(title, description, path, ads=True, image=None, extra="", index=True):
     canonical = BASE + path
     image = BASE + (image or "/assets/img/share.jpg")
     tags = [
         '<meta charset="UTF-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
         "<title>%s</title>" % e(title),
         '<meta name="description" content="%s">' % e(description),
         '<link rel="canonical" href="%s">' % e(canonical),
@@ -113,14 +215,18 @@ def head(title, description, path, ads=True, image=None, extra=""):
         '<meta property="og:url" content="%s">' % e(canonical),
         '<meta property="og:image" content="%s">' % e(image),
         '<meta name="twitter:card" content="summary_large_image">',
-        '<meta name="theme-color" content="#0f222b">',
-        '<link rel="icon" type="image/png" href="/assets/img/icon.png">',
+        '<meta name="theme-color" content="#151515">',
+        '<link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">',
         '<link rel="apple-touch-icon" href="/assets/img/icon.png">',
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">',
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Outfit:wght@400..900&display=swap">',
+        # .js switches on the scroll-in animations; if the scripts never arrive, drop it so nothing stays hidden
+        "<script>document.documentElement.className='js';setTimeout(function(){if(!window.Site)document.documentElement.className=''},4000);</script>",
         '<link rel="stylesheet" href="/assets/css/site.css?v=%s">' % VER,
     ]
+    if not index:
+        tags.insert(4, '<meta name="robots" content="noindex">')
     ga = SITE.get("analytics", {}).get("ga")
     if ga:
         tags.append('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>' % e(ga))
@@ -140,25 +246,74 @@ def head(title, description, path, ads=True, image=None, extra=""):
     return "<head>\n\t" + "\n\t".join(tags) + "\n</head>"
 
 
-ICON_WATCH = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 9h32a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Zm12 7.2v12.6a1 1 0 0 0 1.5.86l10.8-6.3a1 1 0 0 0 0-1.72l-10.8-6.3a1 1 0 0 0-1.5.86ZM16 40h16a1.5 1.5 0 0 1 0 3H16a1.5 1.5 0 0 1 0-3Z"/></svg>')
-ICON_SHARE = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 10h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Zm1.6 4 13.5 10.3a3.1 3.1 0 0 0 3.8 0L39.4 14H8.6ZM7 16.9V34h34V16.9L28.3 26.6a7.1 7.1 0 0 1-8.6 0L7 16.9Z"/></svg>')
+SHARE_SITE = ('data-open-share data-share-url="%s/" data-share-title="%s" '
+              'data-share-what="Send this site to your classmates by email, or copy the link."'
+              % (e(BASE), e(SITE["name"])))
 
 
-def nav(active):
-    def item(key, href, label, inner):
-        cls = ' class="active"' if key == active else ""
-        cur = ' aria-current="page"' if key == active else ""
-        return '\t\t\t<li%s><a href="%s"%s>%s<span>%s</span></a></li>' % (cls, href, cur, inner, label)
-    items = [
-        item("games", "/", "Games", '<img src="/assets/img/game_logo.png" class="nav-games" alt="" width="46" height="46">'),
-        item("watch", "/watch.html", "Watch", ICON_WATCH),
-        item("about", "/about.html", "About", '<img src="/assets/img/tools.png" class="nav-tools" alt="" width="44" height="44">'),
-        '\t\t\t<li><button type="button" data-open-share data-share-url="%s/" data-share-title="%s" '
-        'data-share-what="Send %s to your classmates by email, or copy the link.">%s<span>Share</span></button></li>'
-        % (e(BASE), e(SITE["name"] + " — " + SITE["tagline"]), e(SITE["name"]), ICON_SHARE),
-    ]
-    return ('<header class="site-head">\n\t<nav class="nav" aria-label="Main">\n\t\t<ul>\n%s\n\t\t</ul>\n\t</nav>\n</header>'
-            % "\n".join(items))
+def side_link(href, icon_name, label, route=""):
+    return ('<a class="side-link" href="%s"%s><span class="side-icon">%s</span><span>%s</span></a>'
+            % (href, ' data-route="%s"' % route if route else "", icon(icon_name), e(label)))
+
+
+def brand_html():
+    """Gras2027 -> Gras<span>2027</span>: the year is set in pink."""
+    name = SITE["brand"]
+    cut = len(name.rstrip("0123456789"))
+    return e(name[:cut]) + ("<span>%s</span>" % e(name[cut:]) if name[cut:] else "")
+
+
+def sidebar():
+    cats = "\n\t\t\t".join(side_link("/#c/" + c["id"], c["icon"], c["label"], "c/" + c["id"])
+                           for c in DATA["categories"] if games_in(c["id"]))
+    return """<aside class="sidebar" id="sidebar" aria-label="Menu">
+	<a class="side-logo" href="/">%s</a>
+	<nav id="side-nav" aria-label="Browse">
+		%s
+		<button class="side-link" type="button" data-random><span class="side-icon">%s</span><span>Random Game</span></button>
+		%s
+		<button class="side-link" type="button" %s><span class="side-icon">%s</span><span>Share with classmates</span></button>
+		<div class="side-block">
+			<h3>Favorites</h3>
+			<div class="side-list" id="side-favs"><p class="side-hint">Hover a game and hit the star</p></div>
+		</div>
+		<div class="side-block">
+			<h3>Recently Played</h3>
+			<div class="side-list" id="side-recent"><p class="side-hint">Games you play show up here</p></div>
+		</div>
+		<div class="side-block">
+			<h3>Categories</h3>
+			%s
+		</div>
+		<div class="side-block">
+			%s
+			%s
+		</div>
+	</nav>
+</aside>
+<div class="side-scrim" id="side-scrim"></div>""" % (
+        brand_html(), side_link("/", "home", "Home", "home"), icon("dice"),
+        side_link("/watch.html", "tv", "Watch", "watch") + "\n\t\t" + side_link("/roms.html", "gamepad", "ROM player", "roms"),
+        SHARE_SITE, icon("mail"), cats,
+        side_link("/about.html", "info", "About", "about"),
+        side_link("/credits.html", "list", "Credits & licenses", "credits"))
+
+
+def topbar(active):
+    def item(key, href, label):
+        return '<a href="%s"%s>%s</a>' % (href, ' class="active" aria-current="page"' if key == active else "", label)
+    return """<header class="topbar">
+	<a class="mark" href="/" aria-label="%s home">%s</a>
+	<button type="button" id="menu-toggle" class="menu-toggle" aria-label="Menu" aria-controls="sidebar" aria-expanded="false">%s<span>Menu</span></button>
+	<nav class="nav" aria-label="Main">
+		%s
+		%s
+		%s
+		<button type="button" %s>%s<span>Share</span></button>
+	</nav>
+</header>""" % (e(SITE["brand"]), e(SITE["brand"][:1]), icon("menu"), item("games", "/", "Games"),
+                item("watch", "/watch.html", "Watch") + "\n\t\t" + item("roms", "/roms.html", "ROMs"),
+                item("about", "/about.html", "About").replace("<a ", '<a data-nav="about" ', 1), SHARE_SITE, icon("mail"))
 
 
 def footer():
@@ -167,11 +322,12 @@ def footer():
 	<nav aria-label="Footer">
 		<a href="/">Games</a>
 		<a href="/watch.html">Watch</a>
+		<a href="/roms.html">ROM player</a>
 		<a href="/about.html">About</a>
 		<a href="/credits.html">Credits &amp; licenses</a>
-		<a href="#" data-open-share data-share-url="%s/">Share with classmates</a>
+		<button type="button" %s>Share with classmates</button>
 	</nav>
-</footer>""" % (e(SITE["disclaimer"]), e(BASE))
+</footer>""" % (e(SITE["disclaimer"]), SHARE_SITE)
 
 
 def scripts(*names):
@@ -183,288 +339,477 @@ def page(head_html, body_class, body):
         head_html, body_class, body)
 
 
-def is_new(g):
-    try:
-        return date.fromisoformat(g.get("added", "")) >= TODAY - timedelta(days=45)
-    except ValueError:
-        return False
+def shell(active, main, js):
+    """A page with the menu drawer and the top bar around it."""
+    return "%s\n\n<div class=\"content\">\n\n%s\n\n%s\n\n%s\n\n</div>\n\n%s" % (
+        sidebar(), topbar(active), main, footer(), scripts("games-data", "site", *js))
+
+
+def tiles(labels, flip=False):
+    """The labelled squares printed along one stretch of the path."""
+    labels = list(reversed(labels)) if flip else labels
+    order = range(len(labels) - 1, -1, -1) if flip else range(len(labels))
+    return '<div class="tiles" aria-hidden="true">%s</div>' % "".join(
+        '<span style="--i:%d">%s</span>' % (i, e(x)) for i, x in zip(order, labels))
 
 
 def card(g, eager=False):
-    cat = CATS[g["category"]]
-    tag = '<span class="card-tag card-new">New</span>' if is_new(g) else '<span class="card-tag">%s</span>' % e(cat["label"])
-    return ('<a class="card" href="/g/%s/" data-slug="%s" data-title="%s" data-cat="%s" data-tags="%s">'
-            '<img class="card-art" src="/assets/thumbs/%s.jpg" alt="" width="480" height="330" %s>'
-            '<span class="card-body"><span class="card-title">%s</span>%s</span></a>'
-            % (e(g["slug"]), e(g["slug"]), e(g["title"]), e(g["category"]), e(" ".join(g.get("tags", []))),
-               e(g["slug"]), 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"',
-               e(g["title"]), tag))
+    return ('<a class="card" href="/g/%s/" data-game="%s"><img src="/assets/thumbs/%s.jpg" alt="%s" %s>'
+            '<span class="card-title">%s</span></a>'
+            % (e(g["slug"]), e(g["slug"]), e(g["slug"]), e(g["title"]),
+               'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"', e(g["title"])))
 
 
 # ------------------------------------------------------------------------ home
 def build_home():
-    counts = {}
-    for g in GAMES:
-        counts[g["category"]] = counts.get(g["category"], 0) + 1
-    chips = ['<button class="chip" type="button" data-cat="favorites" data-label="Your favorites" aria-pressed="false">&hearts; Favorites</button>']
-    for c in DATA["categories"]:
-        if counts.get(c["id"]):
-            chips.append('<button class="chip" type="button" data-cat="%s" data-label="%s games" aria-pressed="false">%s<span>%d</span></button>'
-                         % (e(c["id"]), e(c["label"]), e(c["label"]), counts[c["id"]]))
+    cats = [c for c in DATA["categories"] if games_in(c["id"])]
+    rows = []
+    for n, c in enumerate(cats):
+        games = games_in(c["id"])
+        extra = ""
+        if n == 0:
+            extra = ad("home_top", "banner")
+        elif n % 4 == 3:      # after the 4th, 8th, 12th... row: a screen or more apart
+            extra = ad("home_infeed", "banner")
+        rows.append("""<section class="cat-section stop reveal" id="row-%s">
+				%s%s
+				<div class="section-head">
+					<div><h2>%s %s</h2><p>%d games</p></div>
+					<a class="pill view-all" href="#c/%s">View all (%d)</a>
+				</div>
+				<div class="hrow-wrap"><div class="hrow">
+					%s
+				</div></div>%s%s
+			</section>""" % (e(c["id"]), '<span class="flag" aria-hidden="true">START</span>\n\t\t\t\t' if n == 0 else "",
+                     tiles([c["label"]] + [g["title"] for g in games[:5]], flip=n % 2 == 1),
+                     icon(c["icon"]), e(c["label"]), len(games), e(c["id"]), len(games),
+                     "\n\t\t\t\t\t".join(card(g, eager=(n == 0 and i < 8)) for i, g in enumerate(games[:ROW_MAX])),
+                     "\n\t\t\t\t" + extra if extra else "",
+                     '\n\t\t\t\t<div class="ready" aria-hidden="true"><span>READY?</span></div>' if n == len(cats) - 1 else ""))
 
-    featured = [g for g in GAMES if g.get("featured")][:14]
-    fresh = [g for g in GAMES if is_new(g)]
-    fresh = sorted(fresh, key=lambda g: (g.get("added", ""), bool(g.get("featured"))), reverse=True)[:14]
+    chips = ['<a class="chip" href="#c/%s" data-route="c/%s" style="--i:%d">%s <b>%d</b></a>'
+             % (e(c["id"]), e(c["id"]), i, e(c["label"]), len(games_in(c["id"]))) for i, c in enumerate(cats)]
+    chips.append('<a class="chip" href="#favorites" data-route="favorites" style="--i:%d">%s Favorites</a>' % (len(cats), icon("star")))
+    chips.append('<a class="chip" href="#recent" data-route="recent" style="--i:%d">%s Recently played</a>' % (len(cats) + 1, icon("clock")))
 
-    cards = []
-    for i, g in enumerate(GAMES):
-        cards.append(card(g, eager=i < 6))
-        if i in (11, 41):
-            unit = ad("home_infeed", "infeed")
-            if unit:
-                cards.append(unit)
-
-    rails = ['<section class="rail wrap" id="recent" data-rail data-empty="1" hidden>\n\t<div class="rail-head"><h2>Jump back in</h2><p>Games you played on this device</p></div>\n\t<div class="grid is-row"></div>\n</section>']
-    if featured:
-        rails.append('<section class="rail wrap" data-rail>\n\t<div class="rail-head"><h2>Top picks</h2></div>\n\t<div class="grid is-row">\n\t\t%s\n\t</div>\n</section>'
-                     % "\n\t\t".join(card(g, eager=i < 5) for i, g in enumerate(featured)))
-    if fresh:
-        rails.append('<section class="rail wrap" data-rail>\n\t<div class="rail-head"><h2>Just added</h2></div>\n\t<div class="grid is-row">\n\t\t%s\n\t</div>\n</section>'
-                     % "\n\t\t".join(card(g) for g in fresh))
-
-    body = """%s
-
-<main>
-	<section class="hero wrap">
-		<h1>%s</h1>
-		<p>%d free games that run right in your browser. No downloads, no sign-up.</p>
-		<div class="search">
-			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-			<label class="sr-only" for="search">Search games</label>
-			<input id="search" type="search" placeholder="Search %d games" autocomplete="off" spellcheck="false">
-			<kbd>/</kbd>
-		</div>
-		<div class="chips" role="group" aria-label="Categories">
-			<button class="chip" type="button" id="surprise">&#127922; Surprise me</button>
-			%s
-		</div>
-	</section>
-
-%s
-
-	%s
-
-	<section class="rail wrap" id="all">
-		<div class="rail-head"><h2 id="all-title">All games</h2><p id="all-count">%d games</p></div>
-		<div class="grid" id="all-games">
-			%s
-			<p class="empty" id="all-empty" hidden>No games match that. Try a different word or category.</p>
+    main = """<main>
+	<h1 class="sr-only">%s</h1>
+	<section class="hero">
+		<p class="logo">%s</p>
+		<p class="hero-tag">%d open source games. Nothing to download.</p>
+		<p class="hero-note">free, in your browser</p>
+		<div class="searchbox box">
+			<div class="field">
+				<label for="game-search">Find a game</label>
+				<div class="searchbar">
+					<span class="search-icon">%s</span>
+					<input type="search" id="game-search" placeholder="Search %d games..." autocomplete="off" spellcheck="false">
+					<kbd>/</kbd>
+				</div>
+			</div>
+			<button class="pill" type="button" data-random>%s Play a random game</button>
 		</div>
 	</section>
-
-	%s
-</main>
-
-%s
-
-%s""" % (nav("games"), e(SITE["tagline"]), len(GAMES), len(GAMES), "\n\t\t\t".join(chips),
-         "\n\n".join(rails), ad("home_top", "banner", " wrap"), len(GAMES), "\n\t\t\t".join(cards),
-         ad("footer", "banner", " wrap"), footer(), scripts("site", "home", "ads"))
+	<nav class="chips" aria-label="Categories">
+		%s
+	</nav>
+	<div id="home">
+		<div class="path">
+			%s
+		</div>
+		<section class="tell">
+			<h2>Tell your classmates</h2>
+			<p>Send the link by email. Your own mail app opens with the message already written, so nothing is sent from this site.</p>
+			<button class="pill" type="button" %s>%s Share by email</button>
+		</section>
+		%s
+	</div>
+	<div id="view" hidden%s></div>
+</main>""" % (e(SITE["name"]), brand_html(), len(GAMES), icon("search"), len(GAMES), icon("dice"),
+              "\n\t\t".join(chips), "\n\n\t\t\t".join(rows), SHARE_SITE, icon("mail"), ad("footer", "banner"),
+              ' data-ad-client="%s" data-ad-slot="%s"' % (e(ADS["client"]), e(SLOTS.get("list_infeed") or SLOTS.get("default")))
+              if ADS.get("client") and (SLOTS.get("list_infeed") or SLOTS.get("default")) else "")
 
     ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE["name"], "url": BASE + "/",
                      "potentialAction": {"@type": "SearchAction", "target": BASE + "/?q={search_term_string}",
                                          "query-input": "required name=search_term_string"}})
     write("index.html", page(
-        head("%s — %s" % (SITE["name"], SITE["tagline"]), SITE["description"], "/",
+        head("%s | %s" % (SITE["name"], SITE["brand"]), SITE["description"], "/",
              extra='<script type="application/ld+json">%s</script>' % ld),
-        "page-games", body))
+        "page-games", shell("games", main, ("home", "ads"))))
 
 
 # ------------------------------------------------------------------ game pages
-def related(g, n=12):
-    same = [x for x in GAMES if x["category"] == g["category"] and x["slug"] != g["slug"]]
+def related(g, n=10):
+    mine = set(cats_of(g)) - {"popular", "new"}
+    same = [x for x in GAMES if x["slug"] != g["slug"] and mine & set(x["cats"])]
     if same:
         k = int(hashlib.md5(g["slug"].encode()).hexdigest(), 16) % len(same)
         same = same[k:] + same[:k]
     picks = same[:n]
     if len(picks) < n:
         seen = {x["slug"] for x in picks} | {g["slug"]}
-        picks += [x for x in GAMES if x.get("featured") and x["slug"] not in seen][:n - len(picks)]
+        picks += [x for x in GAMES if "popular" in x["cats"] and x["slug"] not in seen][:n - len(picks)]
     return picks
 
 
 def build_game(g):
-    cat = CATS[g["category"]]
     url = "/g/%s/" % g["slug"]
     external = g["path"].startswith("http")
     src = g["path"] if external else "/" + g["path"]
     thumb = "/assets/thumbs/%s.jpg" % g["slug"]
     desc = g.get("description") or "Play %s free in your browser." % g["title"]
+    cat = CATS[g["category"]]
+    in_cat = len(games_in(cat["id"]))
 
-    credit = []
-    if g.get("author"):
-        credit.append("Made by %s." % e(g["author"]))
-    if g.get("license"):
-        credit.append("Open source under the %s license." % e(g["license"]))
-    if g.get("source"):
-        credit.append('<a href="%s" rel="noopener" target="_blank">Source code</a>.' % e(g["source"]))
-    credit.append('<a href="%s" target="_blank" rel="noopener">Open the game in its own tab</a> if it does not fit.' % e(src))
+    tags = "\n\t\t".join('<a class="chip" href="/#c/%s">%s %s</a>' % (e(c), icon(CATS[c]["icon"]), e(CATS[c]["label"]))
+                         for c in cats_of(g))
 
-    info = '<h2>About %s</h2>\n\t\t\t\t<p>%s</p>' % (e(g["title"]), e(desc))
+    info = '<div><h2 class="h2">About %s</h2><p>%s</p></div>' % (e(g["title"]), e(desc))
     if g.get("controls"):
-        info += '\n\t\t\t\t<h2>How to play</h2>\n\t\t\t\t<p>%s</p>' % e(g["controls"])
+        info += '\n\t\t\t<div><h2 class="h2">How to play</h2><p>%s</p></div>' % e(g["controls"])
 
-    side = ad("play_side", "side")
-    more = related(g)
-    aspect = ' style="aspect-ratio:%s"' % e(g["aspect"]) if g.get("aspect") else ""
+    stickers = []
+    if g.get("author"):
+        stickers.append('<div class="sticker orange"><b>Made by</b>%s</div>' % e(g["author"]))
+    if g.get("license") or g.get("source"):
+        label = "%s, open source" % e(g["license"]) if g.get("license") else "Open source"
+        link = ('<a href="%s" rel="noopener" target="_blank">%s</a>' % (e(g["source"]), e(re.sub(r"^https?://(www\.)?", "", g["source"]).rstrip("/")))
+                if g.get("source") else "Shared under its original license.")
+        stickers.append('<div class="sticker"><b>%s</b>%s</div>' % (label, link))
+    credits = '\n\t\t<div class="game-credits">\n\t\t\t%s\n\t\t</div>' % "\n\t\t\t".join(stickers) if stickers else ""
 
-    body = """%s
+    frame_style = ' style="height:auto;aspect-ratio:%s"' % e(g["aspect"]) if g.get("aspect") else ""
 
-<main class="play wrap">
-	<p class="crumbs"><a href="/">Games</a> &rsaquo; <a href="/?c=%s">%s</a></p>
-	<div class="play-head">
-		<h1>%s</h1>
-		<div class="play-actions">
-			<button class="btn" type="button" id="fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fullscreen</button>
-			<button class="btn" type="button" id="favorite" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>Save</span></button>
-			<button class="btn primary" type="button" data-open-share data-share-id="%s" data-share-url="%s" data-share-title="%s" data-share-what="Send %s to your classmates by email, or copy the link."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Share</button>
+    # "licensed_only": true in data/site.json keeps every ad off the pages of games that have no license listed
+    ads_ok = bool(g.get("license")) or not ADS.get("licensed_only")
+    show = (lambda name, kind: ad(name, kind)) if ads_ok else (lambda name, kind: "")
+
+    main = """<main class="player-wrap">
+
+	%s
+
+	<nav class="band" aria-label="You are here">
+		<span class="band-num" aria-hidden="true">%d</span><a href="/">All games</a><a href="/#c/%s">%s</a><span class="here">%s</span><span class="rest"></span>
+	</nav>
+
+	<div class="player-bar">
+		<h1 class="display small" id="player-title">%s</h1>
+		<div class="player-actions">
+			<button class="pill" type="button" id="player-fav" title="Add to favorites" aria-pressed="false">%s<span>Add to favorites</span></button>
+			<button class="pill ghost" type="button" id="player-random" data-random-icon>%s Random</button>
+			<button class="pill ghost" type="button" id="player-share" data-open-share data-share-id="%s" data-share-url="%s" data-share-title="%s" data-share-what="Send %s to your classmates by email, or copy the link.">%s Share by email</button>
+			<button class="pill ghost" type="button" id="player-fullscreen">%s Full screen</button>
 		</div>
 	</div>
 
-	<div class="stage" id="stage" data-slug="%s" data-title="%s" data-cat="%s" data-src="%s"%s>
-		<button class="stage-cover" id="cover" type="button" style="background-image:url('%s')" aria-label="Play %s">
-			<span class="play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></span>
-			<strong>Play %s</strong>
-		</button>
+	<div class="box player-box">
+		<div class="player-frame-wrap" id="player-stage" data-game="%s" data-title="%s" data-cat="%s">
+			<iframe id="player-frame" src="%s" title="%s"%s allow="fullscreen; autoplay; gamepad; clipboard-write; accelerometer; gyroscope" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-modals allow-orientation-lock allow-downloads"></iframe>
+		</div>
+		<div class="player-hint">
+			<span>%s</span>
+			<a href="%s" target="_blank" rel="noopener">Open the game in its own tab</a>
+		</div>
 	</div>
 
-	<div class="play-cols%s">
-		<div>
-			<section class="panel">
-				%s
-				<p class="meta">%s</p>
-			</section>
-			%s
-		</div>
+	<div class="player-tags chips" id="player-tags">
 		%s
 	</div>
 
-	<section class="rail">
-		<div class="rail-head"><h2>More %s games</h2><a href="/?c=%s">See all</a></div>
-		<div class="grid">
+	<section class="game-info">
+		<div class="game-copy">
+			%s
+		</div>%s
+	</section>
+
+	%s
+
+	<section class="more-games">
+		<div class="section-head">
+			<h2>More games you might like</h2>
+			<a class="pill view-all" href="/#c/%s">View all (%d)</a>
+		</div>
+		<div class="games-grid" id="suggestions">
 			%s
 		</div>
 	</section>
 
 	%s
-</main>
 
-%s
-
-%s""" % (nav("games"), e(cat["id"]), e(cat["label"]), e(g["title"]),
-         e(g["slug"]), e(BASE + url), e(g["title"]), e(g["title"]),
-         e(g["slug"]), e(g["title"]), e(cat["id"]), e(src), aspect, e(thumb), e(g["title"]), e(g["title"]),
-         " has-side" if side else "", info, " ".join(credit), ad("play_below", "box"), side,
-         e(cat["label"].lower()), e(cat["id"]), "\n\t\t\t".join(card(x) for x in more),
-         ad("footer", "banner"), footer(), scripts("site", "play", "ads"))
+</main>""" % (show("play_top", "banner"), in_cat, e(cat["id"]), e(cat["label"]), e(g["title"]),
+              e(g["title"]), icon("star"), icon("dice"),
+              e(g["slug"]), e(BASE + url), e(g["title"]), e(g["title"]), icon("mail"), icon("fullscreen"),
+              e(g["slug"]), e(g["title"]), e(g["category"]), e(src), e(g["title"]), frame_style,
+              e(g.get("controls") or "Plays right here in your browser."), e(src),
+              tags, info, credits, show("play_below", "banner"),
+              e(cat["id"]), in_cat, "\n\t\t\t".join(card(x) for x in related(g, 12)),
+              show("footer", "banner"))
 
     ld = json.dumps({"@context": "https://schema.org", "@type": "VideoGame", "name": g["title"], "description": desc,
-                     "url": BASE + url, "image": BASE + thumb, "genre": cat["label"], "gamePlatform": "Web browser",
-                     "applicationCategory": "Game", "operatingSystem": "Any",
+                     "url": BASE + url, "image": BASE + thumb, "genre": cat["label"],
+                     "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any",
                      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}})
     write("g/%s/index.html" % g["slug"], page(
-        head("%s — play free online | %s" % (g["title"], SITE["name"]), desc, url, image=thumb,
+        head("%s — play free online | %s" % (g["title"], SITE["name"]), desc, url, image=thumb, ads=ads_ok,
              extra='<script type="application/ld+json">%s</script>' % ld),
-        "page-games", body))
+        "page-play", shell("games", main, ("play", "ads"))))
 
 
 # ----------------------------------------------------------------- other pages
 def build_watch():
-    body = """%s
-
-<main>
-	<section class="hero wrap">
-		<h1>Watch</h1>
-		<p>Paste a video link and it plays right here.</p>
-		<form class="watch-form" id="watch-form">
-			<div class="search">
-				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
-				<label class="sr-only" for="watch-url">Video link</label>
-				<input id="watch-url" type="text" inputmode="url" placeholder="Paste a YouTube or TikTok link" autocomplete="off" spellcheck="false" autofocus>
+    services = ["YouTube", "YouTube Shorts", "TikTok", "Vimeo", "Twitch", "Dailymotion", "Instagram", "Streamable"]
+    main = """<main class="watch">
+	<section class="hero">
+		<h1 class="display">Watch<span>.here</span></h1>
+		<p class="hero-tag">Paste a video link and it plays right here.</p>
+		<form class="watch-form box" id="watch-form">
+			<div class="field">
+				<label for="watch-url">Video link</label>
+				<div class="searchbar">
+					<span class="search-icon">%s</span>
+					<input id="watch-url" type="text" inputmode="url" placeholder="Paste a YouTube or TikTok link" autocomplete="off" spellcheck="false" autofocus>
+				</div>
 			</div>
-			<button class="btn primary" type="submit">Play</button>
+			<button class="pill" type="submit">Play it</button>
 		</form>
 		<p class="watch-note" id="watch-note" role="status"></p>
-		<div class="services" aria-label="Works with">
-			<span>YouTube</span><span>YouTube Shorts</span><span>TikTok</span><span>Vimeo</span><span>Twitch</span><span>Dailymotion</span><span>Instagram</span><span>Streamable</span>
+		<div class="services chips" aria-label="Works with">
+			%s
 		</div>
 	</section>
 
-	<section class="player wrap" id="player" hidden>
-		<div class="stage" id="watch-stage"></div>
-		<div class="player-bar">
-			<p id="watch-caption"></p>
-			<div class="play-actions">
-				<a class="btn" id="watch-open" target="_blank" rel="noopener"><span>Open original</span></a>
-				<button class="btn primary" type="button" id="watch-share"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Share</button>
+	<div class="watch-cols">
+		<div class="watch-main">
+			<section class="player box" id="player" hidden>
+				<div class="player-frame-wrap stage" id="watch-stage"></div>
+				<div class="watch-bar">
+					<p id="watch-caption"></p>
+					<div>
+						<a class="btn" id="watch-open" target="_blank" rel="noopener"><span>Open original</span></a>
+						<button class="btn primary" type="button" id="watch-share">%s Share</button>
+					</div>
+				</div>
+			</section>
+			<div class="box watch-empty">
+				<div class="player-frame-wrap stage">
+					<svg width="56" height="64" viewBox="0 0 56 64" aria-hidden="true"><path d="M0 0L56 32L0 64Z" fill="#f3ebd3"/></svg>
+					<span>The video plays here</span>
+				</div>
 			</div>
 		</div>
-	</section>
-
-	<section class="rail wrap" id="watch-history" hidden>
-		<div class="rail-head"><h2>Recently watched</h2><a href="#" id="watch-clear" role="button">Clear</a></div>
-		<div class="history"></div>
-	</section>
-
-	<section class="about">
-		<p>Videos play in each service&rsquo;s own official player, straight from that service &mdash; the same way an embedded
-			video works on any website. Nothing is downloaded or re-hosted here, and your recently watched list stays in this browser.</p>
-	</section>
-</main>
-
-%s
-
-%s""" % (nav("watch"), footer(), scripts("site", "watch"))
+		<div class="watch-side">
+			<div>
+				<h2 class="h2">How it works</h2>
+				<p>Videos play in each service&rsquo;s own official player, straight from that service &mdash; the same
+					way an embedded video works on any website. Nothing is downloaded or re-hosted here, and your recently
+					watched list stays in this browser.</p>
+			</div>
+			<section id="watch-history" hidden>
+				<div class="section-head">
+					<h2>Recently watched</h2>
+					<button class="view-all" type="button" id="watch-clear">Clear</button>
+				</div>
+				<div class="history"></div>
+			</section>
+		</div>
+	</div>
+</main>""" % (icon("link"), "\n\t\t\t".join('<span class="chip" style="--i:%d">%s</span>' % (i, s) for i, s in enumerate(services)),
+              icon("mail"))
     # No ad code on this page: it has no content of our own, only other people's embedded videos.
     write("watch.html", page(
         head("Watch YouTube, TikTok and more | %s" % SITE["name"],
              "Paste a YouTube, TikTok, Vimeo or Twitch link and watch it in one place.", "/watch.html", ads=False),
-        "page-games", body))
+        "page-games", shell("watch", main, ("watch",))))
+
+
+# Systems the ROM player offers: (label, EmulatorJS core, file endings that mean this system)
+ROM_SYSTEMS = [
+    ("NES", "nes", "nes fds unf unif"),
+    ("Super Nintendo", "snes", "sfc smc fig swc bsx"),
+    ("Game Boy / Color", "gb", "gb gbc dmg"),
+    ("Game Boy Advance", "gba", "gba"),
+    ("Nintendo 64", "n64", "n64 z64 v64"),
+    ("Nintendo DS", "nds", "nds"),
+    ("Sega Genesis / Mega Drive", "segaMD", "md gen smd"),
+    ("Sega Master System", "segaMS", "sms"),
+    ("Sega Game Gear", "segaGG", "gg"),
+    ("Atari 2600", "atari2600", "a26"),
+    ("Atari 7800", "atari7800", "a78"),
+    ("Atari Lynx", "lynx", "lnx"),
+    ("PC Engine / TurboGrafx-16", "pce", "pce"),
+    ("Neo Geo Pocket", "ngp", "ngp ngc"),
+    ("WonderSwan", "ws", "ws wsc"),
+    ("ColecoVision", "coleco", "col cv"),
+    ("Virtual Boy", "vb", "vb vboy"),
+]
+EMULATOR_DATA = "https://cdn.emulatorjs.org/stable/data/"
+
+
+def build_roms():
+    """The ROM player: the visitor opens a game file from their own device. No ROMs are hosted here."""
+    endings = sorted({"." + x for _, _, exts in ROM_SYSTEMS for x in exts.split()} | {".zip", ".7z", ".bin"})
+    systems = json.dumps([{"label": l, "core": c, "ext": x.split()} for l, c, x in ROM_SYSTEMS], separators=(",", ":"))
+    main = """<main class="roms">
+	<section class="hero">
+		<h1 class="display">ROM<span>.player</span></h1>
+		<p class="hero-tag">Open a game file you own and play it right here.</p>
+		<div class="rom-drop box" id="rom-drop">
+			<input class="sr-only" type="file" id="rom-file" accept="%s">
+			<label class="pill" for="rom-file">%s Choose a ROM file</label>
+			<p>or drop one on this box</p>
+			<div class="field">
+				<label for="rom-system">System</label>
+				<select id="rom-system">
+					<option value="">Work it out from the file name</option>
+					%s
+				</select>
+			</div>
+		</div>
+		<p class="watch-note" id="rom-note" role="status"></p>
+		<div class="services chips" aria-label="Plays">
+			%s
+		</div>
+	</section>
+
+	<div class="watch-cols">
+		<div class="watch-main">
+			<section class="player box" id="rom-player" hidden>
+				<div class="player-frame-wrap stage rom-stage" id="rom-stage"></div>
+				<div class="watch-bar">
+					<p id="rom-caption"></p>
+					<div>
+						<button class="btn" type="button" id="rom-full">%s Full screen</button>
+						<button class="btn primary" type="button" id="rom-close">Close game</button>
+					</div>
+				</div>
+			</section>
+			<div class="box watch-empty">
+				<div class="player-frame-wrap stage">
+					<svg width="72" height="64" viewBox="0 0 72 64" aria-hidden="true"><path d="M6 4h60v44H52v12H20V48H6z" fill="#f3ebd3"/><rect x="16" y="12" width="40" height="22" fill="#151515"/></svg>
+					<span>Your game plays here</span>
+				</div>
+			</div>
+		</div>
+		<div class="watch-side">
+			<div>
+				<h2 class="h2">How it works</h2>
+				<p>The file never leaves your device. It is opened by an emulator running inside this browser tab,
+					so nothing is uploaded and no games are stored on this site.</p>
+			</div>
+			<div>
+				<h2 class="h2">Controls and saves</h2>
+				<p>Keyboard and gamepads both work. The bar under the game has a controller button that shows the keys
+					and lets you change them, plus save and load buttons. Saves stay in this browser.</p>
+			</div>
+			<div>
+				<h2 class="h2">Only play what you own</h2>
+				<p>Use ROM files made from games you own, or free homebrew games whose authors allow sharing.
+					This site does not provide ROMs.</p>
+			</div>
+			<p class="small">The emulator is <a href="https://emulatorjs.org/" target="_blank" rel="noopener">EmulatorJS</a>,
+				open source under GPL-3.0, loaded from its own servers when you open a file.</p>
+		</div>
+	</div>
+</main>
+<script>window.ROM_SYSTEMS=%s;</script>""" % (",".join(endings), icon("gamepad"),
+              "\n\t\t\t\t\t".join('<option value="%s">%s</option>' % (c, e(l)) for l, c, _ in ROM_SYSTEMS),
+              "\n\t\t\t".join('<span class="chip" style="--i:%d">%s</span>' % (i, e(l)) for i, (l, _, _) in enumerate(ROM_SYSTEMS[:10])),
+              icon("fullscreen"), systems)
+    # No ad code here, for the same reason as the video page: what plays is not this site's own content.
+    write("roms.html", page(
+        head("ROM player: NES, SNES, Game Boy, GBA and more | %s" % SITE["name"],
+             "Open a ROM file from your own device and play it in the browser. Nothing is uploaded.", "/roms.html", ads=False),
+        "page-games", shell("roms", main, ("roms",))))
+
+    # The emulator runs in its own small page inside a frame, so closing a game throws all of it away.
+    write("rom-player.html", """<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex">
+	<title>ROM player</title>
+	<style>html,body{margin:0;height:100%%;background:#000;overflow:hidden}#game{width:100%%;height:100%%}</style>
+</head>
+<body>
+<div id="game"></div>
+<script>
+window.startRom = function (o) {
+	window.EJS_player = '#game';
+	window.EJS_core = o.core;
+	// re-wrap the file in this frame, or the emulator does not recognise it as a File
+	window.EJS_gameUrl = new File([o.file], o.fileName);
+	window.EJS_gameName = o.name;
+	window.EJS_pathtodata = '%s';
+	window.EJS_color = '#f8b928';
+	window.EJS_backgroundColor = '#151515';
+	window.EJS_startOnLoaded = true;
+	var s = document.createElement('script');
+	s.src = window.EJS_pathtodata + 'loader.js';
+	s.onerror = function () { parent.postMessage({ rom: 'error' }, location.origin); };
+	document.body.appendChild(s);
+};
+if (parent !== window) parent.postMessage({ rom: 'ready' }, location.origin);
+</script>
+</body>
+</html>
+""" % EMULATOR_DATA)
 
 
 def build_about():
-    body = """%s
+    main = """<main class="about">
+	<section class="hero">
+		<h1 class="display small">Made for fun<span>.</span></h1>
+		<p class="hero-tag">About this site</p>
+	</section>
 
-<main class="about">
-	<h1>About This Site</h1>
+	<div class="path">
+		<section class="stop reveal">
+			<span class="flag" aria-hidden="true">START</span>
+			%s
+			<div class="about-row">
+				<div>
+					<h2 class="h2">What this is</h2>
+					<p>This site is a collection of open source games, gathered in one place purely for fun.
+						Everything here is meant for casual, personal enjoyment on your own time &mdash; playing
+						with friends, killing time at home, or just exploring what open source game developers
+						have built and shared with the world.</p>
+				</div>
+				<div><div class="sticker"><b>%d games</b>Every open source game here keeps its original license.</div></div>
+			</div>
+		</section>
 
-	<p>This site is a collection of open source games, gathered in one place purely for fun.
-		Everything here is meant for casual, personal enjoyment on your own time &mdash; playing
-		with friends, killing time at home, or just exploring what open source game developers
-		have built and shared with the world.</p>
+		<section class="stop reveal">
+			%s
+			<div class="about-row">
+				<div>
+					<h2 class="h2">Not for school</h2>
+					<p>These games are <strong>not</strong> meant to be used in school. This site is not
+						designed for, intended for, or endorsed for use during class, on school networks, or on
+						school-managed devices. School time is for learning &mdash; play these at home.</p>
+					<p class="small">Any use of this site inside a school is not intended and is solely the user's
+						own choice and responsibility.</p>
+				</div>
+				<div><button class="pill" type="button" %s>%s Share with classmates</button></div>
+			</div>
+		</section>
+	</div>
 
-	<p>These games are <strong>not</strong> meant to be used in school. This site is not
-		designed for, intended for, or endorsed for use during class, on school networks, or on
-		school-managed devices. School time is for learning &mdash; play these at home. Any use
-		of this site inside a school is not intended and is solely the user's own choice and
-		responsibility.</p>
-
-	<h2>Credits</h2>
-
-	<p>Credit to <strong>EmulatorOS/gfile</strong> for the open source games featured on this
-		site. This collection exists thanks to the open source community and the developers who
-		make their work freely available.</p>
-
-	<p>Every open source game here keeps its original license. The full list of games, authors,
-		licenses and links to their source code is on the <a href="/credits.html">credits &amp; licenses</a> page.</p>
-
-	<p style="text-align:center;margin-top:40px"><button class="btn primary" type="button" data-open-share data-share-url="%s/">Share this site with your classmates</button></p>
-</main>
-
-%s
-
-%s""" % (nav("about"), e(BASE), footer(), scripts("site"))
-    write("about.html", page(head("About | %s" % SITE["name"], SITE["description"], "/about.html"), "page-about", body))
+	<section class="credits-block">
+		<h2 class="h2">Credits</h2>
+		<p>Credit to <strong>EmulatorOS/gfile</strong> for the open source games featured on this
+			site. This collection exists thanks to the open source community and the developers who
+			make their work freely available.</p>
+		<p>Every open source game here keeps its original license. The full list of games, authors,
+			licenses and links to their source code is on the <a href="/credits.html">credits &amp; licenses</a> page.</p>
+	</section>
+	%s
+</main>""" % (tiles(["About this site", "Open source", "Free to play", "On your own time"]), len(GAMES),
+              tiles(["Not for school", "School time is for learning", "Play these at home"], flip=True),
+              SHARE_SITE, icon("mail"), ad("footer", "banner"))
+    write("about.html", page(head("About | %s" % SITE["name"], SITE["description"], "/about.html"),
+                             "page-tools", shell("about", main, ())))
 
 
 def build_credits():
@@ -475,49 +820,57 @@ def build_credits():
         src = '<a href="%s" target="_blank" rel="noopener">Source</a>' % e(g["source"]) if g.get("source") else ""
         rows.append('<tr><td><a href="/g/%s/">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>'
                     % (e(g["slug"]), e(g["title"]), e(g.get("author", "")), e(g.get("license", "")), src))
-    body = """%s
-
-<main class="about" style="max-width:980px">
-	<h1>Credits &amp; licenses</h1>
-	<p>These games are open source. Each one is the work of its own authors and is shared here under its
-		original license, with the license file kept in the game&rsquo;s folder. Thank you to everyone who made them.</p>
-	<div style="overflow-x:auto">
-	<table class="credits">
-		<thead><tr><th>Game</th><th>Author</th><th>License</th><th>Code</th></tr></thead>
-		<tbody>
-			%s
-		</tbody>
-	</table>
-	</div>
-</main>
-
-%s
-
-%s""" % (nav("about"), "\n\t\t\t".join(rows), footer(), scripts("site"))
+    main = """<main class="about wide">
+	<section class="hero">
+		<h1 class="display small">Credits<span> &amp; licenses</span></h1>
+		<p class="hero-tag">%d open source games, each under its own license.</p>
+	</section>
+	<section class="credits-block" style="padding-top:0">
+		<p>These games are open source. Each one is the work of its own authors and is shared here under its
+			original license, with the license file kept in the game&rsquo;s folder. Thank you to everyone who made them.</p>
+		<div class="table-scroll">
+		<table class="credits">
+			<thead><tr><th>Game</th><th>Author</th><th>License</th><th>Code</th></tr></thead>
+			<tbody>
+				%s
+			</tbody>
+		</table>
+		</div>
+	</section>
+	%s
+</main>""" % (len(rows), "\n\t\t\t".join(rows), ad("footer", "banner"))
     write("credits.html", page(head("Credits & licenses | %s" % SITE["name"],
                                     "Authors, licenses and source code for the open source games on %s." % SITE["name"],
-                                    "/credits.html"), "page-games", body))
+                                    "/credits.html"), "page-tools", shell("credits", main, ())))
 
 
 def build_404():
-    body = """%s
+    main = """<main class="about">
+	<section class="hero">
+		<h1 class="display small">Not here<span>.</span></h1>
+		<p class="hero-tag">The game may have moved. Try searching for it.</p>
+		<a class="pill" href="/">Browse all games</a>
+	</section>
+</main>"""
+    write("404.html", page(head("Page not found | %s" % SITE["name"], "Page not found.", "/404.html", ads=False, index=False),
+                           "page-tools", shell("", main, ())))
 
-<main class="about" style="text-align:center">
-	<h1>That page is not here</h1>
-	<p>The game may have moved. Try searching for it.</p>
-	<p><a class="btn primary" href="/">Browse all games</a></p>
-</main>
 
-%s
-
-%s""" % (nav(""), footer(), scripts("site"))
-    write("404.html", page(head("Page not found | %s" % SITE["name"], "Page not found.", "/404.html", ads=False),
-                           "page-games", body))
+def build_legacy_player():
+    """play.html?g=<id> was the player address in an earlier version of the site: send it to the game's own page."""
+    ids = {g["legacy_id"]: g["slug"] for g in GAMES if g.get("legacy_id")}
+    slugs = [g["slug"] for g in GAMES]
+    body = ("<script>(function(){var a=%s,s=%s,g=new URLSearchParams(location.search).get('g')||'';"
+            "g=a[g]||g;location.replace(s.indexOf(g)!==-1?'/g/'+g+'/':'/');})();</script>\n"
+            '<noscript><p><a href="/">Browse all games</a></p></noscript>'
+            % (json.dumps(ids, separators=(",", ":")), json.dumps(slugs, separators=(",", ":"))))
+    write("play.html", page(head("Play | %s" % SITE["name"], SITE["description"], "/", ads=False, index=False),
+                            "page-play", body))
 
 
 # ---------------------------------------------------------------- site plumbing
 def build_plumbing():
-    urls = ["/", "/watch.html", "/about.html", "/credits.html"] + ["/g/%s/" % g["slug"] for g in GAMES]
+    urls = ["/", "/watch.html", "/roms.html", "/about.html", "/credits.html"] + ["/g/%s/" % g["slug"] for g in GAMES]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n'
           % "\n".join("  <url><loc>%s%s</loc></url>" % (BASE, u) for u in urls))
     write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /games/\n\nSitemap: %s/sitemap.xml\n" % BASE)
@@ -566,8 +919,13 @@ def check():
         if g["slug"] in slugs:
             print("  ! duplicate slug: %s" % g["slug"]); problems += 1
         slugs.add(g["slug"])
-        if g["category"] not in CATS:
-            print("  ! %s has unknown category %r" % (g["slug"], g["category"])); problems += 1
+        for c in [g["category"]] + g.get("cats", []):
+            if c not in CATS:
+                print("  ! %s has unknown category %r" % (g["slug"], c)); problems += 1
+    for c in DATA["categories"]:
+        if c.get("icon") not in ICONS:
+            print("  ! category %s has unknown icon %r" % (c["id"], c.get("icon"))); problems += 1
+    for g in GAMES:
         entry = g["path"].split("?")[0].split("#")[0]
         if not g["path"].startswith("http") and not os.path.isfile(os.path.join(ROOT, entry)):
             print("  ! %s: game file not found at %s" % (g["slug"], g["path"])); problems += 1
@@ -578,6 +936,9 @@ def main():
     if check():
         sys.exit("Fix the problems above in data/games.json, then run the build again.")
     normalise_thumbs()
+    build_catalog()
+    global VER
+    VER = asset_version()
     # remove pages for games that are no longer in the catalogue
     gdir = os.path.join(ROOT, "g")
     keep = {g["slug"] for g in GAMES}
@@ -589,9 +950,11 @@ def main():
     for g in GAMES:
         build_game(g)
     build_watch()
+    build_roms()
     build_about()
     build_credits()
     build_404()
+    build_legacy_player()
     build_plumbing()
     print("Built %d game pages + home, watch, about, credits." % len(GAMES))
 

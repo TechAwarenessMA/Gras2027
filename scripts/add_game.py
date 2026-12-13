@@ -103,7 +103,7 @@ def main():
                    " (%s)" % lic_file if lic_file else ""))
 
     game = {"slug": slug, "title": args.title, "path": "games/%s/%s" % (slug, args.entry),
-            "category": args.category, "tags": [t for t in args.tags.split(",") if t],
+            "category": args.category, "cats": [args.category], "tags": [t for t in args.tags.split(",") if t],
             "description": args.description, "controls": args.controls,
             "author": args.author, "license": args.license, "source": "https://github.com/" + args.repo,
             "added": date.today().isoformat()}

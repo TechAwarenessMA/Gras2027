@@ -200,7 +200,7 @@
   function play(raw) {
     var v = parse(raw);
     if (!v) {
-      say('That link can't be played here. Paste a video link from YouTube, TikTok, Vimeo, Twitch, Dailymotion, Instagram or Streamable.', true);
+      say('That link can\'t be played here. Paste a video link from YouTube, TikTok, Vimeo, Twitch, Dailymotion, Instagram or Streamable.', true);
       return;
     }
     if (v.lookup) {

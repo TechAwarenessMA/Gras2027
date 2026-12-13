@@ -1,0 +1,7 @@
+Source: https://github.com/doublespeakgames/gridland
+Branch: (default)
+Folder: www
+Commit: 06af02c3af7062aead04a1e6f67b6e59f3e4b6a1
+License: MPL-2.0 (LICENSE)
+Note: CDN_PATH in js/app/audio/audio.js and js/app/graphics/sprites.js was changed from the author's media host to "" so the bundled audio/ and img/ files are used.
+Note: the QR image in the donate dialog (js/app/graphics/donate.js) pointed at the retired Google Image Charts API and was removed; the donation address text is unchanged.

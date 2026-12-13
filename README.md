@@ -1,17 +1,19 @@
 # Gras2027
 
-A collection of open source browser games, with a video page and a share button.
+A collection of open source browser games, with a video page, a ROM player and a share button.
 Live at <https://www.gras2027.com> (deployed by Vercel from the `master` branch).
 
 ## How the site is laid out
 
 ```
-index.html, about.html, credits.html, watch.html, 404.html   generated pages, do not edit by hand
+index.html, about.html, credits.html, watch.html, roms.html, rom-player.html, 404.html   generated pages, do not edit by hand
 g/<slug>/index.html      generated page for each game (player, description, share, related games)
+play.html                generated; sends old play.html?g=<id> links to the game's page
 games/<slug>/            the game files themselves, one folder per game
 assets/css, assets/js    the site's own styles and scripts
+assets/js/games-data.js  generated copy of the catalogue for the browser (search, categories, sidebar)
 assets/thumbs/<slug>.jpg one picture per game
-data/games.json          the catalogue: every game, its category, description and credits
+data/games.json          the catalogue: every game, its categories, description and credits
 data/site.json           site name, analytics IDs and ad slots
 scripts/                 build, test and add-a-game tools (Python 3, nothing to install)
 unlisted/                older folders that were never linked from the home page; kept, not shown
@@ -19,6 +21,12 @@ vercel.json, sitemap.xml, robots.txt, ads.txt   generated; vercel.json redirects
 ```
 
 Everything a visitor sees is built from the two files in `data/`.
+
+The look is a board game: a cream path winds down a dark page and each category is a numbered stop on it,
+with the categories repeated as stickers under the search box. The Menu button opens a drawer with Home,
+Random Game, Watch, ROM player, Share, Favorites, Recently Played and every category.
+Categories and their icons are listed at the top of `data/games.json`; each game's `cats` says which rows it
+appears in (`category` is its main one). "New" is automatic: a game is in it for 45 days after its `added` date.
 
 ## Everyday jobs
 
@@ -58,24 +66,44 @@ the license file that comes with them.
 
 ## Ads
 
-AdSense Auto ads run on the home, game, about and credits pages. The video page has no ad code on purpose:
-it only shows other people's embedded videos, which is not content ads are allowed to run against.
+AdSense Auto ads run on the home, game, about and credits pages. The video page and the ROM player have no ad
+code on purpose: what plays there is not this site's own content, which is not something ads may run against.
 
-Fixed placements are off until you give them a slot ID. In AdSense go to **Ads > By ad unit > Display ads**,
-create a unit, and paste its `data-ad-slot` number into `data/site.json`:
+Fixed placements are off until they have a slot ID. The quick way: in AdSense go to **Ads > By ad unit > Display ads**,
+create one responsive unit, paste its `data-ad-slot` number into `"default"` in `data/site.json`, and rebuild.
+Every placement below then switches on. Give a placement its own ID if you want to see its earnings separately.
 
 | Slot | Where it appears |
 | --- | --- |
-| `home_top` | Home page, under the Top picks row |
-| `home_infeed` | Home page, inside the game grid after the 12th and 42nd game |
-| `play_below` | Game page, under the description (well clear of the game itself) |
-| `play_side` | Game page, right-hand column on wide screens |
-| `footer` | Above the footer on home and game pages |
+| `home_top` | Home page, inside the first stop (Popular) |
+| `home_infeed` | Home page, inside every fourth stop |
+| `list_infeed` | Category, search and favorites grids, after the first 12 games |
+| `play_top` | Game page, above the title |
+| `play_below` | Game page, under the description |
+| `footer` | Above the footer on home, game, about and credits pages |
 
-Each one loads only when it is about to scroll into view. `ads.txt` is generated from the publisher ID.
+Each one is labelled, loads only when it is about to scroll into view, keeps clear of the game itself and never
+refreshes on a timer. `ads.txt` is generated from the publisher ID.
+
+Two things earn more than any fixed unit and are switched on in the AdSense account, not in this code:
+**Auto ads > Overlay formats** (anchor ads, side rails and vignettes, the full-screen ad between two pages) and
+**Privacy & messaging** (the consent message, without which ads earn far less in Europe and some US states).
+
+`"licensed_only": true` in `data/site.json` keeps all ad code off the pages of games that have no license listed.
+Google does not allow ads next to content the site has no rights to, so this is the safer setting for the account.
+
+Full-screen ads before a game (H5 Games Ads) are a separate AdSense product you apply for, and they are meant to be
+called from inside a game you own, so they are not wired up here.
+
+## ROM player
+
+`/roms.html` runs a ROM file the visitor opens from their own device (NES, SNES, Game Boy, GBA, N64, DS, Genesis
+and more). The file is never uploaded and no ROMs are stored in this repository. The emulator is EmulatorJS
+(GPL-3.0), loaded from `cdn.emulatorjs.org` inside `rom-player.html` when a file is opened. The list of systems
+is `ROM_SYSTEMS` in `scripts/build.py`.
 
 ## Share and Watch
 
-The Share button (nav, footer and every game page) opens the visitor's email with the link filled in, with
+The Share button (top bar, menu, footer and every game page) opens the visitor's email with the link filled in, with
 Gmail, Outlook and copy-link options. The Watch page plays a pasted YouTube, TikTok, Vimeo, Twitch,
 Dailymotion, Instagram or Streamable link in that service's official embedded player.

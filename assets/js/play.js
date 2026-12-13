@@ -1,74 +1,55 @@
-/* Game page: click-to-play, fullscreen, favourites, recently played. */
+/* Game page: remember the play, favourite star, random game, fullscreen. */
 (function () {
   'use strict';
   var Site = window.Site;
-  var stage = document.getElementById('stage');
-  if (!stage) return;
+  var stage = document.getElementById('player-stage');
+  if (!Site || !stage) return;
 
-  var slug = stage.dataset.slug;
-  var src = stage.dataset.src;
-  var cover = document.getElementById('cover');
-  var frame = null;
+  var id = stage.dataset.game;
+  var frame = document.getElementById('player-frame');
 
-  function start() {
-    if (frame) return;
-    frame = document.createElement('iframe');
-    frame.title = stage.dataset.title;
-    frame.allow = 'fullscreen; gamepad; autoplay; clipboard-write; accelerometer; gyroscope; pointer-lock';
-    frame.setAttribute('allowfullscreen', '');
-    // No allow-top-navigation: a game can never redirect the whole page.
-    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-pointer-lock ' +
-      'allow-popups allow-popups-to-escape-sandbox allow-modals allow-orientation-lock allow-downloads');
-    frame.src = src;
-    stage.appendChild(frame);
-    if (cover) cover.remove();
+  Site.recordPlay(id);
+  Site.track('game_start', { item_id: id, item_name: stage.dataset.title, item_category: stage.dataset.cat });
+
+  if (frame) {
     frame.addEventListener('load', function () { try { frame.focus(); } catch (e) {} });
-
-    var recent = Site.store.get('g27:recent', []).filter(function (s) { return s !== slug; });
-    recent.unshift(slug);
-    Site.store.set('g27:recent', recent.slice(0, 24));
-    Site.track('game_start', { item_id: slug, item_name: stage.dataset.title, item_category: stage.dataset.cat });
-  }
-
-  if (cover) cover.addEventListener('click', start);
-
-  // Keep arrow keys and space from scrolling the page while a game is open.
-  window.addEventListener('keydown', function (e) {
-    if (!frame) return;
-    var keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'PageUp', 'PageDown'];
-    if (keys.indexOf(e.key) !== -1 && (e.target === document.body || e.target === document.documentElement)) {
-      e.preventDefault();
-      try { frame.focus(); } catch (err) {}
-    }
-  });
-
-  var fs = document.getElementById('fullscreen');
-  if (fs) {
-    fs.addEventListener('click', function () {
-      start();
-      var el = stage;
-      var go = el.requestFullscreen || el.webkitRequestFullscreen;
-      if (go) go.call(el);
-      Site.track('game_fullscreen', { item_id: slug });
+    // Keep arrow keys and space from scrolling the page instead of reaching the game.
+    window.addEventListener('keydown', function (e) {
+      var keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'PageUp', 'PageDown'];
+      if (keys.indexOf(e.key) !== -1 && (e.target === document.body || e.target === document.documentElement)) {
+        e.preventDefault();
+        try { frame.focus(); } catch (err) {}
+      }
     });
   }
 
-  var fav = document.getElementById('favorite');
-  if (fav) {
+  var favBtn = document.getElementById('player-fav');
+  if (favBtn) {
     var paint = function () {
-      var on = Site.store.get('g27:favs', []).indexOf(slug) !== -1;
-      fav.setAttribute('aria-pressed', String(on));
-      fav.querySelector('span').textContent = on ? 'Saved' : 'Save';
+      var on = Site.isFavorite(id);
+      favBtn.classList.toggle('active', on);
+      favBtn.title = on ? 'Remove from favorites' : 'Add to favorites';
+      favBtn.setAttribute('aria-pressed', String(on));
+      var label = favBtn.querySelector('span');
+      if (label) label.textContent = on ? 'In favorites' : 'Add to favorites';
     };
-    fav.addEventListener('click', function () {
-      var list = Site.store.get('g27:favs', []);
-      var i = list.indexOf(slug);
-      if (i === -1) { list.unshift(slug); Site.toast('Saved to your favorites'); }
-      else { list.splice(i, 1); Site.toast('Removed from favorites'); }
-      Site.store.set('g27:favs', list);
-      Site.track('favorite', { item_id: slug, value: i === -1 ? 1 : 0 });
-      paint();
+    favBtn.addEventListener('click', function () {
+      Site.toast(Site.toggleFavorite(id) ? 'Added to favorites' : 'Removed from favorites');
     });
+    Site.onChange(paint);
     paint();
+  }
+
+  var randomBtn = document.getElementById('player-random');
+  if (randomBtn) randomBtn.addEventListener('click', function () { Site.randomGame(id); });
+
+  var fsBtn = document.getElementById('player-fullscreen');
+  if (fsBtn) {
+    fsBtn.addEventListener('click', function () {
+      var go = stage.requestFullscreen || stage.webkitRequestFullscreen;
+      if (go) go.call(stage);
+      try { frame.focus(); } catch (e) {}
+      Site.track('game_fullscreen', { item_id: id });
+    });
   }
 })();

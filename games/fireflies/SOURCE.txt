@@ -1,0 +1,5 @@
+Source: https://github.com/ncase/fireflies
+Branch: (default)
+Folder: /
+Commit: 165d16c926a611db7e977e4d83a3f0428b3fbffd
+License: CC0-1.0 (LICENSE.txt)

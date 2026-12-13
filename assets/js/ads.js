@@ -10,8 +10,6 @@
    never refresh on a timer, and never load inside a hidden element. */
 (function () {
   'use strict';
-  var units = Array.prototype.slice.call(document.querySelectorAll('.ad[data-ad-slot]'));
-  if (!units.length) return;
 
   function fill(el) {
     if (el.dataset.filled) return;
@@ -34,17 +32,25 @@
     } catch (e) { /* blocked or not loaded: leave the space empty */ }
   }
 
-  if (!('IntersectionObserver' in window)) {
-    units.forEach(fill);
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
         io.unobserve(entry.target);
         fill(entry.target);
       }
     });
-  }, { rootMargin: '400px 0px' });
-  units.forEach(function (u) { io.observe(u); });
+  }, { rootMargin: '400px 0px' }) : null;
+
+  /* Pick up ad slots inside root. Pages that add slots later (the results grid) call this again. */
+  function scan(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll('.ad[data-ad-slot]'), function (el) {
+      if (el.dataset.seen) return;
+      el.dataset.seen = '1';
+      if (io) io.observe(el);
+      else fill(el);
+    });
+  }
+
+  window.Ads = { scan: scan };
+  scan(document);
 })();

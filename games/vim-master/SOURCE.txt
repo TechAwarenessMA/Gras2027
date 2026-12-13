@@ -1,0 +1,6 @@
+Source: https://github.com/renzorlive/vimmaster
+Branch: (default)
+Folder: /
+Commit: 4962d02a1f7dabef7d739f468c38d473f2b34fbd
+License: MIT (LICENSE)
+Note: the upstream .claude/ and .agents/ folders (AI assistant configuration, not part of the game) were left out.

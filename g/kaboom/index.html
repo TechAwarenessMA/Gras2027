@@ -3,24 +3,25 @@
 
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Kaboom — play free online | Gras2027</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Kaboom — play free online | Open Source Games</title>
 	<meta name="description" content="Cruel-but-fair Minesweeper: if you are forced to guess you are always safe, but if you guess when you did not have to, you always hit a mine.">
 	<link rel="canonical" href="https://www.gras2027.com/g/kaboom/">
 	<meta property="og:type" content="website">
-	<meta property="og:site_name" content="Gras2027">
-	<meta property="og:title" content="Kaboom — play free online | Gras2027">
+	<meta property="og:site_name" content="Open Source Games">
+	<meta property="og:title" content="Kaboom — play free online | Open Source Games">
 	<meta property="og:description" content="Cruel-but-fair Minesweeper: if you are forced to guess you are always safe, but if you guess when you did not have to, you always hit a mine.">
 	<meta property="og:url" content="https://www.gras2027.com/g/kaboom/">
 	<meta property="og:image" content="https://www.gras2027.com/assets/thumbs/kaboom.jpg">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="theme-color" content="#0f222b">
-	<link rel="icon" type="image/png" href="/assets/img/icon.png">
+	<meta name="theme-color" content="#151515">
+	<link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
 	<link rel="apple-touch-icon" href="/assets/img/icon.png">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
-	<link rel="stylesheet" href="/assets/css/site.css?v=6bb62c42">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Outfit:wght@400..900&display=swap">
+	<script>document.documentElement.className='js';setTimeout(function(){if(!window.Site)document.documentElement.className=''},4000);</script>
+	<link rel="stylesheet" href="/assets/css/site.css?v=473f4536">
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-9E0X4X42X8"></script>
 	<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9E0X4X42X8');</script>
 	<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","lo95ny1cwz");</script>
@@ -28,70 +29,140 @@
 	<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Kaboom", "description": "Cruel-but-fair Minesweeper: if you are forced to guess you are always safe, but if you guess when you did not have to, you always hit a mine.", "url": "https://www.gras2027.com/g/kaboom/", "image": "https://www.gras2027.com/assets/thumbs/kaboom.jpg", "genre": "Puzzle", "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 
-<body class="page-games">
+<body class="page-play">
 
-<header class="site-head">
+<aside class="sidebar" id="sidebar" aria-label="Menu">
+	<a class="side-logo" href="/">Gras<span>2027</span></a>
+	<nav id="side-nav" aria-label="Browse">
+		<a class="side-link" href="/" data-route="home"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span><span>Home</span></a>
+		<button class="side-link" type="button" data-random><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></span><span>Random Game</span></button>
+		<a class="side-link" href="/watch.html" data-route="watch"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="M10.5 9v5l4.2-2.5z"/><path d="M8 21h8"/></svg></span><span>Watch</span></a>
+		<a class="side-link" href="/roms.html" data-route="roms"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>ROM player</span></a>
+		<button class="side-link" type="button" data-open-share data-share-url="https://www.gras2027.com/" data-share-title="Open Source Games" data-share-what="Send this site to your classmates by email, or copy the link."><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span><span>Share with classmates</span></button>
+		<div class="side-block">
+			<h3>Favorites</h3>
+			<div class="side-list" id="side-favs"><p class="side-hint">Hover a game and hit the star</p></div>
+		</div>
+		<div class="side-block">
+			<h3>Recently Played</h3>
+			<div class="side-list" id="side-recent"><p class="side-hint">Games you play show up here</p></div>
+		</div>
+		<div class="side-block">
+			<h3>Categories</h3>
+			<a class="side-link" href="/#c/popular" data-route="c/popular"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-4 5-4 9a4 4 0 0 0 8 0c0-2-1-3.5-2-5-.5 1.5-1 2-2 2.5C12.5 7.5 13 5 12 3z"/></svg></span><span>Popular</span></a>
+			<a class="side-link" href="/#c/new" data-route="c/new"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9z"/><path d="M19 15v4M17 17h4"/></svg></span><span>New</span></a>
+			<a class="side-link" href="/#c/action" data-route="c/action"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span><span>Action</span></a>
+			<a class="side-link" href="/#c/shooter" data-route="c/shooter"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></span><span>Shooter</span></a>
+			<a class="side-link" href="/#c/arcade" data-route="c/arcade"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Arcade</span></a>
+			<a class="side-link" href="/#c/puzzle" data-route="c/puzzle"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v2a2 2 0 1 0 4 0V3h3v7h-2a2 2 0 1 0 0 4h2v7h-7v-2a2 2 0 1 0-4 0v2H3v-7h2a2 2 0 1 0 0-4H3V3z"/></svg></span><span>Puzzle</span></a>
+			<a class="side-link" href="/#c/racing" data-route="c/racing"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/></svg></span><span>Racing</span></a>
+			<a class="side-link" href="/#c/sports" data-route="c/sports"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.2 2.3-1.2 3.7h-4l-1.2-3.7z"/><path d="M12 8V3.5M15.2 10.3l4.3-1.4M14 14l2.6 3.6M10 14l-2.6 3.6M8.8 10.3L4.5 8.9"/></svg></span><span>Sports</span></a>
+			<a class="side-link" href="/#c/running" data-route="c/running"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6l6 6-6 6"/><path d="M13 6l6 6-6 6"/></svg></span><span>Running</span></a>
+			<a class="side-link" href="/#c/platformer" data-route="c/platformer"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0z"/><path d="M9 12v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1" fill="currentColor" stroke="none"/></svg></span><span>Platformer</span></a>
+			<a class="side-link" href="/#c/clicker" data-route="c/clicker"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/></svg></span><span>Clicker &amp; Idle</span></a>
+			<a class="side-link" href="/#c/io" data-route="c/io"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/></svg></span><span>.io Games</span></a>
+			<a class="side-link" href="/#c/two-player" data-route="c/two-player"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.8"/><path d="M17.5 14.2c2.6.6 4.5 2.9 4.5 5.8"/></svg></span><span>2 Player</span></a>
+			<a class="side-link" href="/#c/cooking" data-route="c/cooking"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="12" r="6"/><circle cx="10" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M16 12h6"/></svg></span><span>Cooking</span></a>
+			<a class="side-link" href="/#c/casual" data-route="c/casual"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M11 16.5h2l-1 1.8z"/><path d="M12 18.5c0 2-2 1.5-2 3.5"/></svg></span><span>Casual</span></a>
+			<a class="side-link" href="/#c/horror" data-route="c/horror"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a7 7 0 0 1 14 0v9l-2.3-2-2.35 2-2.35-2-2.35 2L9.3 18 5 20z"/><circle cx="9.5" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="11" r="1.1" fill="currentColor" stroke="none"/></svg></span><span>Horror</span></a>
+			<a class="side-link" href="/#c/strategy" data-route="c/strategy"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M10.5 9.5L8 17h8l-2.5-7.5"/><path d="M6 20h12"/></svg></span><span>Strategy</span></a>
+			<a class="side-link" href="/#c/board" data-route="c/board"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="11" height="15" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/><path d="M9.5 11l-2 2.5 2 2.5 2-2.5z"/></svg></span><span>Board &amp; Cards</span></a>
+			<a class="side-link" href="/#c/learn" data-route="c/learn"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20"/><path d="M9 8h7"/></svg></span><span>Learn &amp; Type</span></a>
+			<a class="side-link" href="/#c/creative" data-route="c/creative"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-2 0-1.5-1-2 0-3 1.3-1.3 7 .4 7-4a9 9 0 0 0-9-9z"/><circle cx="7.8" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="11" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Creative &amp; Music</span></a>
+			<a class="side-link" href="/#c/classic" data-route="c/classic"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4l-4 4v2l4 4v4H7v-4l4-4v-2L7 7z"/></svg></span><span>Classic</span></a>
+			<a class="side-link" href="/#c/mini" data-route="c/mini"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6l-5.5 9a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M8.5 3h7"/><path d="M7 15h10"/></svg></span><span>Mini Games</span></a>
+		</div>
+		<div class="side-block">
+			<a class="side-link" href="/about.html" data-route="about"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none"/></svg></span><span>About</span></a>
+			<a class="side-link" href="/credits.html" data-route="credits"><span class="side-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg></span><span>Credits &amp; licenses</span></a>
+		</div>
+	</nav>
+</aside>
+<div class="side-scrim" id="side-scrim"></div>
+
+<div class="content">
+
+<header class="topbar">
+	<a class="mark" href="/" aria-label="Gras2027 home">G</a>
+	<button type="button" id="menu-toggle" class="menu-toggle" aria-label="Menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
 	<nav class="nav" aria-label="Main">
-		<ul>
-			<li class="active"><a href="/" aria-current="page"><img src="/assets/img/game_logo.png" class="nav-games" alt="" width="46" height="46"><span>Games</span></a></li>
-			<li><a href="/watch.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 9h32a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Zm12 7.2v12.6a1 1 0 0 0 1.5.86l10.8-6.3a1 1 0 0 0 0-1.72l-10.8-6.3a1 1 0 0 0-1.5.86ZM16 40h16a1.5 1.5 0 0 1 0 3H16a1.5 1.5 0 0 1 0-3Z"/></svg><span>Watch</span></a></li>
-			<li><a href="/about.html"><img src="/assets/img/tools.png" class="nav-tools" alt="" width="44" height="44"><span>About</span></a></li>
-			<li><button type="button" data-open-share data-share-url="https://www.gras2027.com/" data-share-title="Gras2027 — Open source games, all in one place" data-share-what="Send Gras2027 to your classmates by email, or copy the link."><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 10h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Zm1.6 4 13.5 10.3a3.1 3.1 0 0 0 3.8 0L39.4 14H8.6ZM7 16.9V34h34V16.9L28.3 26.6a7.1 7.1 0 0 1-8.6 0L7 16.9Z"/></svg><span>Share</span></button></li>
-		</ul>
+		<a href="/" class="active" aria-current="page">Games</a>
+		<a href="/watch.html">Watch</a>
+		<a href="/roms.html">ROMs</a>
+		<a data-nav="about" href="/about.html">About</a>
+		<button type="button" data-open-share data-share-url="https://www.gras2027.com/" data-share-title="Open Source Games" data-share-what="Send this site to your classmates by email, or copy the link."><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg><span>Share</span></button>
 	</nav>
 </header>
 
-<main class="play wrap">
-	<p class="crumbs"><a href="/">Games</a> &rsaquo; <a href="/?c=puzzle">Puzzle</a></p>
-	<div class="play-head">
-		<h1>Kaboom</h1>
-		<div class="play-actions">
-			<button class="btn" type="button" id="fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fullscreen</button>
-			<button class="btn" type="button" id="favorite" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>Save</span></button>
-			<button class="btn primary" type="button" data-open-share data-share-id="kaboom" data-share-url="https://www.gras2027.com/g/kaboom/" data-share-title="Kaboom" data-share-what="Send Kaboom to your classmates by email, or copy the link."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Share</button>
+<main class="player-wrap">
+
+	
+
+	<nav class="band" aria-label="You are here">
+		<span class="band-num" aria-hidden="true">37</span><a href="/">All games</a><a href="/#c/puzzle">Puzzle</a><span class="here">Kaboom</span><span class="rest"></span>
+	</nav>
+
+	<div class="player-bar">
+		<h1 class="display small" id="player-title">Kaboom</h1>
+		<div class="player-actions">
+			<button class="pill" type="button" id="player-fav" title="Add to favorites" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.3 6.4 20.2l1.2-6.2L3 9.6l6.3-.8z"/></svg><span>Add to favorites</span></button>
+			<button class="pill ghost" type="button" id="player-random" data-random-icon><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg> Random</button>
+			<button class="pill ghost" type="button" id="player-share" data-open-share data-share-id="kaboom" data-share-url="https://www.gras2027.com/g/kaboom/" data-share-title="Kaboom" data-share-what="Send Kaboom to your classmates by email, or copy the link."><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg> Share by email</button>
+			<button class="pill ghost" type="button" id="player-fullscreen"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M15 4h5v5"/><path d="M20 15v5h-5"/><path d="M9 20H4v-5"/></svg> Full screen</button>
 		</div>
 	</div>
 
-	<div class="stage" id="stage" data-slug="kaboom" data-title="Kaboom" data-cat="puzzle" data-src="/games/kaboom/index.html">
-		<button class="stage-cover" id="cover" type="button" style="background-image:url('/assets/thumbs/kaboom.jpg')" aria-label="Play Kaboom">
-			<span class="play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></span>
-			<strong>Play Kaboom</strong>
-		</button>
-	</div>
-
-	<div class="play-cols">
-		<div>
-			<section class="panel">
-				<h2>About Kaboom</h2>
-				<p>Cruel-but-fair Minesweeper: if you are forced to guess you are always safe, but if you guess when you did not have to, you always hit a mine.</p>
-				<h2>How to play</h2>
-				<p>Mouse (left reveal, right flag), long-press on touch.</p>
-				<p class="meta">Made by Pawel Marczewski. Open source under the MIT license. <a href="https://github.com/pwmarcz/kaboom" rel="noopener" target="_blank">Source code</a>. <a href="/games/kaboom/index.html" target="_blank" rel="noopener">Open the game in its own tab</a> if it does not fit.</p>
-			</section>
-			
+	<div class="box player-box">
+		<div class="player-frame-wrap" id="player-stage" data-game="kaboom" data-title="Kaboom" data-cat="puzzle">
+			<iframe id="player-frame" src="/games/kaboom/index.html" title="Kaboom" allow="fullscreen; autoplay; gamepad; clipboard-write; accelerometer; gyroscope" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-modals allow-orientation-lock allow-downloads"></iframe>
 		</div>
-		
+		<div class="player-hint">
+			<span>Mouse (left reveal, right flag), long-press on touch.</span>
+			<a href="/games/kaboom/index.html" target="_blank" rel="noopener">Open the game in its own tab</a>
+		</div>
 	</div>
 
-	<section class="rail">
-		<div class="rail-head"><h2>More puzzle games</h2><a href="/?c=puzzle">See all</a></div>
-		<div class="grid">
-			<a class="card" href="/g/sudoku/" data-slug="sudoku" data-title="Sudoku" data-cat="puzzle" data-tags=""><img class="card-art" src="/assets/thumbs/sudoku.jpg" alt="" width="480" height="330" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Sudoku</span><span class="card-tag card-new">New</span></span></a>
-			<a class="card" href="/g/nonogram/" data-slug="nonogram" data-title="Nonogram" data-cat="puzzle" data-tags=""><img class="card-art" src="/assets/thumbs/nonogram.jpg" alt="" width="480" height="330" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Nonogram</span><span class="card-tag card-new">New</span></span></a>
-			<a class="card" href="/g/train-shunting-beaver-games/" data-slug="train-shunting-beaver-games" data-title="Train Shunting" data-cat="puzzle" data-tags=""><img class="card-art" src="/assets/thumbs/train-shunting-beaver-games.jpg" alt="" width="480" height="330" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Train Shunting</span><span class="card-tag card-new">New</span></span></a>
-			<a class="card" href="/g/astray/" data-slug="astray" data-title="Astray" data-cat="puzzle" data-tags="3d"><img class="card-art" src="/assets/thumbs/astray.jpg" alt="" width="480" height="330" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Astray</span><span class="card-tag card-new">New</span></span></a>
-			<a class="card" href="/g/2048/" data-slug="2048" data-title="2048" data-cat="puzzle" data-tags=""><img class="card-art" src="/assets/thumbs/2048.jpg" alt="" width="480" height="330" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">2048</span><span class="card-tag">Puzzle</span></span></a>
-			<a class="card" href="/g/wordle/" data-slug="wordle" data-title="Wordle" data-cat="puzzle" data-tags=""><img class="card-art" src="/assets/thumbs/wordle.jpg" alt="" width="480" height="330" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Wordle</span><span class="card-tag">Puzzle</span></span></a>
-			<a class="card" href="/g/cell-machine/" data-slug="cell-machine" data-title="Cell Machine" data-cat="puzzle" data-tags=""><img class="card-art" src="/assets/thumbs/cell-machine.jpg" alt="" width="480" height="330" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Cell Machine</span><span class="card-tag">Puzzle</span></span></a>
-			<a class="card" href="/g/touch/" data-slug="touch" data-title="Please, Don&#x27;t Touch Anything" data-cat="puzzle" data-tags=""><img class="card-art" src="/assets/thumbs/touch.jpg" alt="" width="480" height="330" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Please, Don&#x27;t Touch Anything</span><span class="card-tag">Puzzle</span></span></a>
-			<a class="card" href="/g/tetris/" data-slug="tetris" data-title="Tetris" data-cat="puzzle" data-tags=""><img class="card-art" src="/assets/thumbs/tetris.jpg" alt="" width="480" height="330" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Tetris</span><span class="card-tag">Puzzle</span></span></a>
-			<a class="card" href="/g/breaklock/" data-slug="breaklock" data-title="BreakLock" data-cat="puzzle" data-tags=""><img class="card-art" src="/assets/thumbs/breaklock.jpg" alt="" width="480" height="330" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">BreakLock</span><span class="card-tag">Puzzle</span></span></a>
-			<a class="card" href="/g/suika-game/" data-slug="suika-game" data-title="Suika Game" data-cat="puzzle" data-tags=""><img class="card-art" src="/assets/thumbs/suika-game.jpg" alt="" width="480" height="330" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Suika Game</span><span class="card-tag">Puzzle</span></span></a>
-			<a class="card" href="/g/cut-the-rope/" data-slug="cut-the-rope" data-title="Cut the Rope" data-cat="puzzle" data-tags=""><img class="card-art" src="/assets/thumbs/cut-the-rope.jpg" alt="" width="480" height="330" loading="lazy" decoding="async"><span class="card-body"><span class="card-title">Cut the Rope</span><span class="card-tag">Puzzle</span></span></a>
+	<div class="player-tags chips" id="player-tags">
+		<a class="chip" href="/#c/puzzle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v2a2 2 0 1 0 4 0V3h3v7h-2a2 2 0 1 0 0 4h2v7h-7v-2a2 2 0 1 0-4 0v2H3v-7h2a2 2 0 1 0 0-4H3V3z"/></svg> Puzzle</a>
+		<a class="chip" href="/#c/new"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9z"/><path d="M19 15v4M17 17h4"/></svg> New</a>
+	</div>
+
+	<section class="game-info">
+		<div class="game-copy">
+			<div><h2 class="h2">About Kaboom</h2><p>Cruel-but-fair Minesweeper: if you are forced to guess you are always safe, but if you guess when you did not have to, you always hit a mine.</p></div>
+			<div><h2 class="h2">How to play</h2><p>Mouse (left reveal, right flag), long-press on touch.</p></div>
+		</div>
+		<div class="game-credits">
+			<div class="sticker orange"><b>Made by</b>Pawel Marczewski</div>
+			<div class="sticker"><b>MIT, open source</b><a href="https://github.com/pwmarcz/kaboom" rel="noopener" target="_blank">github.com/pwmarcz/kaboom</a></div>
 		</div>
 	</section>
 
 	
+
+	<section class="more-games">
+		<div class="section-head">
+			<h2>More games you might like</h2>
+			<a class="pill view-all" href="/#c/puzzle">View all (37)</a>
+		</div>
+		<div class="games-grid" id="suggestions">
+			<a class="card" href="/g/sudoku/" data-game="sudoku"><img src="/assets/thumbs/sudoku.jpg" alt="Sudoku" loading="lazy" decoding="async"><span class="card-title">Sudoku</span></a>
+			<a class="card" href="/g/nonogram/" data-game="nonogram"><img src="/assets/thumbs/nonogram.jpg" alt="Nonogram" loading="lazy" decoding="async"><span class="card-title">Nonogram</span></a>
+			<a class="card" href="/g/word-pluck/" data-game="word-pluck"><img src="/assets/thumbs/word-pluck.jpg" alt="Word Pluck" loading="lazy" decoding="async"><span class="card-title">Word Pluck</span></a>
+			<a class="card" href="/g/train-shunting-beaver-games/" data-game="train-shunting-beaver-games"><img src="/assets/thumbs/train-shunting-beaver-games.jpg" alt="Train Shunting" loading="lazy" decoding="async"><span class="card-title">Train Shunting</span></a>
+			<a class="card" href="/g/astray/" data-game="astray"><img src="/assets/thumbs/astray.jpg" alt="Astray" loading="lazy" decoding="async"><span class="card-title">Astray</span></a>
+			<a class="card" href="/g/gridland/" data-game="gridland"><img src="/assets/thumbs/gridland.jpg" alt="Gridland" loading="lazy" decoding="async"><span class="card-title">Gridland</span></a>
+			<a class="card" href="/g/the-deadlock-empire/" data-game="the-deadlock-empire"><img src="/assets/thumbs/the-deadlock-empire.jpg" alt="The Deadlock Empire" loading="lazy" decoding="async"><span class="card-title">The Deadlock Empire</span></a>
+			<a class="card" href="/g/simon-tathams-puzzles/" data-game="simon-tathams-puzzles"><img src="/assets/thumbs/simon-tathams-puzzles.jpg" alt="Simon Tatham&#x27;s Puzzles" loading="lazy" decoding="async"><span class="card-title">Simon Tatham&#x27;s Puzzles</span></a>
+			<a class="card" href="/g/2048/" data-game="2048"><img src="/assets/thumbs/2048.jpg" alt="2048" loading="lazy" decoding="async"><span class="card-title">2048</span></a>
+			<a class="card" href="/g/wordle/" data-game="wordle"><img src="/assets/thumbs/wordle.jpg" alt="Wordle" loading="lazy" decoding="async"><span class="card-title">Wordle</span></a>
+			<a class="card" href="/g/cell-machine/" data-game="cell-machine"><img src="/assets/thumbs/cell-machine.jpg" alt="Cell Machine" loading="lazy" decoding="async"><span class="card-title">Cell Machine</span></a>
+			<a class="card" href="/g/tetris/" data-game="tetris"><img src="/assets/thumbs/tetris.jpg" alt="Tetris" loading="lazy" decoding="async"><span class="card-title">Tetris</span></a>
+		</div>
+	</section>
+
+	
+
 </main>
 
 <footer class="disclaimer">
@@ -99,15 +170,19 @@
 	<nav aria-label="Footer">
 		<a href="/">Games</a>
 		<a href="/watch.html">Watch</a>
+		<a href="/roms.html">ROM player</a>
 		<a href="/about.html">About</a>
 		<a href="/credits.html">Credits &amp; licenses</a>
-		<a href="#" data-open-share data-share-url="https://www.gras2027.com/">Share with classmates</a>
+		<button type="button" data-open-share data-share-url="https://www.gras2027.com/" data-share-title="Open Source Games" data-share-what="Send this site to your classmates by email, or copy the link.">Share with classmates</button>
 	</nav>
 </footer>
 
-<script src="/assets/js/site.js?v=6bb62c42" defer></script>
-<script src="/assets/js/play.js?v=6bb62c42" defer></script>
-<script src="/assets/js/ads.js?v=6bb62c42" defer></script>
+</div>
+
+<script src="/assets/js/games-data.js?v=473f4536" defer></script>
+<script src="/assets/js/site.js?v=473f4536" defer></script>
+<script src="/assets/js/play.js?v=473f4536" defer></script>
+<script src="/assets/js/ads.js?v=473f4536" defer></script>
 
 </body>
 

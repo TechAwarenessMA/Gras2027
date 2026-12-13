@@ -1,0 +1,6 @@
+Source: https://github.com/victorqribeiro/invaderz
+Branch: (default)
+Folder: /
+Commit: a3ac9574f7a1904fb74d7fdff22b9b2e7c94a310
+License: MIT (LICENSE)
+Note: js/main.js was patched in two places: the obsolete AppCache listener is skipped when window.applicationCache is missing, and the service worker registration (hard-coded to /invaderz/sw.js) is disabled.

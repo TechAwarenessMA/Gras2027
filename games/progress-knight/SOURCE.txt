@@ -1,0 +1,7 @@
+Source: https://github.com/ihtasham42/progress-knight
+Branch: main (history)
+Folder: /
+Commit: f6dd0c3c444d838f80325bbdca918160b99e89e5
+License: Unlicense (LICENSE)
+Note: this is the original static JavaScript version (July 2021). The main branch was rewritten in React/TypeScript in December 2026 and needs a build step, so the last static commit is used.
+Note: the hot-linked Discord icon in the Settings tab (index.html) no longer loads, so the image was replaced with the text "Open Discord".
