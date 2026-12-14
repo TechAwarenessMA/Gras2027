@@ -257,7 +257,7 @@ def side_link(href, icon_name, label, route=""):
 
 
 def brand_html():
-    """Gras2027 -> Gras<span>2027</span>: the year is set in pink."""
+    """Gras2027 -> Gras<span>2027</span>: the year is set in blue."""
     name = SITE["brand"]
     cut = len(name.rstrip("0123456789"))
     return e(name[:cut]) + ("<span>%s</span>" % e(name[cut:]) if name[cut:] else "")
@@ -294,7 +294,7 @@ def sidebar():
     cats = "\n\t\t\t".join(side_link("/#c/" + c["id"], c["icon"], c["label"], "c/" + c["id"])
                            for c in DATA["categories"] if games_in(c["id"]))
     return """<aside class="sidebar" id="sidebar" aria-label="Menu">
-	<a class="side-logo" href="/">%s</a>
+	<a class="side-logo" href="/"><img src="/assets/img/logo.svg" alt="" width="34" height="34">%s</a>
 	<nav id="side-nav" aria-label="Browse">
 		%s
 		<button class="side-link" type="button" data-random><span class="side-icon">%s</span><span>Random Game</span></button>

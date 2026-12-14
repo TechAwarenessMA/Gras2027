@@ -186,4 +186,185 @@
   }
   if (params.get('q') && searchInput) searchInput.value = params.get('q');
   render(true);
+
+  var stops = Array.from(document.querySelectorAll('.path .cat-section.stop'));
+  var searchBox = document.querySelector('.hero .searchbox');
+  if (!stops.length || !searchBox || !GAMES.length) return;
+
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function button(className, label, action) {
+    var control = element('button', className, label);
+    control.type = 'button';
+    control.addEventListener('click', action);
+    return control;
+  }
+
+  var shortcuts = element('div', 'quick-play');
+  searchBox.after(shortcuts);
+  var dialog = element('dialog', 'game-picker');
+  dialog.setAttribute('aria-labelledby', 'picker-title');
+  var heading = element('h2', '', 'Board map');
+  heading.id = 'picker-title';
+  var close = button('picker-close', '×', function () { dialog.close(); });
+  close.setAttribute('aria-label', 'Close');
+  var header = element('div', 'picker-head');
+  header.append(heading, close);
+  var content = element('div', 'picker-content');
+  dialog.append(header, content);
+  document.body.appendChild(dialog);
+  dialog.addEventListener('keydown', function (event) { event.stopPropagation(); });
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+  window.addEventListener('hashchange', function () { dialog.close(); });
+
+  function openPicker(title) {
+    heading.textContent = title;
+    content.replaceChildren();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  var pieces = ['♟', '★', '♜', '♞'];
+  var labels = ['Pawn', 'Star', 'Rook', 'Knight'];
+  var pieceKey = 'g27:piece';
+  var piece = Site.store.get(pieceKey, pieces[0]);
+  if (pieces.indexOf(piece) === -1) piece = pieces[0];
+  var marker = element('span', 'board-piece', piece);
+  marker.setAttribute('aria-hidden', 'true');
+  var token = button('here-token', '', openMap);
+  var tokenPiece = element('b', '', piece);
+  var tokenName = element('span', '');
+  token.append(tokenPiece, tokenName);
+  document.body.appendChild(token);
+  var currentStop = -1;
+  var categories = stops.map(function (stop) {
+    return { id: stop.id.replace(/^row-/, ''), title: stop.querySelector('h2').textContent.trim() };
+  });
+
+  function jumpTo(target) {
+    dialog.close();
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+
+  function openMap() {
+    openPicker('Board map');
+    var choices = element('div', 'piece-options');
+    choices.appendChild(element('strong', '', 'Your piece'));
+    pieces.forEach(function (symbol, index) {
+      var choice = button('piece-choice', symbol, function () {
+        piece = symbol;
+        marker.textContent = tokenPiece.textContent = symbol;
+        Site.store.set(pieceKey, symbol);
+        choices.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+        choice.setAttribute('aria-pressed', 'true');
+      });
+      choice.setAttribute('aria-label', labels[index]);
+      choice.setAttribute('aria-pressed', piece === symbol);
+      choices.appendChild(choice);
+    });
+    var stamps = new Set();
+    var history = fromIds(Site.played());
+    history.forEach(function (game) {
+      game.cats.forEach(function (category) { stamps.add(category); });
+    });
+    var count = categories.filter(function (category) { return stamps.has(category.id); }).length;
+    var progress = element('p', 'passport-count', count + ' / ' + stops.length + ' stamps · ' + history.length + ' games tried');
+    var map = element('div', 'stop-map');
+    categories.forEach(function (category, index) {
+      var spot = button('map-stop', '', function () { jumpTo(stops[index]); });
+      var number = element('b', '', String(index + 1).padStart(2, '0'));
+      spot.append(number, element('span', '', category.title));
+      if (stamps.has(category.id)) {
+        var stamp = element('span', 'map-stamp', '✓');
+        stamp.setAttribute('aria-label', 'Stamp earned');
+        spot.appendChild(stamp);
+      }
+      if (index === currentStop) spot.setAttribute('aria-current', 'location');
+      map.appendChild(spot);
+    });
+    content.append(choices, progress, element('p', 'picker-hint', 'Play a game to stamp its categories. Pick a stop to jump there.'), map,
+      button('back-to-start', '↑ Back to start', function () { jumpTo(document.querySelector('.hero')); }));
+  }
+
+  function rollThree() {
+    openPicker('Roll three');
+    var results = element('div', 'roll-results');
+    results.setAttribute('aria-live', 'polite');
+    var history = new Set(Site.played());
+    var fresh = GAMES.filter(function (game) { return !history.has(game.id); });
+    var pool = fresh.length >= 3 ? fresh : GAMES;
+    function deal() {
+      var cards = pool.slice();
+      results.replaceChildren();
+      for (var index = 0; index < 3 && cards.length; index++) {
+        var game = cards.splice(Math.floor(Math.random() * cards.length), 1)[0];
+        results.appendChild(Site.makeCard(game));
+      }
+    }
+    content.append(element('p', 'picker-hint', pool === fresh ? 'Three games you haven’t tried yet. Pick one to play.' : 'Pick a game to play.'), results,
+      button('roll-again', '⚄ Roll again', deal));
+    deal();
+  }
+
+  function gameLink(label, game) {
+    var link = element('a', 'quick-game');
+    link.href = '/g/' + game.id + '/';
+    var thumb = element('img', '');
+    thumb.src = '/assets/thumbs/' + game.id + '.jpg';
+    thumb.alt = '';
+    link.append(thumb, element('span', '', label), element('strong', '', game.name));
+    return link;
+  }
+
+  var today = new Date();
+  var day = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000;
+  var daily = GAMES[day % GAMES.length];
+  shortcuts.append(button('open-board', '⚑ Board map', openMap), button('roll-three', '⚄ Roll three', rollThree), gameLink('Daily pick', daily));
+  var lastGame = fromIds(Site.recent())[0];
+  if (lastGame && lastGame !== daily) shortcuts.appendChild(gameLink('Play again', lastGame));
+
+  var pending = false;
+  function updateLocation() {
+    pending = false;
+    var listed = document.body.classList.contains('is-list');
+    var next = -1;
+    var line = window.innerHeight * 0.42;
+    if (!listed) {
+      for (var index = 0; index < stops.length; index++) {
+        if (stops[index].getBoundingClientRect().top > line) break;
+        next = index;
+      }
+    }
+    if (next === currentStop) return;
+    if (currentStop >= 0) stops[currentStop].classList.remove('here');
+    currentStop = next;
+    token.classList.toggle('on', next >= 0);
+    token.hidden = next < 0;
+    if (next < 0) return;
+    stops[next].classList.add('here');
+    stops[next].appendChild(marker);
+    tokenName.textContent = (next + 1) + ' · ' + categories[next].title;
+    token.setAttribute('aria-label', 'Open board map, stop ' + tokenName.textContent);
+    token.style.setProperty('--p', (next + 1) / stops.length * 100);
+  }
+  function scheduleLocation() {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(updateLocation);
+  }
+  token.hidden = true;
+  window.addEventListener('scroll', scheduleLocation, { passive: true });
+  window.addEventListener('resize', scheduleLocation);
+  window.addEventListener('pageshow', scheduleLocation);
+  new MutationObserver(scheduleLocation).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  updateLocation();
 })();

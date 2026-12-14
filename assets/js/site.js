@@ -11,6 +11,7 @@
 
   var FAV_KEY = 'g27:favs';
   var RECENT_KEY = 'g27:recent';
+  var PLAYED_KEY = 'g27:played';
 
   var store = {
     get: function (key, fallback) {
@@ -94,11 +95,14 @@
   }
 
   function recordPlay(id) {
+    var visits = played();
+    if (visits.indexOf(id) === -1) store.set(PLAYED_KEY, visits.concat(id));
     var list = recent().filter(function (x) { return x !== id; });
     list.unshift(id);
     store.set(RECENT_KEY, list.slice(0, 24));
     renderSidebarLists();
   }
+  function played() { return saved(PLAYED_KEY).length ? saved(PLAYED_KEY) : recent(); }
 
   function randomGame(exceptId) {
     var pool = GAMES.filter(function (g) { return g.id !== exceptId; });
@@ -131,6 +135,15 @@
   function addStar(card) {
     if (card.querySelector('.fav-star')) return;
     var id = card.dataset.game;
+    var game = byId[id];
+    if (game) {
+      card.title = game.name;
+      var preview = document.createElement('span');
+      preview.className = 'card-preview';
+      preview.setAttribute('aria-hidden', 'true');
+      preview.textContent = '▶  Play';
+      card.appendChild(preview);
+    }
     var star = document.createElement('button');
     star.type = 'button';
     star.className = 'fav-star';
@@ -336,6 +349,7 @@
   else if (path.indexOf('/credits') === 0) setActiveRoute('credits');
 
   window.Site = {
+    played: played,
     store: store, toast: toast, share: openShare, track: track, copy: copy,
     games: GAMES, byId: byId, makeCard: makeCard, decorate: decorate,
     favorites: favorites, recent: recent, isFavorite: isFavorite, toggleFavorite: toggleFavorite,

@@ -121,39 +121,6 @@
   var stops = Array.prototype.slice.call(document.querySelectorAll('.path .stop'));
   var home = document.getElementById('home');
   if (stops.length > 2 && home && 'IntersectionObserver' in window) {
-    var token = make('button', 'here-token');
-    token.type = 'button';
-    token.setAttribute('aria-label', 'Back to the top');
-    token.innerHTML = '<b></b><span></span>';
-    document.body.appendChild(token);
-    var num = token.firstChild, name = token.lastChild, current = null;
-    token.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
-
-    var onScroll = framed(function () {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      var listed = document.body.classList.contains('is-list');
-      token.style.setProperty('--p', max > 0 ? (window.scrollY / max * 100).toFixed(1) : 0);
-      token.classList.toggle('on', !listed && !!current && window.scrollY > 500);
-    });
-
-    var watcher = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        if (current) current.classList.remove('here');
-        current = entry.target;
-        current.classList.add('here');
-        var n = stops.indexOf(current) + 1;
-        var title = current.querySelector('h2');
-        num.textContent = (n < 10 ? '0' : '') + n;
-        name.textContent = title ? title.textContent.trim() : '';
-      });
-      onScroll();
-    }, { rootMargin: '-45% 0px -54% 0px' });
-    stops.forEach(function (s) { watcher.observe(s); });
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('hashchange', onScroll);
-
     /* the last stop throws confetti the first time its READY? marker is reached */
     var ready = document.querySelector('.ready');
     if (ready) {

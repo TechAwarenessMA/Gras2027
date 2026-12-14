@@ -45,6 +45,27 @@
 
   var fsBtn = document.getElementById('player-fullscreen');
   if (fsBtn) {
+    var theater = document.createElement('button');
+    theater.type = 'button';
+    theater.className = 'pill theater-toggle';
+    theater.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 15h12"/></svg><span>Theater</span>';
+    theater.setAttribute('aria-pressed', 'false');
+    theater.setAttribute('aria-label', 'Theater mode');
+    theater.title = 'Theater mode';
+    fsBtn.before(theater);
+    function setTheater(enabled) {
+      document.body.classList.toggle('theater', enabled);
+      theater.setAttribute('aria-pressed', String(enabled));
+      theater.querySelector('span').textContent = enabled ? 'Exit theater' : 'Theater';
+      theater.title = enabled ? 'Exit theater' : 'Theater mode';
+      theater.closest('.player-bar').scrollIntoView({ block: 'start' });
+    }
+    theater.addEventListener('click', function () {
+      setTheater(!document.body.classList.contains('theater'));
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && document.body.classList.contains('theater') && !document.fullscreenElement && !document.querySelector('dialog[open]')) setTheater(false);
+    });
     fsBtn.addEventListener('click', function () {
       var go = stage.requestFullscreen || stage.webkitRequestFullscreen;
       if (go) go.call(stage);

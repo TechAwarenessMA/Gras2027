@@ -155,7 +155,9 @@ p { text-wrap: pretty; }
 .side-scrim { position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, .6); opacity: 0; pointer-events: none; transition: opacity .2s; }
 .sidebar.open + .side-scrim { opacity: 1; pointer-events: auto; }
 .side-logo {
-	display: block;
+	display: flex;
+	align-items: center;
+	gap: 10px;
 	padding: 6px 8px 14px;
 	font-family: var(--display);
 	font-stretch: 125%;
@@ -167,7 +169,8 @@ p { text-wrap: pretty; }
 	text-decoration: none;
 	color: #fff;
 }
-.side-logo span { font-weight: 500; color: var(--pink); }
+.side-logo img { flex: none; border-radius: 8px; }
+.side-logo span { font-weight: 500; color: var(--blu); }
 .side-link {
 	display: flex;
 	align-items: center;
@@ -209,7 +212,7 @@ p { text-wrap: pretty; }
 	text-transform: uppercase;
 	color: #fff;
 }
-.logo span, .display span { font-weight: 500; color: var(--pink); }
+.logo span, .display span { font-weight: 500; color: var(--blu); }
 .display.small { font-size: clamp(40px, 7.5vw, 84px); overflow-wrap: anywhere; }
 .hero-tag { margin: 0; font-size: 20px; font-weight: 600; }
 .hero-note { margin: 0; padding: 2px 10px; border: 2px solid var(--line); border-radius: 6px; font-size: 13px; color: var(--mute); }
@@ -984,6 +987,77 @@ body.is-list .pieces { display: none; }
 	.roll-die { width: 108px; height: 108px; padding: 16px; gap: 6px; }
 }
 
+.quick-play, .piece-options, .picker-head, .quick-game, .stop-map .map-stop {
+  display: flex; align-items: center; gap: 10px;
+}
+.quick-play { position: relative; z-index: 2; justify-content: center; flex-wrap: wrap; margin: 18px auto 0; }
+.is-list .quick-play { display: none; }
+.quick-play button, .quick-game, .game-picker button:not(.fav-star) {
+  font: 700 15px var(--body); cursor: pointer; background: var(--cream); color: var(--ink);
+  border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 4px var(--ink);
+  padding: 10px 15px; transition: transform .16s, box-shadow .16s;
+}
+.quick-play .open-board, .game-picker .roll-again:not(.fav-star) { background: var(--yel); }
+.quick-play .roll-three { background: var(--grn); }
+.quick-play .quick-game { padding: 4px 12px 4px 4px; text-align: left; text-decoration: none; }
+.quick-game img { width: 44px; height: 38px; object-fit: cover; border-radius: 9px; }
+.quick-game span { font-size: 11px; line-height: 1.25; }
+.quick-game strong { display: block; font-size: 14px; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.game-picker {
+  margin: auto; background: var(--panel); color: var(--text); width: min(720px, 94vw);
+  padding: clamp(16px, 4vw, 30px); border: 3px solid var(--cream); border-radius: 24px;
+  max-height: 88dvh; overscroll-behavior: contain;
+}
+.game-picker::backdrop { background: rgb(0 0 0 / 75%); }
+body:has(.game-picker[open]) { overflow: hidden; }
+.picker-head { justify-content: space-between; margin-bottom: 18px; }
+.picker-head h2 { font: 900 clamp(23px, 5vw, 34px) var(--display); margin: 0; }
+.game-picker .picker-close:not(.fav-star), .game-picker .piece-choice:not(.fav-star) {
+  font-size: 24px; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+}
+.piece-options { flex-wrap: wrap; }
+.game-picker .piece-choice[aria-pressed=true] { background: var(--yel); transform: translateY(-3px); }
+.passport-count { color: var(--grn); font-weight: 700; margin: 18px 0 4px; }
+.picker-hint { margin: 0 0 16px; color: var(--mute); }
+.stop-map, .roll-results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 20px; }
+.roll-results { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.game-picker .map-stop:not(.fav-star) { text-align: left; padding: 8px; }
+.map-stop b, .map-stamp { display: grid; place-items: center; background: var(--ink); color: var(--cream); border-radius: 50%; width: 32px; height: 32px; flex-shrink: 0; }
+.map-stamp { margin-left: auto; background: var(--grn); color: var(--ink); }
+.game-picker .map-stop[aria-current] { background: var(--yel); }
+.here-token { cursor: pointer; }
+.here-token[hidden], .stop:not(.here) > .board-piece { display: none; }
+.stop.here::before { color: transparent; }
+.board-piece {
+  position: absolute; z-index: 3; pointer-events: none; display: grid; place-items: center;
+  top: calc(var(--t) / -2 - var(--c) / 2); width: var(--c); height: var(--c);
+  font-size: calc(var(--c) * .63); line-height: 1; color: var(--ink);
+}
+.stop:nth-of-type(odd) > .board-piece { left: calc(var(--c) / -2); }
+.stop:nth-of-type(even) > .board-piece { right: calc(var(--c) / -2); }
+.card-preview {
+  position: absolute; top: 10px; left: 9px; padding: 5px 10px; background: var(--yel);
+  color: var(--ink); font: 800 13px var(--body); border-radius: 20px; border: 2px solid var(--ink);
+  opacity: 0; transform: translateY(-6px); transition: opacity .18s, transform .18s; pointer-events: none;
+}
+.card:focus-visible .card-preview { opacity: 1; transform: none; }
+.theater-toggle[aria-pressed=true] { background: var(--yel); color: var(--ink); }
+.theater .player-wrap { max-width: none; width: 100%; }
+.theater .player-frame-wrap iframe { height: calc(100dvh - 110px); min-height: 240px; }
+.theater .player-bar { scroll-margin-top: 8px; }
+@media (hover: hover) {
+  .card:hover .card-preview { opacity: 1; transform: none; }
+  .quick-play > :hover, .game-picker button:not(.fav-star):hover { transform: translateY(-3px); box-shadow: 0 7px var(--ink); }
+}
+.quick-play > :active, .game-picker button:not(.fav-star):active { transform: translateY(3px); box-shadow: none; }
+@media (max-width: 560px) {
+  .quick-play { max-width: 370px; }
+  .quick-game strong { max-width: 23vw; }
+  .stop-map { grid-template-columns: 1fr; }
+  .roll-results { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .piece-options { gap: 5px; }
+  .theater-toggle span { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 	.js .reveal:not(.in)::before, .js .reveal:not(.in) .hrow .card, .js .reveal:not(.in) .tiles span, .js .reveal:not(.in) .about-row > * { opacity: 1; }
