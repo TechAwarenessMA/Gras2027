@@ -167,7 +167,9 @@
     var random = e.target.closest('[data-random]');
     if (random) {
       e.preventDefault();
-      randomGame(random.dataset.random || '');
+      var go = function () { randomGame(random.dataset.random || ''); };
+      // fx.js rolls a die first when it is loaded and motion is allowed
+      if (window.FX && window.FX.roll) window.FX.roll(go); else go();
     }
   });
 

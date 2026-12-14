@@ -3661,6 +3661,24 @@
    "license": "MIT",
    "source": "https://github.com/skeeto/tatham-puzzles",
    "added": "2026-12-13"
+  },
+  {
+   "slug": "antimatter-dimensions",
+   "title": "Antimatter Dimensions",
+   "path": "games/antimatter-dimensions/index.html",
+   "category": "clicker",
+   "cats": [
+    "clicker",
+    "strategy",
+    "popular"
+   ],
+   "tags": [],
+   "description": "The idle game that started a genre: buy dimensions that produce antimatter, reach infinity, then reset for upgrades that make the next run faster. This is the classic version, before the Reality update.",
+   "controls": "Click to buy dimensions; M buys max, and number keys 1-8 buy each dimension.",
+   "author": "Ivar Kerajärvi (Hevipelle) and contributors",
+   "license": "MIT",
+   "source": "https://github.com/IvarK/IvarK.github.io",
+   "added": "2026-12-13"
   }
  ],
  "retired": {

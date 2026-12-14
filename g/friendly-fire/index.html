@@ -21,7 +21,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Outfit:wght@400..900&display=swap">
 	<script>document.documentElement.className='js';setTimeout(function(){if(!window.Site)document.documentElement.className=''},4000);</script>
-	<link rel="stylesheet" href="/assets/css/site.css?v=473f4536">
+	<link rel="stylesheet" href="/assets/css/site.css?v=4030cf84">
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-9E0X4X42X8"></script>
 	<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9E0X4X42X8');</script>
 	<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","lo95ny1cwz");</script>
@@ -114,7 +114,8 @@
 
 	<div class="box player-box">
 		<div class="player-frame-wrap" id="player-stage" data-game="friendly-fire" data-title="Friendly Fire" data-cat="action">
-			<iframe id="player-frame" src="/games/friendly-fire/index.html" title="Friendly Fire" allow="fullscreen; autoplay; gamepad; clipboard-write; accelerometer; gyroscope" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-modals allow-orientation-lock allow-downloads"></iframe>
+			<div class="frame-loader" aria-hidden="true"><span class="loader-die"></span><span>Setting up the board...</span></div>
+			<iframe id="player-frame" src="/games/friendly-fire/index.html" title="Friendly Fire" onload="this.parentNode.classList.add('loaded')" allow="fullscreen; autoplay; gamepad; clipboard-write; accelerometer; gyroscope" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-modals allow-orientation-lock allow-downloads"></iframe>
 		</div>
 		<div class="player-hint">
 			<span>WASD to move, mouse to aim and shoot.</span>
@@ -175,10 +176,11 @@
 
 </div>
 
-<script src="/assets/js/games-data.js?v=473f4536" defer></script>
-<script src="/assets/js/site.js?v=473f4536" defer></script>
-<script src="/assets/js/play.js?v=473f4536" defer></script>
-<script src="/assets/js/ads.js?v=473f4536" defer></script>
+<script src="/assets/js/games-data.js?v=4030cf84" defer></script>
+<script src="/assets/js/site.js?v=4030cf84" defer></script>
+<script src="/assets/js/fx.js?v=4030cf84" defer></script>
+<script src="/assets/js/play.js?v=4030cf84" defer></script>
+<script src="/assets/js/ads.js?v=4030cf84" defer></script>
 
 </body>
 

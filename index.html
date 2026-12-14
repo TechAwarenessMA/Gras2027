@@ -21,7 +21,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Outfit:wght@400..900&display=swap">
 	<script>document.documentElement.className='js';setTimeout(function(){if(!window.Site)document.documentElement.className=''},4000);</script>
-	<link rel="stylesheet" href="/assets/css/site.css?v=473f4536">
+	<link rel="stylesheet" href="/assets/css/site.css?v=4030cf84">
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-9E0X4X42X8"></script>
 	<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9E0X4X42X8');</script>
 	<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","lo95ny1cwz");</script>
@@ -97,24 +97,34 @@
 <main>
 	<h1 class="sr-only">Open Source Games</h1>
 	<section class="hero">
-		<p class="logo">Gras<span>2027</span></p>
-		<p class="hero-tag">205 open source games. Nothing to download.</p>
+		<p class="logo" aria-hidden="true"><i style="--i:0">G</i><i style="--i:1">r</i><i style="--i:2">a</i><i style="--i:3">s</i><span><i style="--i:4">2</i><i style="--i:5">0</i><i style="--i:6">2</i><i style="--i:7">7</i></span></p>
+		<p class="hero-tag"><span data-count="206">206</span> open source games. Nothing to download.</p>
 		<p class="hero-note">free, in your browser</p>
 		<div class="searchbox box">
 			<div class="field">
 				<label for="game-search">Find a game</label>
 				<div class="searchbar">
 					<span class="search-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></span>
-					<input type="search" id="game-search" placeholder="Search 205 games..." autocomplete="off" spellcheck="false">
+					<input type="search" id="game-search" placeholder="Search 206 games..." autocomplete="off" spellcheck="false">
 					<kbd>/</kbd>
 				</div>
 			</div>
 			<button class="pill" type="button" data-random><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg> Play a random game</button>
 		</div>
+		<div class="pieces" aria-hidden="true">
+			<span class="piece p-die"><svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="12" fill="#f8b928" stroke="#f3ebd3" stroke-width="4"/><g fill="#151515"><circle cx="20" cy="20" r="4.5"/><circle cx="44" cy="20" r="4.5"/><circle cx="32" cy="32" r="4.5"/><circle cx="20" cy="44" r="4.5"/><circle cx="44" cy="44" r="4.5"/></g></svg></span>
+			<span class="piece p-pawn"><svg viewBox="0 0 64 64"><path d="M32 6a11 11 0 0 1 7 19c7 6 11 17 13 31H12c2-14 6-25 13-31a11 11 0 0 1 7-19z" fill="#f47c9c" stroke="#f3ebd3" stroke-width="4" stroke-linejoin="round"/><path d="M19 47h26" stroke="#151515" stroke-width="3" stroke-linecap="round"/></svg></span>
+			<span class="piece p-star"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.3 6.4 20.2l1.2-6.2L3 9.6l6.3-.8z" fill="#3fa9f5" stroke="#f3ebd3" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+			<span class="piece p-coin"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="#2fb457" stroke="#f3ebd3" stroke-width="4"/><circle cx="32" cy="32" r="15" fill="none" stroke="#151515" stroke-width="3" stroke-dasharray="4 5"/><circle cx="32" cy="32" r="5" fill="#151515"/></svg></span>
+			<span class="piece p-card"><svg viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="7" fill="#9b7be0" stroke="#f3ebd3" stroke-width="4"/><path d="M32 20l9 12-9 12-9-12z" fill="#151515"/></svg></span>
+			<span class="piece p-spark s1"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#f3ebd3"/></svg></span>
+			<span class="piece p-spark s2"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#f8b928"/></svg></span>
+			<span class="piece p-spark s3"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#f47c9c"/></svg></span>
+		</div>
 	</section>
 	<nav class="chips" aria-label="Categories">
-		<a class="chip" href="#c/popular" data-route="c/popular" style="--i:0">Popular <b>32</b></a>
-		<a class="chip" href="#c/new" data-route="c/new" style="--i:1">New <b>119</b></a>
+		<a class="chip" href="#c/popular" data-route="c/popular" style="--i:0">Popular <b>33</b></a>
+		<a class="chip" href="#c/new" data-route="c/new" style="--i:1">New <b>120</b></a>
 		<a class="chip" href="#c/action" data-route="c/action" style="--i:2">Action <b>18</b></a>
 		<a class="chip" href="#c/shooter" data-route="c/shooter" style="--i:3">Shooter <b>15</b></a>
 		<a class="chip" href="#c/arcade" data-route="c/arcade" style="--i:4">Arcade <b>32</b></a>
@@ -123,13 +133,13 @@
 		<a class="chip" href="#c/sports" data-route="c/sports" style="--i:7">Sports <b>8</b></a>
 		<a class="chip" href="#c/running" data-route="c/running" style="--i:8">Running <b>6</b></a>
 		<a class="chip" href="#c/platformer" data-route="c/platformer" style="--i:9">Platformer <b>12</b></a>
-		<a class="chip" href="#c/clicker" data-route="c/clicker" style="--i:10">Clicker &amp; Idle <b>16</b></a>
+		<a class="chip" href="#c/clicker" data-route="c/clicker" style="--i:10">Clicker &amp; Idle <b>17</b></a>
 		<a class="chip" href="#c/io" data-route="c/io" style="--i:11">.io Games <b>3</b></a>
 		<a class="chip" href="#c/two-player" data-route="c/two-player" style="--i:12">2 Player <b>7</b></a>
 		<a class="chip" href="#c/cooking" data-route="c/cooking" style="--i:13">Cooking <b>13</b></a>
 		<a class="chip" href="#c/casual" data-route="c/casual" style="--i:14">Casual <b>17</b></a>
 		<a class="chip" href="#c/horror" data-route="c/horror" style="--i:15">Horror <b>2</b></a>
-		<a class="chip" href="#c/strategy" data-route="c/strategy" style="--i:16">Strategy <b>14</b></a>
+		<a class="chip" href="#c/strategy" data-route="c/strategy" style="--i:16">Strategy <b>15</b></a>
 		<a class="chip" href="#c/board" data-route="c/board" style="--i:17">Board &amp; Cards <b>8</b></a>
 		<a class="chip" href="#c/learn" data-route="c/learn" style="--i:18">Learn &amp; Type <b>12</b></a>
 		<a class="chip" href="#c/creative" data-route="c/creative" style="--i:19">Creative &amp; Music <b>16</b></a>
@@ -139,13 +149,14 @@
 		<a class="chip" href="#recent" data-route="recent" style="--i:23"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Recently played</a>
 	</nav>
 	<div id="home">
+		<div class="tape" aria-hidden="true"><div class="tape-run"><span>2048</span><span>Wordle</span><span>Slope</span><span>Survev.io</span><span>BitLife</span><span>Retro Bowl</span><span>Cookie Clicker</span><span>Subway Surfers</span><span>Happy Wheels</span><span>Crossy Road</span><span>Papa&#x27;s Freezeria</span><span>Slither Clone</span><span>Suika Game</span><span>Super Mario Flap</span><span>Snow Rider 3D</span><span>Fireboy and Watergirl</span><span>Monkey Mart</span><span>Drive Mad</span><span>A Dark Room</span><span>Hextris</span><span>WebGL Fluid Simulation</span><span>Project Sand</span><span>HexGL</span><span>Space Huggers</span><span>2048</span><span>Wordle</span><span>Slope</span><span>Survev.io</span><span>BitLife</span><span>Retro Bowl</span><span>Cookie Clicker</span><span>Subway Surfers</span><span>Happy Wheels</span><span>Crossy Road</span><span>Papa&#x27;s Freezeria</span><span>Slither Clone</span><span>Suika Game</span><span>Super Mario Flap</span><span>Snow Rider 3D</span><span>Fireboy and Watergirl</span><span>Monkey Mart</span><span>Drive Mad</span><span>A Dark Room</span><span>Hextris</span><span>WebGL Fluid Simulation</span><span>Project Sand</span><span>HexGL</span><span>Space Huggers</span></div></div>
 		<div class="path">
 			<section class="cat-section stop reveal" id="row-popular">
 				<span class="flag" aria-hidden="true">START</span>
 				<div class="tiles" aria-hidden="true"><span style="--i:0">Popular</span><span style="--i:1">2048</span><span style="--i:2">Wordle</span><span style="--i:3">Slope</span><span style="--i:4">Survev.io</span><span style="--i:5">BitLife</span></div>
 				<div class="section-head">
-					<div><h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-4 5-4 9a4 4 0 0 0 8 0c0-2-1-3.5-2-5-.5 1.5-1 2-2 2.5C12.5 7.5 13 5 12 3z"/></svg> Popular</h2><p>32 games</p></div>
-					<a class="pill view-all" href="#c/popular">View all (32)</a>
+					<div><h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-4 5-4 9a4 4 0 0 0 8 0c0-2-1-3.5-2-5-.5 1.5-1 2-2 2.5C12.5 7.5 13 5 12 3z"/></svg> Popular</h2><p>33 games</p></div>
+					<a class="pill view-all" href="#c/popular">View all (33)</a>
 				</div>
 				<div class="hrow-wrap"><div class="hrow">
 					<a class="card" href="/g/2048/" data-game="2048"><img src="/assets/thumbs/2048.jpg" alt="2048" fetchpriority="high"><span class="card-title">2048</span></a>
@@ -176,12 +187,13 @@
 			</section>
 
 			<section class="cat-section stop reveal" id="row-new">
-				<div class="tiles" aria-hidden="true"><span style="--i:5">VIM Master</span><span style="--i:4">InvaderZ</span><span style="--i:3">Fireflies</span><span style="--i:2">The Pond</span><span style="--i:1">Simon Tatham&#x27;s Puzzles</span><span style="--i:0">New</span></div>
+				<div class="tiles" aria-hidden="true"><span style="--i:5">InvaderZ</span><span style="--i:4">Fireflies</span><span style="--i:3">The Pond</span><span style="--i:2">Simon Tatham&#x27;s Puzzles</span><span style="--i:1">Antimatter Dimensions</span><span style="--i:0">New</span></div>
 				<div class="section-head">
-					<div><h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9z"/><path d="M19 15v4M17 17h4"/></svg> New</h2><p>119 games</p></div>
-					<a class="pill view-all" href="#c/new">View all (119)</a>
+					<div><h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9z"/><path d="M19 15v4M17 17h4"/></svg> New</h2><p>120 games</p></div>
+					<a class="pill view-all" href="#c/new">View all (120)</a>
 				</div>
 				<div class="hrow-wrap"><div class="hrow">
+					<a class="card" href="/g/antimatter-dimensions/" data-game="antimatter-dimensions"><img src="/assets/thumbs/antimatter-dimensions.jpg" alt="Antimatter Dimensions" loading="lazy" decoding="async"><span class="card-title">Antimatter Dimensions</span></a>
 					<a class="card" href="/g/simon-tathams-puzzles/" data-game="simon-tathams-puzzles"><img src="/assets/thumbs/simon-tathams-puzzles.jpg" alt="Simon Tatham&#x27;s Puzzles" loading="lazy" decoding="async"><span class="card-title">Simon Tatham&#x27;s Puzzles</span></a>
 					<a class="card" href="/g/the-pond/" data-game="the-pond"><img src="/assets/thumbs/the-pond.jpg" alt="The Pond" loading="lazy" decoding="async"><span class="card-title">The Pond</span></a>
 					<a class="card" href="/g/fireflies/" data-game="fireflies"><img src="/assets/thumbs/fireflies.jpg" alt="Fireflies" loading="lazy" decoding="async"><span class="card-title">Fireflies</span></a>
@@ -205,7 +217,6 @@
 					<a class="card" href="/g/pin-climb/" data-game="pin-climb"><img src="/assets/thumbs/pin-climb.jpg" alt="Pin Climb" loading="lazy" decoding="async"><span class="card-title">Pin Climb</span></a>
 					<a class="card" href="/g/air-hockey-webgl/" data-game="air-hockey-webgl"><img src="/assets/thumbs/air-hockey-webgl.jpg" alt="Air Hockey WebGL" loading="lazy" decoding="async"><span class="card-title">Air Hockey WebGL</span></a>
 					<a class="card" href="/g/tank-combat/" data-game="tank-combat"><img src="/assets/thumbs/tank-combat.jpg" alt="Tank Combat" loading="lazy" decoding="async"><span class="card-title">Tank Combat</span></a>
-					<a class="card" href="/g/astroblast/" data-game="astroblast"><img src="/assets/thumbs/astroblast.jpg" alt="Astroblast" loading="lazy" decoding="async"><span class="card-title">Astroblast</span></a>
 				</div></div>
 			</section>
 
@@ -412,8 +423,8 @@
 			<section class="cat-section stop reveal" id="row-clicker">
 				<div class="tiles" aria-hidden="true"><span style="--i:0">Clicker &amp; Idle</span><span style="--i:1">DogeMiner</span><span style="--i:2">Cookie Clicker</span><span style="--i:3">AdVenture Capitalist</span><span style="--i:4">A Dark Room</span><span style="--i:5">Trimps</span></div>
 				<div class="section-head">
-					<div><h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/></svg> Clicker &amp; Idle</h2><p>16 games</p></div>
-					<a class="pill view-all" href="#c/clicker">View all (16)</a>
+					<div><h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/></svg> Clicker &amp; Idle</h2><p>17 games</p></div>
+					<a class="pill view-all" href="#c/clicker">View all (17)</a>
 				</div>
 				<div class="hrow-wrap"><div class="hrow">
 					<a class="card" href="/g/dogeminer/" data-game="dogeminer"><img src="/assets/thumbs/dogeminer.jpg" alt="DogeMiner" loading="lazy" decoding="async"><span class="card-title">DogeMiner</span></a>
@@ -432,6 +443,7 @@
 					<a class="card" href="/g/progress-knight/" data-game="progress-knight"><img src="/assets/thumbs/progress-knight.jpg" alt="Progress Knight" loading="lazy" decoding="async"><span class="card-title">Progress Knight</span></a>
 					<a class="card" href="/g/candy-box-2/" data-game="candy-box-2"><img src="/assets/thumbs/candy-box-2.jpg" alt="Candy Box 2" loading="lazy" decoding="async"><span class="card-title">Candy Box 2</span></a>
 					<a class="card" href="/g/swarm-simulator/" data-game="swarm-simulator"><img src="/assets/thumbs/swarm-simulator.jpg" alt="Swarm Simulator" loading="lazy" decoding="async"><span class="card-title">Swarm Simulator</span></a>
+					<a class="card" href="/g/antimatter-dimensions/" data-game="antimatter-dimensions"><img src="/assets/thumbs/antimatter-dimensions.jpg" alt="Antimatter Dimensions" loading="lazy" decoding="async"><span class="card-title">Antimatter Dimensions</span></a>
 				</div></div>
 			</section>
 
@@ -530,8 +542,8 @@
 			<section class="cat-section stop reveal" id="row-strategy">
 				<div class="tiles" aria-hidden="true"><span style="--i:0">Strategy</span><span style="--i:1">Tower Defence</span><span style="--i:2">Multiply Defense</span><span style="--i:3">Server Survival</span><span style="--i:4">Hauberk</span><span style="--i:5">Chess AI</span></div>
 				<div class="section-head">
-					<div><h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M10.5 9.5L8 17h8l-2.5-7.5"/><path d="M6 20h12"/></svg> Strategy</h2><p>14 games</p></div>
-					<a class="pill view-all" href="#c/strategy">View all (14)</a>
+					<div><h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M10.5 9.5L8 17h8l-2.5-7.5"/><path d="M6 20h12"/></svg> Strategy</h2><p>15 games</p></div>
+					<a class="pill view-all" href="#c/strategy">View all (15)</a>
 				</div>
 				<div class="hrow-wrap"><div class="hrow">
 					<a class="card" href="/g/tower-defence/" data-game="tower-defence"><img src="/assets/thumbs/tower-defence.jpg" alt="Tower Defence" loading="lazy" decoding="async"><span class="card-title">Tower Defence</span></a>
@@ -548,6 +560,7 @@
 					<a class="card" href="/g/civclicker/" data-game="civclicker"><img src="/assets/thumbs/civclicker.jpg" alt="CivClicker" loading="lazy" decoding="async"><span class="card-title">CivClicker</span></a>
 					<a class="card" href="/g/gridland/" data-game="gridland"><img src="/assets/thumbs/gridland.jpg" alt="Gridland" loading="lazy" decoding="async"><span class="card-title">Gridland</span></a>
 					<a class="card" href="/g/tiny-yurts/" data-game="tiny-yurts"><img src="/assets/thumbs/tiny-yurts.jpg" alt="Tiny Yurts" loading="lazy" decoding="async"><span class="card-title">Tiny Yurts</span></a>
+					<a class="card" href="/g/antimatter-dimensions/" data-game="antimatter-dimensions"><img src="/assets/thumbs/antimatter-dimensions.jpg" alt="Antimatter Dimensions" loading="lazy" decoding="async"><span class="card-title">Antimatter Dimensions</span></a>
 				</div></div>
 			</section>
 
@@ -698,10 +711,11 @@
 
 </div>
 
-<script src="/assets/js/games-data.js?v=473f4536" defer></script>
-<script src="/assets/js/site.js?v=473f4536" defer></script>
-<script src="/assets/js/home.js?v=473f4536" defer></script>
-<script src="/assets/js/ads.js?v=473f4536" defer></script>
+<script src="/assets/js/games-data.js?v=4030cf84" defer></script>
+<script src="/assets/js/site.js?v=4030cf84" defer></script>
+<script src="/assets/js/fx.js?v=4030cf84" defer></script>
+<script src="/assets/js/home.js?v=4030cf84" defer></script>
+<script src="/assets/js/ads.js?v=4030cf84" defer></script>
 
 </body>
 

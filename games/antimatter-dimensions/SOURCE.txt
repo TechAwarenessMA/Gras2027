@@ -1,0 +1,7 @@
+Source: https://github.com/IvarK/IvarK.github.io
+Branch: (default)
+Folder: /
+Commit: b669009b7f4c459125dc32ee3b1d7d79ab2b16cf
+License: MIT (LICENSE)
+Changes: every achievement and theme picture in images/ (all files except Loading.png) is replaced with a plain tile, and s1-bg.svg, s2-bg.svg, s5-bg.jpg and MonospaceTypewriter.ttf are removed, because many were photos, film stills and other third-party pictures that the MIT license cannot cover. Achievement names still show. index.php, composer.json and params.json (hosting leftovers) are removed.
+index.html is the game page from commit 96f9af8d764cc01fca2d1d068cbf5c9f50d73115 (the last one before the author replaced it with a redirect to the newer Reality version), with the author's Google Analytics snippet removed.

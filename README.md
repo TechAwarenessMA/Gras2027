@@ -25,6 +25,10 @@ Everything a visitor sees is built from the two files in `data/`.
 The look is a board game: a cream path winds down a dark page and each category is a numbered stop on it,
 with the categories repeated as stickers under the search box. The Menu button opens a drawer with Home,
 Random Game, Watch, ROM player, Share, Favorites, Recently Played and every category.
+Motion that the site works without lives in `assets/js/fx.js` and the "more motion and decoration" part of
+`assets/css/site.css`: playing pieces around the logo, the tape of game names, the "you are here" token, cards that
+lean toward the pointer, the dice roll before a random game, confetti and the loading die on a game page. All of
+it is switched off for visitors whose device asks for reduced motion.
 Categories and their icons are listed at the top of `data/games.json`; each game's `cats` says which rows it
 appears in (`category` is its main one). "New" is automatic: a game is in it for 45 days after its `added` date.
 

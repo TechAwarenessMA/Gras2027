@@ -21,7 +21,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Outfit:wght@400..900&display=swap">
 	<script>document.documentElement.className='js';setTimeout(function(){if(!window.Site)document.documentElement.className=''},4000);</script>
-	<link rel="stylesheet" href="/assets/css/site.css?v=473f4536">
+	<link rel="stylesheet" href="/assets/css/site.css?v=4030cf84">
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-9E0X4X42X8"></script>
 	<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9E0X4X42X8');</script>
 	<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","lo95ny1cwz");</script>
@@ -114,7 +114,8 @@
 
 	<div class="box player-box">
 		<div class="player-frame-wrap" id="player-stage" data-game="yet-another-idle-rpg" data-title="Yet Another Idle RPG" data-cat="action">
-			<iframe id="player-frame" src="/games/yet-another-idle-rpg/index.html" title="Yet Another Idle RPG" allow="fullscreen; autoplay; gamepad; clipboard-write; accelerometer; gyroscope" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-modals allow-orientation-lock allow-downloads"></iframe>
+			<div class="frame-loader" aria-hidden="true"><span class="loader-die"></span><span>Setting up the board...</span></div>
+			<iframe id="player-frame" src="/games/yet-another-idle-rpg/index.html" title="Yet Another Idle RPG" onload="this.parentNode.classList.add('loaded')" allow="fullscreen; autoplay; gamepad; clipboard-write; accelerometer; gyroscope" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-modals allow-orientation-lock allow-downloads"></iframe>
 		</div>
 		<div class="player-hint">
 			<span>Mouse.</span>
@@ -147,18 +148,18 @@
 			<a class="pill view-all" href="/#c/action">View all (18)</a>
 		</div>
 		<div class="games-grid" id="suggestions">
-			<a class="card" href="/g/the-prestige-tree/" data-game="the-prestige-tree"><img src="/assets/thumbs/the-prestige-tree.jpg" alt="The Prestige Tree" loading="lazy" decoding="async"><span class="card-title">The Prestige Tree</span></a>
-			<a class="card" href="/g/cursed-souls/" data-game="cursed-souls"><img src="/assets/thumbs/cursed-souls.jpg" alt="Cursed Souls" loading="lazy" decoding="async"><span class="card-title">Cursed Souls</span></a>
-			<a class="card" href="/g/ethereal-farm/" data-game="ethereal-farm"><img src="/assets/thumbs/ethereal-farm.jpg" alt="Ethereal Farm" loading="lazy" decoding="async"><span class="card-title">Ethereal Farm</span></a>
-			<a class="card" href="/g/n-gon/" data-game="n-gon"><img src="/assets/thumbs/n-gon.jpg" alt="n-gon" loading="lazy" decoding="async"><span class="card-title">n-gon</span></a>
-			<a class="card" href="/g/emoji-survivors/" data-game="emoji-survivors"><img src="/assets/thumbs/emoji-survivors.jpg" alt="Emoji Survivors" loading="lazy" decoding="async"><span class="card-title">Emoji Survivors</span></a>
-			<a class="card" href="/g/stolen-sword/" data-game="stolen-sword"><img src="/assets/thumbs/stolen-sword.jpg" alt="Stolen Sword" loading="lazy" decoding="async"><span class="card-title">Stolen Sword</span></a>
-			<a class="card" href="/g/the-last-spartan/" data-game="the-last-spartan"><img src="/assets/thumbs/the-last-spartan.jpg" alt="The Last Spartan" loading="lazy" decoding="async"><span class="card-title">The Last Spartan</span></a>
-			<a class="card" href="/g/submersible-warship-2063/" data-game="submersible-warship-2063"><img src="/assets/thumbs/submersible-warship-2063.jpg" alt="Submersible Warship 2063" loading="lazy" decoding="async"><span class="card-title">Submersible Warship 2063</span></a>
-			<a class="card" href="/g/logout/" data-game="logout"><img src="/assets/thumbs/logout.jpg" alt="LOGOUT" loading="lazy" decoding="async"><span class="card-title">LOGOUT</span></a>
-			<a class="card" href="/g/tank-combat/" data-game="tank-combat"><img src="/assets/thumbs/tank-combat.jpg" alt="Tank Combat" loading="lazy" decoding="async"><span class="card-title">Tank Combat</span></a>
-			<a class="card" href="/g/evolve/" data-game="evolve"><img src="/assets/thumbs/evolve.jpg" alt="Evolve" loading="lazy" decoding="async"><span class="card-title">Evolve</span></a>
-			<a class="card" href="/g/civclicker/" data-game="civclicker"><img src="/assets/thumbs/civclicker.jpg" alt="CivClicker" loading="lazy" decoding="async"><span class="card-title">CivClicker</span></a>
+			<a class="card" href="/g/dogeminer/" data-game="dogeminer"><img src="/assets/thumbs/dogeminer.jpg" alt="DogeMiner" loading="lazy" decoding="async"><span class="card-title">DogeMiner</span></a>
+			<a class="card" href="/g/survev-io/" data-game="survev-io"><img src="/assets/thumbs/survev-io.jpg" alt="Survev.io" loading="lazy" decoding="async"><span class="card-title">Survev.io</span></a>
+			<a class="card" href="/g/cookie-clicker/" data-game="cookie-clicker"><img src="/assets/thumbs/cookie-clicker.jpg" alt="Cookie Clicker" loading="lazy" decoding="async"><span class="card-title">Cookie Clicker</span></a>
+			<a class="card" href="/g/happy-wheels/" data-game="happy-wheels"><img src="/assets/thumbs/happy-wheels.jpg" alt="Happy Wheels" loading="lazy" decoding="async"><span class="card-title">Happy Wheels</span></a>
+			<a class="card" href="/g/sword/" data-game="sword"><img src="/assets/thumbs/sword.jpg" alt="Deepest Sword" loading="lazy" decoding="async"><span class="card-title">Deepest Sword</span></a>
+			<a class="card" href="/g/jetpack-joyride/" data-game="jetpack-joyride"><img src="/assets/thumbs/jetpack-joyride.jpg" alt="Jetpack Joyride" loading="lazy" decoding="async"><span class="card-title">Jetpack Joyride</span></a>
+			<a class="card" href="/g/bison/" data-game="bison"><img src="/assets/thumbs/bison.jpg" alt="Burrito Bison" loading="lazy" decoding="async"><span class="card-title">Burrito Bison</span></a>
+			<a class="card" href="/g/adventure-capitalist/" data-game="adventure-capitalist"><img src="/assets/thumbs/adventure-capitalist.jpg" alt="AdVenture Capitalist" loading="lazy" decoding="async"><span class="card-title">AdVenture Capitalist</span></a>
+			<a class="card" href="/g/friendly-fire/" data-game="friendly-fire"><img src="/assets/thumbs/friendly-fire.jpg" alt="Friendly Fire" loading="lazy" decoding="async"><span class="card-title">Friendly Fire</span></a>
+			<a class="card" href="/g/getaway-shootout/" data-game="getaway-shootout"><img src="/assets/thumbs/getaway-shootout.jpg" alt="Getaway Shootout" loading="lazy" decoding="async"><span class="card-title">Getaway Shootout</span></a>
+			<a class="card" href="/g/yohoho-io/" data-game="yohoho-io"><img src="/assets/thumbs/yohoho-io.jpg" alt="YoHoHo.io" loading="lazy" decoding="async"><span class="card-title">YoHoHo.io</span></a>
+			<a class="card" href="/g/a-dark-room/" data-game="a-dark-room"><img src="/assets/thumbs/a-dark-room.jpg" alt="A Dark Room" loading="lazy" decoding="async"><span class="card-title">A Dark Room</span></a>
 		</div>
 	</section>
 
@@ -180,10 +181,11 @@
 
 </div>
 
-<script src="/assets/js/games-data.js?v=473f4536" defer></script>
-<script src="/assets/js/site.js?v=473f4536" defer></script>
-<script src="/assets/js/play.js?v=473f4536" defer></script>
-<script src="/assets/js/ads.js?v=473f4536" defer></script>
+<script src="/assets/js/games-data.js?v=4030cf84" defer></script>
+<script src="/assets/js/site.js?v=4030cf84" defer></script>
+<script src="/assets/js/fx.js?v=4030cf84" defer></script>
+<script src="/assets/js/play.js?v=4030cf84" defer></script>
+<script src="/assets/js/ads.js?v=4030cf84" defer></script>
 
 </body>
 

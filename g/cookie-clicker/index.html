@@ -21,7 +21,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Outfit:wght@400..900&display=swap">
 	<script>document.documentElement.className='js';setTimeout(function(){if(!window.Site)document.documentElement.className=''},4000);</script>
-	<link rel="stylesheet" href="/assets/css/site.css?v=473f4536">
+	<link rel="stylesheet" href="/assets/css/site.css?v=4030cf84">
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-9E0X4X42X8"></script>
 	<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9E0X4X42X8');</script>
 	<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","lo95ny1cwz");</script>
@@ -99,7 +99,7 @@
 	
 
 	<nav class="band" aria-label="You are here">
-		<span class="band-num" aria-hidden="true">16</span><a href="/">All games</a><a href="/#c/clicker">Clicker &amp; Idle</a><span class="here">Cookie Clicker</span><span class="rest"></span>
+		<span class="band-num" aria-hidden="true">17</span><a href="/">All games</a><a href="/#c/clicker">Clicker &amp; Idle</a><span class="here">Cookie Clicker</span><span class="rest"></span>
 	</nav>
 
 	<div class="player-bar">
@@ -114,7 +114,8 @@
 
 	<div class="box player-box">
 		<div class="player-frame-wrap" id="player-stage" data-game="cookie-clicker" data-title="Cookie Clicker" data-cat="clicker">
-			<iframe id="player-frame" src="/games/cookie-clicker/index.html" title="Cookie Clicker" allow="fullscreen; autoplay; gamepad; clipboard-write; accelerometer; gyroscope" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-modals allow-orientation-lock allow-downloads"></iframe>
+			<div class="frame-loader" aria-hidden="true"><span class="loader-die"></span><span>Setting up the board...</span></div>
+			<iframe id="player-frame" src="/games/cookie-clicker/index.html" title="Cookie Clicker" onload="this.parentNode.classList.add('loaded')" allow="fullscreen; autoplay; gamepad; clipboard-write; accelerometer; gyroscope" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-modals allow-orientation-lock allow-downloads"></iframe>
 		</div>
 		<div class="player-hint">
 			<span>Click the cookie. Spend cookies on buildings and upgrades.</span>
@@ -139,21 +140,21 @@
 	<section class="more-games">
 		<div class="section-head">
 			<h2>More games you might like</h2>
-			<a class="pill view-all" href="/#c/clicker">View all (16)</a>
+			<a class="pill view-all" href="/#c/clicker">View all (17)</a>
 		</div>
 		<div class="games-grid" id="suggestions">
-			<a class="card" href="/g/ethereal-farm/" data-game="ethereal-farm"><img src="/assets/thumbs/ethereal-farm.jpg" alt="Ethereal Farm" loading="lazy" decoding="async"><span class="card-title">Ethereal Farm</span></a>
-			<a class="card" href="/g/evolve/" data-game="evolve"><img src="/assets/thumbs/evolve.jpg" alt="Evolve" loading="lazy" decoding="async"><span class="card-title">Evolve</span></a>
-			<a class="card" href="/g/civclicker/" data-game="civclicker"><img src="/assets/thumbs/civclicker.jpg" alt="CivClicker" loading="lazy" decoding="async"><span class="card-title">CivClicker</span></a>
-			<a class="card" href="/g/progress-knight/" data-game="progress-knight"><img src="/assets/thumbs/progress-knight.jpg" alt="Progress Knight" loading="lazy" decoding="async"><span class="card-title">Progress Knight</span></a>
-			<a class="card" href="/g/candy-box-2/" data-game="candy-box-2"><img src="/assets/thumbs/candy-box-2.jpg" alt="Candy Box 2" loading="lazy" decoding="async"><span class="card-title">Candy Box 2</span></a>
 			<a class="card" href="/g/swarm-simulator/" data-game="swarm-simulator"><img src="/assets/thumbs/swarm-simulator.jpg" alt="Swarm Simulator" loading="lazy" decoding="async"><span class="card-title">Swarm Simulator</span></a>
+			<a class="card" href="/g/antimatter-dimensions/" data-game="antimatter-dimensions"><img src="/assets/thumbs/antimatter-dimensions.jpg" alt="Antimatter Dimensions" loading="lazy" decoding="async"><span class="card-title">Antimatter Dimensions</span></a>
 			<a class="card" href="/g/dogeminer/" data-game="dogeminer"><img src="/assets/thumbs/dogeminer.jpg" alt="DogeMiner" loading="lazy" decoding="async"><span class="card-title">DogeMiner</span></a>
 			<a class="card" href="/g/adventure-capitalist/" data-game="adventure-capitalist"><img src="/assets/thumbs/adventure-capitalist.jpg" alt="AdVenture Capitalist" loading="lazy" decoding="async"><span class="card-title">AdVenture Capitalist</span></a>
 			<a class="card" href="/g/a-dark-room/" data-game="a-dark-room"><img src="/assets/thumbs/a-dark-room.jpg" alt="A Dark Room" loading="lazy" decoding="async"><span class="card-title">A Dark Room</span></a>
 			<a class="card" href="/g/trimps/" data-game="trimps"><img src="/assets/thumbs/trimps.jpg" alt="Trimps" loading="lazy" decoding="async"><span class="card-title">Trimps</span></a>
 			<a class="card" href="/g/particle-clicker/" data-game="particle-clicker"><img src="/assets/thumbs/particle-clicker.jpg" alt="Particle Clicker" loading="lazy" decoding="async"><span class="card-title">Particle Clicker</span></a>
 			<a class="card" href="/g/shark-game/" data-game="shark-game"><img src="/assets/thumbs/shark-game.jpg" alt="Shark Game" loading="lazy" decoding="async"><span class="card-title">Shark Game</span></a>
+			<a class="card" href="/g/space-company/" data-game="space-company"><img src="/assets/thumbs/space-company.jpg" alt="Space Company" loading="lazy" decoding="async"><span class="card-title">Space Company</span></a>
+			<a class="card" href="/g/the-prestige-tree/" data-game="the-prestige-tree"><img src="/assets/thumbs/the-prestige-tree.jpg" alt="The Prestige Tree" loading="lazy" decoding="async"><span class="card-title">The Prestige Tree</span></a>
+			<a class="card" href="/g/yet-another-idle-rpg/" data-game="yet-another-idle-rpg"><img src="/assets/thumbs/yet-another-idle-rpg.jpg" alt="Yet Another Idle RPG" loading="lazy" decoding="async"><span class="card-title">Yet Another Idle RPG</span></a>
+			<a class="card" href="/g/ethereal-farm/" data-game="ethereal-farm"><img src="/assets/thumbs/ethereal-farm.jpg" alt="Ethereal Farm" loading="lazy" decoding="async"><span class="card-title">Ethereal Farm</span></a>
 		</div>
 	</section>
 
@@ -175,10 +176,11 @@
 
 </div>
 
-<script src="/assets/js/games-data.js?v=473f4536" defer></script>
-<script src="/assets/js/site.js?v=473f4536" defer></script>
-<script src="/assets/js/play.js?v=473f4536" defer></script>
-<script src="/assets/js/ads.js?v=473f4536" defer></script>
+<script src="/assets/js/games-data.js?v=4030cf84" defer></script>
+<script src="/assets/js/site.js?v=4030cf84" defer></script>
+<script src="/assets/js/fx.js?v=4030cf84" defer></script>
+<script src="/assets/js/play.js?v=4030cf84" defer></script>
+<script src="/assets/js/ads.js?v=4030cf84" defer></script>
 
 </body>
 

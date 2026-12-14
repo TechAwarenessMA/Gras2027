@@ -57,7 +57,7 @@ VER = ""        # set in main(), once the generated catalogue file exists
 def asset_version():
     h = hashlib.md5()
     for rel in ("assets/css/site.css", "assets/js/games-data.js", "assets/js/site.js", "assets/js/home.js",
-                "assets/js/play.js", "assets/js/watch.js", "assets/js/ads.js"):
+                "assets/js/play.js", "assets/js/watch.js", "assets/js/ads.js", "assets/js/fx.js", "assets/js/roms.js"):
         with open(os.path.join(ROOT, rel), "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:8]
@@ -263,6 +263,33 @@ def brand_html():
     return e(name[:cut]) + ("<span>%s</span>" % e(name[cut:]) if name[cut:] else "")
 
 
+def brand_letters():
+    """The hero logo with each letter in its own box, so they can drop in one at a time."""
+    name = SITE["brand"]
+    cut = len(name.rstrip("0123456789"))
+    letters = ['<i style="--i:%d">%s</i>' % (i, e(ch)) for i, ch in enumerate(name)]
+    return "".join(letters[:cut]) + ("<span>%s</span>" % "".join(letters[cut:]) if letters[cut:] else "")
+
+
+# Decoration only: playing pieces around the hero. Drawn for this site.
+PIECES = """<div class="pieces" aria-hidden="true">
+			<span class="piece p-die"><svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="12" fill="#f8b928" stroke="#f3ebd3" stroke-width="4"/><g fill="#151515"><circle cx="20" cy="20" r="4.5"/><circle cx="44" cy="20" r="4.5"/><circle cx="32" cy="32" r="4.5"/><circle cx="20" cy="44" r="4.5"/><circle cx="44" cy="44" r="4.5"/></g></svg></span>
+			<span class="piece p-pawn"><svg viewBox="0 0 64 64"><path d="M32 6a11 11 0 0 1 7 19c7 6 11 17 13 31H12c2-14 6-25 13-31a11 11 0 0 1 7-19z" fill="#f47c9c" stroke="#f3ebd3" stroke-width="4" stroke-linejoin="round"/><path d="M19 47h26" stroke="#151515" stroke-width="3" stroke-linecap="round"/></svg></span>
+			<span class="piece p-star"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.3 6.4 20.2l1.2-6.2L3 9.6l6.3-.8z" fill="#3fa9f5" stroke="#f3ebd3" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+			<span class="piece p-coin"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="#2fb457" stroke="#f3ebd3" stroke-width="4"/><circle cx="32" cy="32" r="15" fill="none" stroke="#151515" stroke-width="3" stroke-dasharray="4 5"/><circle cx="32" cy="32" r="5" fill="#151515"/></svg></span>
+			<span class="piece p-card"><svg viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="7" fill="#9b7be0" stroke="#f3ebd3" stroke-width="4"/><path d="M32 20l9 12-9 12-9-12z" fill="#151515"/></svg></span>
+			<span class="piece p-spark s1"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#f3ebd3"/></svg></span>
+			<span class="piece p-spark s2"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#f8b928"/></svg></span>
+			<span class="piece p-spark s3"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#f47c9c"/></svg></span>
+		</div>"""
+
+
+def tape(games):
+    """A strip of game names that scrolls sideways for ever. The list is printed twice so the loop has no seam."""
+    names = "".join("<span>%s</span>" % e(g["title"]) for g in games)
+    return '<div class="tape" aria-hidden="true"><div class="tape-run">%s%s</div></div>' % (names, names)
+
+
 def sidebar():
     cats = "\n\t\t\t".join(side_link("/#c/" + c["id"], c["icon"], c["label"], "c/" + c["id"])
                            for c in DATA["categories"] if games_in(c["id"]))
@@ -342,7 +369,7 @@ def page(head_html, body_class, body):
 def shell(active, main, js):
     """A page with the menu drawer and the top bar around it."""
     return "%s\n\n<div class=\"content\">\n\n%s\n\n%s\n\n%s\n\n</div>\n\n%s" % (
-        sidebar(), topbar(active), main, footer(), scripts("games-data", "site", *js))
+        sidebar(), topbar(active), main, footer(), scripts("games-data", "site", "fx", *js))
 
 
 def tiles(labels, flip=False):
@@ -395,8 +422,8 @@ def build_home():
     main = """<main>
 	<h1 class="sr-only">%s</h1>
 	<section class="hero">
-		<p class="logo">%s</p>
-		<p class="hero-tag">%d open source games. Nothing to download.</p>
+		<p class="logo" aria-hidden="true">%s</p>
+		<p class="hero-tag"><span data-count="%d">%d</span> open source games. Nothing to download.</p>
 		<p class="hero-note">free, in your browser</p>
 		<div class="searchbox box">
 			<div class="field">
@@ -409,11 +436,13 @@ def build_home():
 			</div>
 			<button class="pill" type="button" data-random>%s Play a random game</button>
 		</div>
+		%s
 	</section>
 	<nav class="chips" aria-label="Categories">
 		%s
 	</nav>
 	<div id="home">
+		%s
 		<div class="path">
 			%s
 		</div>
@@ -425,8 +454,8 @@ def build_home():
 		%s
 	</div>
 	<div id="view" hidden%s></div>
-</main>""" % (e(SITE["name"]), brand_html(), len(GAMES), icon("search"), len(GAMES), icon("dice"),
-              "\n\t\t".join(chips), "\n\n\t\t\t".join(rows), SHARE_SITE, icon("mail"), ad("footer", "banner"),
+</main>""" % (e(SITE["name"]), brand_letters(), len(GAMES), len(GAMES), icon("search"), len(GAMES), icon("dice"), PIECES,
+              "\n\t\t".join(chips), tape((games_in("popular") or GAMES)[:ROW_MAX]), "\n\n\t\t\t".join(rows), SHARE_SITE, icon("mail"), ad("footer", "banner"),
               ' data-ad-client="%s" data-ad-slot="%s"' % (e(ADS["client"]), e(SLOTS.get("list_infeed") or SLOTS.get("default")))
               if ADS.get("client") and (SLOTS.get("list_infeed") or SLOTS.get("default")) else "")
 
@@ -505,7 +534,8 @@ def build_game(g):
 
 	<div class="box player-box">
 		<div class="player-frame-wrap" id="player-stage" data-game="%s" data-title="%s" data-cat="%s">
-			<iframe id="player-frame" src="%s" title="%s"%s allow="fullscreen; autoplay; gamepad; clipboard-write; accelerometer; gyroscope" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-modals allow-orientation-lock allow-downloads"></iframe>
+			<div class="frame-loader" aria-hidden="true"><span class="loader-die"></span><span>Setting up the board...</span></div>
+			<iframe id="player-frame" src="%s" title="%s"%s onload="this.parentNode.classList.add('loaded')" allow="fullscreen; autoplay; gamepad; clipboard-write; accelerometer; gyroscope" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-modals allow-orientation-lock allow-downloads"></iframe>
 		</div>
 		<div class="player-hint">
 			<span>%s</span>

@@ -364,5 +364,6 @@ window.GAMES = [
 	{"id": "invaderz", "name": "InvaderZ", "cats": ["shooter", "arcade", "new"]},
 	{"id": "fireflies", "name": "Fireflies", "cats": ["creative", "learn", "new"]},
 	{"id": "the-pond", "name": "The Pond", "cats": ["casual", "arcade", "new"]},
-	{"id": "simon-tathams-puzzles", "name": "Simon Tatham's Puzzles", "cats": ["puzzle", "classic", "new"]}
+	{"id": "simon-tathams-puzzles", "name": "Simon Tatham's Puzzles", "cats": ["puzzle", "classic", "new"]},
+	{"id": "antimatter-dimensions", "name": "Antimatter Dimensions", "cats": ["clicker", "strategy", "popular", "new"]}
 ];
