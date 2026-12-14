@@ -326,21 +326,35 @@ def sidebar():
         side_link("/credits.html", "list", "Credits & licenses", "credits"))
 
 
+NAV_ART = {
+    "menu": '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M9 12h30a2.5 2.5 0 0 1 0 5H9a2.5 2.5 0 0 1 0-5Zm0 9.5h30a2.5 2.5 0 0 1 0 5H9a2.5 2.5 0 0 1 0-5ZM9 31h30a2.5 2.5 0 0 1 0 5H9a2.5 2.5 0 0 1 0-5Z"/></svg>',
+    "games": '<img src="/assets/img/game_logo.png" class="nav-games" alt="" width="46" height="46">',
+    "watch": '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 9h32a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Zm12 7.2v12.6a1 1 0 0 0 1.5.860l10.8-6.3a1 1 0 0 0 0-1.72l-10.8-6.3a1 1 0 0 0-1.5.860ZM16 40h16a1.5 1.5 0 0 1 0 3H16a1.5 1.5 0 0 1 0-3Z"/></svg>',
+    "roms": '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11 6h26a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4h-3v-7H14v7h-3a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Zm4 6v13h18V12H15Z"/></svg>',
+    "about": '<img src="/assets/img/tools.png" class="nav-tools" alt="" width="44" height="44">',
+    "share": '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7 10h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Zm1.6 4 13.5 10.3a3.1 3.1 0 0 0 3.8 0L39.4 14H8.6ZM7 16.9V34h34V16.9L28.3 26.6a7.1 7.1 0 0 1-8.6 0L7 16.9Z"/></svg>',
+}
+
+
 def topbar(active):
-    def item(key, href, label):
-        return '<a href="%s"%s>%s</a>' % (href, ' class="active" aria-current="page"' if key == active else "", label)
+    """The segmented pill from the original site: the controller logo is Games, with the newer pages beside it."""
+    def link(key, href, label):
+        return '<li%s><a href="%s"%s>%s<span>%s</span></a></li>' % (
+            ' class="active"' if key == active else "", href,
+            ' aria-current="page"' if key == active else "", NAV_ART[key], label)
     return """<header class="topbar">
-	<a class="mark" href="/" aria-label="%s home">%s</a>
-	<button type="button" id="menu-toggle" class="menu-toggle" aria-label="Menu" aria-controls="sidebar" aria-expanded="false">%s<span>Menu</span></button>
 	<nav class="nav" aria-label="Main">
-		%s
-		%s
-		%s
-		<button type="button" %s>%s<span>Share</span></button>
+		<ul>
+			<li><button type="button" id="menu-toggle" aria-controls="sidebar" aria-expanded="false">%s<span>Menu</span></button></li>
+			%s
+			%s
+			%s
+			%s
+			<li><button type="button" %s>%s<span>Share</span></button></li>
+		</ul>
 	</nav>
-</header>""" % (e(SITE["brand"]), e(SITE["brand"][:1]), icon("menu"), item("games", "/", "Games"),
-                item("watch", "/watch.html", "Watch") + "\n\t\t" + item("roms", "/roms.html", "ROMs"),
-                item("about", "/about.html", "About").replace("<a ", '<a data-nav="about" ', 1), SHARE_SITE, icon("mail"))
+</header>""" % (NAV_ART["menu"], link("games", "/", "Games"), link("watch", "/watch.html", "Watch"),
+                link("roms", "/roms.html", "ROMs"), link("about", "/about.html", "About"), SHARE_SITE, NAV_ART["share"])
 
 
 def footer():
