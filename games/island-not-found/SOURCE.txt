@@ -1,0 +1,8 @@
+Source: https://github.com/SalvatorePreviti/js13k-2020
+Branch: gh-pages
+Folder: /
+Commit: d143919a0031374e172aeff2e8f3cf2066833921
+License: MIT (LICENSE)
+Local changes:
+- Deleted the source and build tooling that the gh-pages branch carries next to the built game: dev/, src/, main.html (unbuilt page template), package.json, package-lock.json, tsconfig.json, vite.config.ts. index.html is the built, self-contained game and is unchanged.
+- Deleted the editor and linter dotfiles (.browserslistrc, .clang-format, .editorconfig, .eslintignore, .eslintrc, .gitignore, .prettierignore, .prettierrc).

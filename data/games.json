@@ -3679,6 +3679,338 @@
    "license": "MIT",
    "source": "https://github.com/IvarK/IvarK.github.io",
    "added": "2026-12-13"
+  },
+  {
+   "slug": "voidcall",
+   "title": "VOIDCALL",
+   "path": "games/voidcall/index-debug.html",
+   "category": "strategy",
+   "cats": [
+    "strategy",
+    "action"
+   ],
+   "tags": [],
+   "description": "A tiny real-time strategy game on an alien planet. Land your crew, harvest energy wells, build turrets and hold out against the swarm long enough to call for rescue.",
+   "controls": "Left click selects units and gives orders, right click cancels. Arrow keys or WASD scroll the map; Space or Tab cycles through your crew.",
+   "author": "Dominic Szablewski (phoboslab), music by Andreas Lösch",
+   "license": "MIT",
+   "source": "https://github.com/phoboslab/voidcall",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "retro-paddle",
+   "title": "Retro Paddle",
+   "path": "games/retro-paddle/index.html",
+   "category": "two-player",
+   "cats": [
+    "two-player",
+    "sports",
+    "classic"
+   ],
+   "tags": [],
+   "description": "A classic bat-and-ball duel rebuilt in canvas. Play a friend on one keyboard, take on the computer, or watch two AIs rally. First to nine wins.",
+   "controls": "Press 1 for one player or 2 for two players. Left paddle: Q up, A down. Right paddle: P up, L down. Esc quits the match.",
+   "author": "Jake Gordon",
+   "license": "MIT",
+   "source": "https://github.com/jakesgordon/javascript-pong",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "jump-n-bump",
+   "title": "Jump 'n Bump",
+   "path": "games/jump-n-bump/index.html",
+   "category": "two-player",
+   "cats": [
+    "two-player",
+    "platformer",
+    "classic"
+   ],
+   "tags": [],
+   "description": "The 1998 DOS party classic in the browser. Up to four bunnies share one keyboard and score by jumping on each other's heads, with plenty of springs, water and ice to complicate things.",
+   "controls": "Player 1: arrow keys. Player 2: W, A, D. Player 3: I, J, L. Player 4: numpad. Keys 1-4 switch a bunny on or off and Alt+1-4 hands it to the computer. P pauses, M toggles sound.",
+   "author": "Brainchild Design (original 1998 DOS game); HTML5 port by Enno Rehling, Graham Helliwell and contributors",
+   "license": "GPL-2.0",
+   "source": "https://github.com/GrahamTheCoder/jump-n-bump",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "achtung-die-kurve",
+   "title": "Kurve",
+   "path": "games/achtung-die-kurve/ZATACKA.html",
+   "category": "two-player",
+   "cats": [
+    "two-player",
+    "arcade",
+    "classic"
+   ],
+   "tags": [],
+   "description": "A faithful remake of the 1995 DOS party game for two to six players on one keyboard. Everyone steers a line that never stops growing: last one not to crash into a line or a wall wins the round.",
+   "controls": "Each player presses their left key to join, then steers with two keys: Red 1 and Q, Yellow Ctrl and Alt, Orange M and comma, Green left and down arrows, Pink / and * on the numpad, Blue the mouse buttons. Space starts the round.",
+   "author": "Simon Alling and contributors",
+   "license": "AGPL-3.0",
+   "source": "https://github.com/SimonAlling/kurve",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "stargazer",
+   "title": "Stargazer",
+   "path": "games/stargazer/index.html",
+   "category": "running",
+   "cats": [
+    "running",
+    "arcade"
+   ],
+   "tags": [],
+   "description": "A jetpack endless runner across an alien planet with its own soundtrack. Boost over lava, asteroids and lasers, grab stars for fuel and points, and do not touch the top of the screen.",
+   "controls": "Space, click or tap to boost upward (uses fuel, which recharges when you stop). M mutes the music.",
+   "author": "Aeneas Rekkas and team (LMU Munich)",
+   "license": "GPL-2.0",
+   "source": "https://github.com/aeneasr/stargazer",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "heal-em-all",
+   "title": "Heal'em All",
+   "path": "games/heal-em-all/index.html",
+   "category": "platformer",
+   "cats": [
+    "platformer",
+    "horror",
+    "action"
+   ],
+   "tags": [],
+   "description": "A zombie platformer where you cure instead of kill. Explore an abandoned graveyard, shoot the antidote to turn zombies back into people, protect the ones you saved and try not to get bitten yourself.",
+   "controls": "Arrow keys to move and jump, Space or Z to fire the cure. On touch screens use the on-screen buttons.",
+   "author": "Krzysztof Urbas and Paweł Madeja",
+   "license": "GPL-3.0 (code), CC BY 4.0 (art)",
+   "source": "https://github.com/krzysu/game-off-2013",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "fluid-table-tennis",
+   "title": "Fluid Table Tennis",
+   "path": "games/fluid-table-tennis/index.html",
+   "category": "sports",
+   "cats": [
+    "sports",
+    "two-player"
+   ],
+   "tags": [],
+   "description": "Table tennis played inside a real-time fluid simulation. Paddles push and suck glowing ink across the table and the currents bend the ball, so every rally gets wilder the longer it lasts.",
+   "controls": "Player 1: W and S move, D pushes the fluid, A sucks it in. Player 2 (press Begin Multiplayer): I and K move, J pushes, L sucks. Otherwise the computer plays the right side.",
+   "author": "Anirudh Joshi; fluid solver by Oliver Hunt",
+   "license": "MIT",
+   "source": "https://github.com/anirudhjoshi/fluid_table_tennis",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "four-in-a-row",
+   "title": "Four in a Row",
+   "path": "games/four-in-a-row/index.html",
+   "category": "board",
+   "cats": [
+    "board",
+    "two-player",
+    "classic"
+   ],
+   "tags": [],
+   "description": "Drop discs into the grid and be first to line up four in a row, across, down or diagonally. Play against the computer or pass the mouse to a friend.",
+   "controls": "Choose to play the computer or a friend, press Start game, then click a column (or press 1-7) to drop your disc. Two players take turns on the same screen.",
+   "author": "Kenrick",
+   "license": "MIT",
+   "source": "https://github.com/kenrick95/c4",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "mahjong-solitaire",
+   "title": "Mahjong Solitaire",
+   "path": "games/mahjong-solitaire/index.html",
+   "category": "board",
+   "cats": [
+    "board",
+    "puzzle",
+    "classic"
+   ],
+   "tags": [],
+   "description": "Classic Mahjong solitaire: clear the board by matching pairs of free tiles. 84 layouts from Turtle to Dragon, a daily challenge, hints and undo, several tile sets and it remembers your best times.",
+   "controls": "Click two matching tiles that are free on the left or right and have nothing on top. Use the buttons for hint, undo, shuffle and settings; drag or pinch to move and zoom the board.",
+   "author": "ffalt and contributors",
+   "license": "MIT",
+   "source": "https://github.com/ffalt/mah",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "death-rider",
+   "title": "Death Rider",
+   "path": "games/death-rider/index.html",
+   "category": "running",
+   "cats": [
+    "running",
+    "arcade"
+   ],
+   "tags": [],
+   "description": "Death rides out over the cemetery to collect souls. Hold to climb and fire, let go to drop, weave between the crosses and swat the bats for as long as you can last.",
+   "controls": "Hold Space, the left mouse button or a finger to rise and fire; release to fall.",
+   "author": "Csaba Csecskedi (tricsi)",
+   "license": "MIT",
+   "source": "https://github.com/tricsi/deathrider",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "black-cat-on-a-hot-tin-roof",
+   "title": "Black Cat on a Hot Tin Roof",
+   "path": "games/black-cat-on-a-hot-tin-roof/index.html",
+   "category": "running",
+   "cats": [
+    "running",
+    "platformer",
+    "arcade"
+   ],
+   "tags": [],
+   "description": "A noir rooftop runner. Black Bird's gang has taken Kitty and you have one minute to cross the roofs, clear the spikes, pounce on birds from above and catch him.",
+   "controls": "Click or press Space to jump. Hold for a bigger jump and press again in mid-air to double jump.",
+   "author": "Csaba Csecskedi (tricsi)",
+   "license": "MIT",
+   "source": "https://github.com/tricsi/blackcat",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "the-cursed-mirror",
+   "title": "The Cursed Mirror",
+   "path": "games/the-cursed-mirror/index.html",
+   "category": "action",
+   "cats": [
+    "action",
+    "horror"
+   ],
+   "tags": [],
+   "description": "A cursed knight fights waves of undead with sword and shield, and every so often turns into the warlock who cursed him. Survive long enough to face the final battle.",
+   "controls": "WASD or arrow keys to move and jump, mouse to aim, left click to attack, right click to block.",
+   "author": "morazor",
+   "license": "MIT",
+   "source": "https://github.com/morazor/TCM",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "roll-tanks",
+   "title": "Roll Tanks",
+   "path": "games/roll-tanks/index.html",
+   "category": "strategy",
+   "cats": [
+    "strategy",
+    "shooter"
+   ],
+   "tags": [],
+   "description": "A turn-based tank skirmish where dice decide everything. Each turn, hand out three dice for fuel, shield and aim, drive into position and take your shot before the enemy tanks take theirs.",
+   "controls": "Click a red tank to select it, then click the dice to set its fuel, shield and firing accuracy. Move with the arrow keys and press Space, then aim with the arrow keys and press Space to fire. Touch buttons appear on phones.",
+   "author": "David Durham",
+   "license": "MIT",
+   "source": "https://github.com/daviddurham/roll-tanks",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "superstitious-story",
+   "title": "Superstitious Story",
+   "path": "games/superstitious-story/index.html",
+   "category": "casual",
+   "cats": [
+    "casual",
+    "strategy"
+   ],
+   "tags": [],
+   "description": "A card-swiping life story. Each card is a small decision; swipe left or right and keep luck, wisdom, money and love in balance while superstitions tip the scales. Eight endings to find.",
+   "controls": "Drag or swipe each card left or right to choose. Dragging slowly previews how the four meters will change.",
+   "author": "Csaba Csecskedi (tricsi)",
+   "license": "MIT",
+   "source": "https://github.com/tricsi/triska",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "stand-by-me",
+   "title": "Stand By Me",
+   "path": "games/stand-by-me/index.html",
+   "category": "shooter",
+   "cats": [
+    "shooter",
+    "action"
+   ],
+   "tags": [],
+   "description": "A fast top-down shooter from js13kGames 2022. You and your chatty little defence companion are all that stands between the Central Core and waves of parasites trying to contaminate it.",
+   "controls": "WASD or arrow keys to move, mouse to aim, click to fire.",
+   "author": "Jerome Lecomte (herebefrogs)",
+   "license": "MIT",
+   "source": "https://github.com/herebefrogs/stand-by-me",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "island-not-found",
+   "title": "Island Not Found",
+   "path": "games/island-not-found/index.html",
+   "category": "puzzle",
+   "cats": [
+    "puzzle",
+    "action"
+   ],
+   "tags": [],
+   "description": "A first-person adventure on a mysterious ray-marched island, squeezed into 13 kilobytes. Explore the ruins, find the keys and work out how to leave.",
+   "controls": "Click to capture the mouse. WASD or arrow keys to move, mouse to look around, Shift to run, E or Space to interact, F for the flashlight, Esc or M for the menu.",
+   "author": "Ben Clark and Salvatore Previti",
+   "license": "MIT",
+   "source": "https://github.com/SalvatorePreviti/js13k-2020",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "packabunchas",
+   "title": "Packabunchas",
+   "path": "games/packabunchas/index.html",
+   "category": "puzzle",
+   "cats": [
+    "puzzle",
+    "casual"
+   ],
+   "tags": [],
+   "description": "You are Spacey of the Packabunchas, space rangers who rescue creatures by packing them. Fit the colourful shapes together in relaxing tiling puzzles across five game modes, with no timer and no hurry.",
+   "controls": "Click or tap a piece and drag it into place. Double click a piece to rotate it.",
+   "author": "Mattia Fortunati",
+   "license": "MIT",
+   "source": "https://github.com/MattiaFortunati/packabunchas",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "spacewar",
+   "title": "Spacewar",
+   "path": "games/spacewar/index.html",
+   "category": "two-player",
+   "cats": [
+    "two-player",
+    "shooter",
+    "classic"
+   ],
+   "tags": [],
+   "description": "A vector-graphics remake of Spacewar!, the 1962 duel that started it all. Two ships circle a black hole; use its gravity, mind your fuel and shoot the other ship first. Play a friend on one keyboard or the computer.",
+   "controls": "Player 1: A and D to turn, W to thrust, S to fire. Player 2: Left and Right to turn, Up to thrust, Down to fire. Enter selects in the menus.",
+   "author": "Luiz Eduardo Amaral (luxedo)",
+   "license": "GPL-3.0",
+   "source": "https://github.com/luxedo/spacewar-almost-from-scratch",
+   "added": "2026-12-13"
+  },
+  {
+   "slug": "reversi",
+   "title": "Reversi",
+   "path": "games/reversi/index.html",
+   "category": "board",
+   "cats": [
+    "board",
+    "two-player",
+    "classic"
+   ],
+   "tags": [],
+   "description": "The classic disc-flipping board game. Trap your opponent's discs between your own to flip them, and finish with the most discs on the board. Play the computer or a friend on the same screen.",
+   "controls": "Click an empty square that traps at least one of the other colour's discs. Use the buttons above the board to play a friend on the same screen or the computer; picking a mode also restarts the game.",
+   "author": "fellowgeek",
+   "license": "MIT",
+   "source": "https://github.com/fellowgeek/reversi",
+   "added": "2026-12-13"
   }
  ],
  "retired": {

@@ -1,0 +1,9 @@
+Source: https://github.com/herebefrogs/stand-by-me
+Branch: gh-pages
+Folder: /
+Commit: e7d0ed2dd0508f5745100a0493062fb255b68cbc
+License: MIT
+Local changes:
+- Added LICENSE (MIT), downloaded from the repo's master branch (the gh-pages branch does not carry it). index.html is unchanged.
+Notes:
+- index.html keeps the author's Web Monetization payment-pointer meta tag and a "share on Twitter" link on the end screen. Nothing is requested from other hosts while playing.

@@ -1,0 +1,14 @@
+Source: https://github.com/ffalt/mah
+Branch: gh-pages
+Folder: /
+Commit: f72694caa3a53ef07038b6ef7d7f0ed67238b044
+License: MIT
+Local changes:
+- index.html: changed <base href="https://ffalt.github.io/mah/"> to <base href="./"> so the built app loads its files from this folder.
+- Removed the tile sets whose artwork has no clear open licence (the app itself labels them "Personal projects" or "License free" with no licence text): Animals, Fruits (open-fruits), Taksuyu (cheshire137) and Recri 2. Deleted their files under assets/svg/ and their entries in the tile-set list in main-MO4DQP7A.js.
+- Removed the five photo backgrounds that are under the Unsplash licence rather than an open licence (grass-1, stones-1, wood, wood-grain-1, space): deleted the files under assets/img/ and their entries in the background list in main-MO4DQP7A.js.
+- Kept: tile sets Riichi 2 / Riichi / Birds / Space (CC BY 4.0), Picasso / Modern / Classic (GPL 3), Uni / Black & White (public domain); backgrounds bamboo / blue clouds / gray clouds (CC BY, by ffalt) and the SVG patterns (MIT). Credits: assets/svg/README.md, assets/img/README.md, assets/patterns/README.md. Font Kulim Park and the icon fonts are SIL OFL.
+- Added LICENSE (MIT), downloaded from the repo's main branch (the gh-pages branch does not carry it). 3rdpartylicenses.txt lists the bundled libraries.
+- main-MO4DQP7A.js: switched off the optional "Kyodai tile set" feature (APP_FEATURE_KYODAI true -> false). It lets players load fan-made tile images hot-linked from web.archive.org (sets themed on films, sports leagues and board-game brands), which are not openly licensed. Deleted assets/svg/kyodai-extra.png, which only that feature used.
+- Deleted .nojekyll (GitHub Pages marker file).
+- index.html and assets/app/manifest.json: in the page description text, replaced "Completely free, no ads, no tracking." with "Free and open source." (5 places), because the hosting site shows ads around the game. The game itself still has no ads or tracking.

@@ -1,0 +1,11 @@
+Source: https://github.com/kenrick95/c4
+Branch: gh-pages
+Folder: /
+Commit: 3f7eca436eec1bdb67b163ba7aa193739600135b
+License: MIT
+Local changes:
+- index.html: the published build points at https://kenrick95.github.io/c4/ for its script, stylesheet and logo; changed those three to relative paths (assets/..., logo.svg) so the game runs from this folder.
+- index.html: removed the "Online: Human player vs human player" mode, which connects to the author's server (wss://c4-server.fly.dev). The offline modes (vs AI, two players on one screen, AI vs AI) are unchanged.
+- index.html: visible text "Connect Four" changed to "Four in a Row" (Connect Four is a Hasbro trademark); listed on the site as "Four in a Row".
+- Deleted demo/ (a redirect page to the author's site).
+- Added LICENSE (MIT), downloaded from the repo's master branch (the gh-pages branch does not carry it).

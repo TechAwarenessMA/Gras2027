@@ -15,12 +15,14 @@ assets/js/games-data.js  generated copy of the catalogue for the browser (search
 assets/thumbs/<slug>.jpg one picture per game
 data/games.json          the catalogue: every game, its categories, description and credits
 data/site.json           site name, analytics IDs and ad slots
+data/roms.json           the free homebrew games on the ROM page
+roms/<system>/           those games' files and licenses
 scripts/                 build, test and add-a-game tools (Python 3, nothing to install)
 unlisted/                older folders that were never linked from the home page; kept, not shown
 vercel.json, sitemap.xml, robots.txt, ads.txt   generated; vercel.json redirects every old game link to its new page
 ```
 
-Everything a visitor sees is built from the two files in `data/`.
+Everything a visitor sees is built from the files in `data/`.
 
 The look is a board game: a cream path winds down a dark page and each category is a numbered stop on it,
 with the categories repeated as stickers under the search box. The Menu button opens a drawer with Home,
@@ -101,10 +103,23 @@ called from inside a game you own, so they are not wired up here.
 
 ## ROM player
 
-`/roms.html` runs a ROM file the visitor opens from their own device (NES, SNES, Game Boy, GBA, N64, DS, Genesis
-and more). The file is never uploaded and no ROMs are stored in this repository. The emulator is EmulatorJS
-(GPL-3.0), loaded from `cdn.emulatorjs.org` inside `rom-player.html` when a file is opened. The list of systems
-is `ROM_SYSTEMS` in `scripts/build.py`.
+`/roms.html` does two things. It offers a shelf of free homebrew games, and it runs a ROM file the visitor opens
+from their own device (NES, SNES, Game Boy, GBA, N64, DS, Genesis and more); a visitor's own file is never uploaded.
+The emulator is EmulatorJS (GPL-3.0), loaded from `cdn.emulatorjs.org` inside `rom-player.html` when a game starts.
+The list of systems is `ROM_SYSTEMS` in `scripts/build.py`.
+
+The shelf is `data/roms.json`. Each game there needs three files, and the build leaves it off the page (and says
+so) if the first two are not both present:
+
+```
+roms/<system>/<slug>.<ext>           the ROM, as published by its author
+roms/<system>/<slug>.LICENSE.txt     the license text, with the source URL on the first line
+assets/roms/<slug>.png               a screenshot (optional)
+```
+
+Only homebrew belongs here: games written for old consoles by their own authors, under a license that allows
+sharing and commercial use. Never a commercial game, a ROM hack or a fan game built on someone else's characters.
+Authors and licenses are listed on the credits page.
 
 ## Share and Watch
 

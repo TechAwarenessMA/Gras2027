@@ -690,14 +690,69 @@ ROM_SYSTEMS = [
 EMULATOR_DATA = "https://cdn.emulatorjs.org/stable/data/"
 
 
+def load_roms():
+    """Free homebrew games offered on the ROM page: data/roms.json, if there is one.
+    Only games whose file and license file are both in the repository are shown."""
+    path = os.path.join(ROOT, "data", "roms.json")
+    if not os.path.isfile(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        roms = json.load(f).get("roms", [])
+    cores = {c for _, c, _ in ROM_SYSTEMS}
+    keep = []
+    for r in roms:
+        license_file = os.path.splitext(r.get("file", ""))[0] + ".LICENSE.txt"
+        if (r.get("system") in cores and os.path.isfile(os.path.join(ROOT, r.get("file", "")))
+                and os.path.isfile(os.path.join(ROOT, license_file))):
+            if r.get("thumb") and not os.path.isfile(os.path.join(ROOT, r["thumb"])):
+                r = dict(r, thumb="")
+            keep.append(dict(r, license_file=license_file))
+    return keep
+
+
+ROMS = load_roms()
+ROM_LABEL = {c: l for l, c, _ in ROM_SYSTEMS}
+ROM_SHORT = {"gb": "Game Boy", "gba": "Game Boy Advance", "segaMD": "Sega Genesis", "segaMS": "Master System",
+             "snes": "Super Nintendo"}
+
+
+def rom_card(r):
+    art = ('<img src="/%s" alt="" loading="lazy" decoding="async">' % e(r["thumb"]) if r.get("thumb")
+           else '<span class="rom-blank" aria-hidden="true">%s</span>' % icon("gamepad"))
+    return ('<button class="card rom-card" type="button" data-rom="%s" title="%s">%s'
+            '<span class="card-title">%s</span><span class="rom-sys">%s</span></button>'
+            % (e(r["slug"]), e(r.get("description", "")), art, e(r["title"]), e(ROM_SHORT.get(r["system"], ROM_LABEL[r["system"]]))))
+
+
+def rom_shelf():
+    if not ROMS:
+        return ""
+    return """
+	<section class="rom-shelf" id="free-games">
+		<div class="section-head">
+			<h2>Free games, ready to play</h2>
+			<p>%d homebrew games made for old consoles by their own authors, shared under open licenses. Pick one and it starts.</p>
+		</div>
+		<div class="rom-grid">
+			%s
+		</div>
+		<p class="small">Authors and licenses are on the <a href="/credits.html#homebrew">credits page</a>.</p>
+	</section>
+""" % (len(ROMS), "\n\t\t\t".join(rom_card(r) for r in ROMS))
+
+
 def build_roms():
-    """The ROM player: the visitor opens a game file from their own device. No ROMs are hosted here."""
+    """The ROM player: free homebrew games from data/roms.json, or a file from the visitor's own device."""
     endings = sorted({"." + x for _, _, exts in ROM_SYSTEMS for x in exts.split()} | {".zip", ".7z", ".bin"})
     systems = json.dumps([{"label": l, "core": c, "ext": x.split()} for l, c, x in ROM_SYSTEMS], separators=(",", ":"))
+    shelf = json.dumps([{"slug": r["slug"], "title": r["title"], "core": r["system"], "file": "/" + r["file"],
+                         "author": r.get("author", ""), "license": r.get("license", ""), "source": r.get("source", ""),
+                         "text": r.get("description", ""), "controls": r.get("controls", "")} for r in ROMS],
+                       separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     main = """<main class="roms">
 	<section class="hero">
 		<h1 class="display">ROM<span>.player</span></h1>
-		<p class="hero-tag">Open a game file you own and play it right here.</p>
+		<p class="hero-tag">%s</p>
 		<div class="rom-drop box" id="rom-drop">
 			<input class="sr-only" type="file" id="rom-file" accept="%s">
 			<label class="pill" for="rom-file">%s Choose a ROM file</label>
@@ -715,7 +770,7 @@ def build_roms():
 			%s
 		</div>
 	</section>
-
+%s
 	<div class="watch-cols">
 		<div class="watch-main">
 			<section class="player box" id="rom-player" hidden>
@@ -728,6 +783,11 @@ def build_roms():
 					</div>
 				</div>
 			</section>
+			<div class="rom-about box" id="rom-about" hidden>
+				<h2 class="h2" id="rom-about-title"></h2>
+				<p id="rom-about-text"></p>
+				<p class="small" id="rom-about-credit"></p>
+			</div>
 			<div class="box watch-empty">
 				<div class="player-frame-wrap stage">
 					<svg width="72" height="64" viewBox="0 0 72 64" aria-hidden="true"><path d="M6 4h60v44H52v12H20V48H6z" fill="#f3ebd3"/><rect x="16" y="12" width="40" height="22" fill="#151515"/></svg>
@@ -738,8 +798,8 @@ def build_roms():
 		<div class="watch-side">
 			<div>
 				<h2 class="h2">How it works</h2>
-				<p>The file never leaves your device. It is opened by an emulator running inside this browser tab,
-					so nothing is uploaded and no games are stored on this site.</p>
+				<p>Games run in an emulator inside this browser tab. A file you open yourself never leaves your
+					device: nothing is uploaded.</p>
 			</div>
 			<div>
 				<h2 class="h2">Controls and saves</h2>
@@ -748,21 +808,30 @@ def build_roms():
 			</div>
 			<div>
 				<h2 class="h2">Only play what you own</h2>
-				<p>Use ROM files made from games you own, or free homebrew games whose authors allow sharing.
-					This site does not provide ROMs.</p>
+				<p>%s</p>
 			</div>
 			<p class="small">The emulator is <a href="https://emulatorjs.org/" target="_blank" rel="noopener">EmulatorJS</a>,
 				open source under GPL-3.0, loaded from its own servers when you open a file.</p>
 		</div>
 	</div>
 </main>
-<script>window.ROM_SYSTEMS=%s;</script>""" % (",".join(endings), icon("gamepad"),
+<script>window.ROM_SYSTEMS=%s;window.ROM_SHELF=%s;</script>""" % (
+              "Play a free homebrew game, or open a game file you own." if ROMS else "Open a game file you own and play it right here.",
+              ",".join(endings), icon("gamepad"),
               "\n\t\t\t\t\t".join('<option value="%s">%s</option>' % (c, e(l)) for l, c, _ in ROM_SYSTEMS),
               "\n\t\t\t".join('<span class="chip" style="--i:%d">%s</span>' % (i, e(l)) for i, (l, _, _) in enumerate(ROM_SYSTEMS[:10])),
-              icon("fullscreen"), systems)
+              rom_shelf(), icon("fullscreen"),
+              ("The free games on this page are homebrew: written for old consoles by their own authors and shared under "
+               "open licenses. For anything else, use ROM files made from games you own. This site hosts no commercial games."
+               if ROMS else
+               "Use ROM files made from games you own, or free homebrew games whose authors allow sharing. "
+               "This site does not provide ROMs."),
+              systems, shelf)
     # No ad code here, for the same reason as the video page: what plays is not this site's own content.
     write("roms.html", page(
         head("ROM player: NES, SNES, Game Boy, GBA and more | %s" % SITE["name"],
+             ("Play free homebrew games for Game Boy, NES and more, or open a ROM file from your own device. "
+              "Nothing is uploaded.") if ROMS else
              "Open a ROM file from your own device and play it in the browser. Nothing is uploaded.", "/roms.html", ads=False),
         "page-games", shell("roms", main, ("roms",))))
 
@@ -856,6 +925,31 @@ def build_about():
                              "page-tools", shell("about", main, ())))
 
 
+def rom_credits():
+    if not ROMS:
+        return ""
+    rows = []
+    for r in sorted(ROMS, key=lambda x: x["title"].lower()):
+        src = '<a href="%s" target="_blank" rel="noopener">Source</a>' % e(r["source"]) if r.get("source") else ""
+        rows.append('<tr><td><a href="/roms.html#play/%s">%s</a></td><td>%s</td><td>%s</td>'
+                    '<td><a href="/%s">%s</a></td><td>%s</td></tr>'
+                    % (e(r["slug"]), e(r["title"]), e(ROM_LABEL[r["system"]]), e(r.get("author", "")),
+                       e(r["license_file"]), e(r.get("license", "License")), src))
+    return """<section class="credits-block" id="homebrew">
+		<h2 class="h2">Homebrew games on the ROM page</h2>
+		<p>These were written for old consoles by their own authors and are shared here under each one&rsquo;s license.
+			None of them is a commercial release.</p>
+		<div class="table-scroll">
+		<table class="credits">
+			<thead><tr><th>Game</th><th>System</th><th>Author</th><th>License</th><th>Code</th></tr></thead>
+			<tbody>
+				%s
+			</tbody>
+		</table>
+		</div>
+	</section>""" % "\n\t\t\t\t".join(rows)
+
+
 def build_credits():
     rows = []
     for g in sorted(GAMES, key=lambda x: x["title"].lower()):
@@ -882,7 +976,8 @@ def build_credits():
 		</div>
 	</section>
 	%s
-</main>""" % (len(rows), "\n\t\t\t".join(rows), ad("footer", "banner"))
+	%s
+</main>""" % (len(rows), "\n\t\t\t".join(rows), rom_credits(), ad("footer", "banner"))
     write("credits.html", page(head("Credits & licenses | %s" % SITE["name"],
                                     "Authors, licenses and source code for the open source games on %s." % SITE["name"],
                                     "/credits.html"), "page-tools", shell("credits", main, ())))
@@ -973,6 +1068,16 @@ def check():
         entry = g["path"].split("?")[0].split("#")[0]
         if not g["path"].startswith("http") and not os.path.isfile(os.path.join(ROOT, entry)):
             print("  ! %s: game file not found at %s" % (g["slug"], g["path"])); problems += 1
+    path = os.path.join(ROOT, "data", "roms.json")
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            listed = json.load(f).get("roms", [])
+        shown = [r["slug"] for r in ROMS]
+        for r in listed:
+            if r.get("slug") not in shown:
+                print("  ! ROM %s left off the shelf: unknown system, or its file or license file is missing" % r.get("slug")); problems += 1
+        if len(set(shown)) != len(shown):
+            print("  ! duplicate ROM slug in data/roms.json"); problems += 1
     return problems
 
 

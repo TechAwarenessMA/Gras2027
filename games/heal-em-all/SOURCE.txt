@@ -1,0 +1,10 @@
+Source: https://github.com/krzysu/game-off-2013
+Branch: gh-pages
+Folder: /
+Commit: 2f8629d385736a567ca84b775e3423f2064fa13e
+License: GPL-3.0 (code), CC BY 4.0 (art)
+Local changes:
+- index.html: removed the Google Analytics snippet; changed the three Google Fonts links from http:// to https:// so they load on an https page.
+- Deleted images/promo.png, images/promo2.png, robots.txt and audio/missing_audio.txt (not used by the game).
+- Added LICENSE (GPL v3), copied from the repo's master branch. Per the repo README: code GPL-3.0, art in images/ CC BY 4.0 by Pawel Madeja, audio taken from OpenGameArt.
+- Deleted .gitignore.

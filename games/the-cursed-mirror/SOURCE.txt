@@ -1,0 +1,7 @@
+Source: https://github.com/morazor/TCM
+Branch: (default)
+Folder: /
+Commit: b1b699351e078cd77cabef6b6e1df56c63b4ca09
+License: MIT (LICENSE.md)
+Local changes:
+- Deleted .gitignore. The game files are unchanged. All graphics and sound are generated in code (js/media-gen.js, js/soundbox.js; SoundBox player is MIT/zlib-style by Marcus Geelnard).

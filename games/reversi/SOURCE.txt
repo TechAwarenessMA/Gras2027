@@ -1,0 +1,7 @@
+Source: https://github.com/fellowgeek/reversi
+Branch: (default)
+Folder: /
+Commit: d0abf5373cadd0f0ee8af079f9c9099dc480412d
+License: MIT (LICENSE)
+Local changes:
+- index.html: heading "Reversi (Othello)" changed to "Reversi" (Othello is a registered trademark; Reversi is the generic name). README.md still mentions the other name as documentation only.

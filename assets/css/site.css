@@ -580,6 +580,23 @@ span.chip { min-height: 32px; }
 .rom-drop select:focus-visible { border-color: var(--yel); outline: 0; }
 #rom-file:focus-visible + .pill { outline: 3px solid var(--blu); outline-offset: 3px; }
 .rom-stage { aspect-ratio: 4 / 3; max-height: 78vh; }
+.rom-shelf { padding-top: 40px; scroll-margin-top: 16px; }
+.rom-shelf .small { margin: 18px 0 0; font-size: 14px; color: var(--mute); }
+.rom-shelf .small a { text-underline-offset: 4px; }
+.rom-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 20px; margin-top: 22px; }
+.rom-card { --pop: var(--pur); width: 100%; font-family: inherit; cursor: pointer; }
+.rom-card:nth-child(4n + 2) { --pop: var(--grn); }
+.rom-card:nth-child(4n + 3) { --pop: var(--blu); }
+.rom-card:nth-child(4n + 4) { --pop: var(--pink); }
+.rom-card img, .rom-blank { aspect-ratio: 10 / 9; background: #151515; image-rendering: pixelated; }
+.rom-blank { display: flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--cream); }
+.rom-blank .icon { width: 44px; height: 44px; }
+.rom-sys { display: block; overflow: hidden; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; opacity: .65; }
+.rom-card.is-playing { background: var(--yel); }
+.rom-card .card-title { display: -webkit-box; min-height: 2.4em; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.rom-about { margin-top: 18px; }
+.rom-about p { margin: 8px 0 0; }
+.rom-about .small { font-size: 14px; color: var(--mute); }
 .rom-stage:fullscreen { max-height: none; }
 .rom-stage:fullscreen iframe { aspect-ratio: auto; }
 
@@ -677,6 +694,7 @@ dialog.share::backdrop { background: rgba(0, 0, 0, .7); }
 @media (max-width: 760px) {
 	:root { --t: 24px; --r: 48px; --c: 42px; }
 	.content { padding: 0 16px 32px; }
+	.rom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
 	.topbar { padding-bottom: 18px; }
 	.nav { height: 72px; border-radius: 0 0 34px 34px; }
 	.nav ul { padding: 0 4px; }

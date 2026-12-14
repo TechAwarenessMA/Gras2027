@@ -1,0 +1,9 @@
+Source: https://github.com/SimonAlling/kurve
+Branch: master
+Folder: /
+Commit: 139a33e6f97e6208903e0ef73c3a513383d748fb
+License: AGPL-3.0 (LICENSE)
+Local changes:
+- Deleted development files not used by the game: dev/, src/, package.json, package-lock.json, webpack.config.js, CNAME, screenshots/.
+- Deleted the duplicate zatacka.min.js and splashscreen.min.js at the top level (the pages load the copies in js/).
+- The site opens ZATACKA.html (the game itself) directly; index.html is only a splash page that opens ZATACKA.html in a pop-up window.

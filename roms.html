@@ -5,12 +5,12 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>ROM player: NES, SNES, Game Boy, GBA and more | Open Source Games</title>
-	<meta name="description" content="Open a ROM file from your own device and play it in the browser. Nothing is uploaded.">
+	<meta name="description" content="Play free homebrew games for Game Boy, NES and more, or open a ROM file from your own device. Nothing is uploaded.">
 	<link rel="canonical" href="https://www.gras2027.com/roms.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Open Source Games">
 	<meta property="og:title" content="ROM player: NES, SNES, Game Boy, GBA and more | Open Source Games">
-	<meta property="og:description" content="Open a ROM file from your own device and play it in the browser. Nothing is uploaded.">
+	<meta property="og:description" content="Play free homebrew games for Game Boy, NES and more, or open a ROM file from your own device. Nothing is uploaded.">
 	<meta property="og:url" content="https://www.gras2027.com/roms.html">
 	<meta property="og:image" content="https://www.gras2027.com/assets/img/share.jpg">
 	<meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Outfit:wght@400..900&display=swap">
 	<script>document.documentElement.className='js';setTimeout(function(){if(!window.Site)document.documentElement.className=''},4000);</script>
-	<link rel="stylesheet" href="/assets/css/site.css?v=84da9640">
+	<link rel="stylesheet" href="/assets/css/site.css?v=13c13f23">
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-9E0X4X42X8"></script>
 	<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9E0X4X42X8');</script>
 	<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","lo95ny1cwz");</script>
@@ -96,7 +96,7 @@
 <main class="roms">
 	<section class="hero">
 		<h1 class="display">ROM<span>.player</span></h1>
-		<p class="hero-tag">Open a game file you own and play it right here.</p>
+		<p class="hero-tag">Play a free homebrew game, or open a game file you own.</p>
 		<div class="rom-drop box" id="rom-drop">
 			<input class="sr-only" type="file" id="rom-file" accept=".7z,.a26,.a78,.bin,.bsx,.col,.cv,.dmg,.fds,.fig,.gb,.gba,.gbc,.gen,.gg,.lnx,.md,.n64,.nds,.nes,.ngc,.ngp,.pce,.sfc,.smc,.smd,.sms,.swc,.unf,.unif,.v64,.vb,.vboy,.ws,.wsc,.z64,.zip">
 			<label class="pill" for="rom-file"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor" stroke="none"/></svg> Choose a ROM file</label>
@@ -140,6 +140,34 @@
 		</div>
 	</section>
 
+	<section class="rom-shelf" id="free-games">
+		<div class="section-head">
+			<h2>Free games, ready to play</h2>
+			<p>18 homebrew games made for old consoles by their own authors, shared under open licenses. Pick one and it starts.</p>
+		</div>
+		<div class="rom-grid">
+			<button class="card rom-card" type="button" data-rom="tobu-tobu-girl-deluxe" title="An arcade platformer where you bounce off enemies to climb as high and as fast as you can to rescue your cat. This is the Game Boy Color remaster of Tobu Tobu Girl."><img src="/assets/roms/tobu-tobu-girl-deluxe.png" alt="" loading="lazy" decoding="async"><span class="card-title">Tobu Tobu Girl Deluxe</span><span class="rom-sys">Game Boy</span></button>
+			<button class="card rom-card" type="button" data-rom="ucity" title="A city-building game for Game Boy Color. Zone land, lay roads and power lines, set taxes and grow a village into a metropolis while keeping the budget out of the red."><img src="/assets/roms/ucity.png" alt="" loading="lazy" decoding="async"><span class="card-title">uCity</span><span class="rom-sys">Game Boy</span></button>
+			<button class="card rom-card" type="button" data-rom="annalog" title="A Metroidvania with programming puzzles. Anna explores the ruins under her village and reprograms the old machines she finds, such as lifts, cranes and cannons, to get past obstacles and bosses."><img src="/assets/roms/annalog.png" alt="" loading="lazy" decoding="async"><span class="card-title">Annalog</span><span class="rom-sys">NES</span></button>
+			<button class="card rom-card" type="button" data-rom="libbet-and-the-magic-floor" title="A puzzle game where Libbet the boulder girl rolls and jumps across a floor of shaded tiles. Leave tracks on at least 90 percent of the possible moves, then reach the exit."><img src="/assets/roms/libbet-and-the-magic-floor.png" alt="" loading="lazy" decoding="async"><span class="card-title">Libbet and the Magic Floor</span><span class="rom-sys">Game Boy</span></button>
+			<button class="card rom-card" type="button" data-rom="miniplanets" title="A platformer played on the surface of tiny 3D planets. Run around each little world, collect what you need and reach the goal to rescue Qisha&#x27;s children. This is the REMIX version with upgraded graphics and music."><img src="/assets/roms/miniplanets.png" alt="" loading="lazy" decoding="async"><span class="card-title">Miniplanets</span><span class="rom-sys">Sega Genesis</span></button>
+			<button class="card rom-card" type="button" data-rom="thwaite" title="Missiles are falling on a small town. Aim your crosshair and launch fireworks from two silos to blow them up before they hit the houses."><img src="/assets/roms/thwaite.png" alt="" loading="lazy" decoding="async"><span class="card-title">Thwaite</span><span class="rom-sys">NES</span></button>
+			<button class="card rom-card" type="button" data-rom="rebound" title="A bouncing ball platformer for Game Boy Color. Steer a ball that never stops bouncing through levels full of spikes, gaps and coins."><img src="/assets/roms/rebound.png" alt="" loading="lazy" decoding="async"><span class="card-title">Rebound</span><span class="rom-sys">Game Boy</span></button>
+			<button class="card rom-card" type="button" data-rom="big2small" title="A puzzle game about an elephant, a goat and a mouse. Each animal moves differently, and you must get all three to their goals in every farm puzzle."><img src="/assets/roms/big2small.png" alt="" loading="lazy" decoding="async"><span class="card-title">Big2Small</span><span class="rom-sys">Game Boy</span></button>
+			<button class="card rom-card" type="button" data-rom="sushi-nights" title="Play as a sheep delivering sushi across Neo Sushi City. Swing between buildings with your grappling hook, find the sushi and bring it to hungry customers before time runs out."><img src="/assets/roms/sushi-nights.png" alt="" loading="lazy" decoding="async"><span class="card-title">Sushi Nights</span><span class="rom-sys">Game Boy</span></button>
+			<button class="card rom-card" type="button" data-rom="geometrix" title="A match-three puzzle game. Swap neighbouring shapes to line up three or more of the same kind, and chain combos in three modes: clear the screen, swap limit and time limit."><img src="/assets/roms/geometrix.png" alt="" loading="lazy" decoding="async"><span class="card-title">Geometrix</span><span class="rom-sys">Game Boy</span></button>
+			<button class="card rom-card" type="button" data-rom="concentration-room" title="A card-matching memory game. Flip two cards at a time to find pairs, alone, in a story mode against computer opponents, or against a second player."><img src="/assets/roms/concentration-room.png" alt="" loading="lazy" decoding="async"><span class="card-title">Concentration Room</span><span class="rom-sys">NES</span></button>
+			<button class="card rom-card" type="button" data-rom="2048-gb" title="The sliding number puzzle on Game Boy. Slide all the tiles in one direction, merge equal numbers and try to reach the 2048 tile."><img src="/assets/roms/2048-gb.png" alt="" loading="lazy" decoding="async"><span class="card-title">2048</span><span class="rom-sys">Game Boy</span></button>
+			<button class="card rom-card" type="button" data-rom="waternet" title="A pipe puzzle game. Rotate pipes or slide whole rows and columns until every pipe is connected to the water source, across three game modes and many levels."><img src="/assets/roms/waternet.png" alt="" loading="lazy" decoding="async"><span class="card-title">Waternet</span><span class="rom-sys">Master System</span></button>
+			<button class="card rom-card" type="button" data-rom="dragons-castle" title="A platformer starring Merlina, a young witch who enters a castle to get rid of the dragon that is terrorising her town. The ROM header marks this build as a prototype."><img src="/assets/roms/dragons-castle.png" alt="" loading="lazy" decoding="async"><span class="card-title">Dragon&#x27;s Castle</span><span class="rom-sys">Sega Genesis</span></button>
+			<button class="card rom-card" type="button" data-rom="attack-on-voxelburg" title="Fly over a 3D voxel landscape and find and destroy all the enemy defence pods before they shoot you down. Made for GBA Jam 2022."><img src="/assets/roms/attack-on-voxelburg.png" alt="" loading="lazy" decoding="async"><span class="card-title">Attack on Voxelburg</span><span class="rom-sys">Game Boy Advance</span></button>
+			<button class="card rom-card" type="button" data-rom="kleleatoms-md" title="A chain-reaction strategy game for up to four players or computer opponents. Take turns placing atoms; a full tile explodes into its neighbours and captures them. The last player with atoms wins."><img src="/assets/roms/kleleatoms-md.png" alt="" loading="lazy" decoding="async"><span class="card-title">KleleAtoms MD</span><span class="rom-sys">Sega Genesis</span></button>
+			<button class="card rom-card" type="button" data-rom="retail-clerk-89" title="A short story-driven adventure set in a shopping mall over the 1989 holiday season. Walk around the stores, talk to people and make choices that lead to one of three endings."><img src="/assets/roms/retail-clerk-89.png" alt="" loading="lazy" decoding="async"><span class="card-title">Retail Clerk &#x27;89</span><span class="rom-sys">Sega Genesis</span></button>
+			<button class="card rom-card" type="button" data-rom="falling" title="A simple arcade game about falling through the sky. Steer around the obstacles, grab coins and see how long you can last as day turns to night."><img src="/assets/roms/falling.png" alt="" loading="lazy" decoding="async"><span class="card-title">Falling</span><span class="rom-sys">NES</span></button>
+		</div>
+		<p class="small">Authors and licenses are on the <a href="/credits.html#homebrew">credits page</a>.</p>
+	</section>
+
 	<div class="watch-cols">
 		<div class="watch-main">
 			<section class="player box" id="rom-player" hidden>
@@ -152,6 +180,11 @@
 					</div>
 				</div>
 			</section>
+			<div class="rom-about box" id="rom-about" hidden>
+				<h2 class="h2" id="rom-about-title"></h2>
+				<p id="rom-about-text"></p>
+				<p class="small" id="rom-about-credit"></p>
+			</div>
 			<div class="box watch-empty">
 				<div class="player-frame-wrap stage">
 					<svg width="72" height="64" viewBox="0 0 72 64" aria-hidden="true"><path d="M6 4h60v44H52v12H20V48H6z" fill="#f3ebd3"/><rect x="16" y="12" width="40" height="22" fill="#151515"/></svg>
@@ -162,8 +195,8 @@
 		<div class="watch-side">
 			<div>
 				<h2 class="h2">How it works</h2>
-				<p>The file never leaves your device. It is opened by an emulator running inside this browser tab,
-					so nothing is uploaded and no games are stored on this site.</p>
+				<p>Games run in an emulator inside this browser tab. A file you open yourself never leaves your
+					device: nothing is uploaded.</p>
 			</div>
 			<div>
 				<h2 class="h2">Controls and saves</h2>
@@ -172,15 +205,14 @@
 			</div>
 			<div>
 				<h2 class="h2">Only play what you own</h2>
-				<p>Use ROM files made from games you own, or free homebrew games whose authors allow sharing.
-					This site does not provide ROMs.</p>
+				<p>The free games on this page are homebrew: written for old consoles by their own authors and shared under open licenses. For anything else, use ROM files made from games you own. This site hosts no commercial games.</p>
 			</div>
 			<p class="small">The emulator is <a href="https://emulatorjs.org/" target="_blank" rel="noopener">EmulatorJS</a>,
 				open source under GPL-3.0, loaded from its own servers when you open a file.</p>
 		</div>
 	</div>
 </main>
-<script>window.ROM_SYSTEMS=[{"label":"NES","core":"nes","ext":["nes","fds","unf","unif"]},{"label":"Super Nintendo","core":"snes","ext":["sfc","smc","fig","swc","bsx"]},{"label":"Game Boy / Color","core":"gb","ext":["gb","gbc","dmg"]},{"label":"Game Boy Advance","core":"gba","ext":["gba"]},{"label":"Nintendo 64","core":"n64","ext":["n64","z64","v64"]},{"label":"Nintendo DS","core":"nds","ext":["nds"]},{"label":"Sega Genesis / Mega Drive","core":"segaMD","ext":["md","gen","smd"]},{"label":"Sega Master System","core":"segaMS","ext":["sms"]},{"label":"Sega Game Gear","core":"segaGG","ext":["gg"]},{"label":"Atari 2600","core":"atari2600","ext":["a26"]},{"label":"Atari 7800","core":"atari7800","ext":["a78"]},{"label":"Atari Lynx","core":"lynx","ext":["lnx"]},{"label":"PC Engine / TurboGrafx-16","core":"pce","ext":["pce"]},{"label":"Neo Geo Pocket","core":"ngp","ext":["ngp","ngc"]},{"label":"WonderSwan","core":"ws","ext":["ws","wsc"]},{"label":"ColecoVision","core":"coleco","ext":["col","cv"]},{"label":"Virtual Boy","core":"vb","ext":["vb","vboy"]}];</script>
+<script>window.ROM_SYSTEMS=[{"label":"NES","core":"nes","ext":["nes","fds","unf","unif"]},{"label":"Super Nintendo","core":"snes","ext":["sfc","smc","fig","swc","bsx"]},{"label":"Game Boy / Color","core":"gb","ext":["gb","gbc","dmg"]},{"label":"Game Boy Advance","core":"gba","ext":["gba"]},{"label":"Nintendo 64","core":"n64","ext":["n64","z64","v64"]},{"label":"Nintendo DS","core":"nds","ext":["nds"]},{"label":"Sega Genesis / Mega Drive","core":"segaMD","ext":["md","gen","smd"]},{"label":"Sega Master System","core":"segaMS","ext":["sms"]},{"label":"Sega Game Gear","core":"segaGG","ext":["gg"]},{"label":"Atari 2600","core":"atari2600","ext":["a26"]},{"label":"Atari 7800","core":"atari7800","ext":["a78"]},{"label":"Atari Lynx","core":"lynx","ext":["lnx"]},{"label":"PC Engine / TurboGrafx-16","core":"pce","ext":["pce"]},{"label":"Neo Geo Pocket","core":"ngp","ext":["ngp","ngc"]},{"label":"WonderSwan","core":"ws","ext":["ws","wsc"]},{"label":"ColecoVision","core":"coleco","ext":["col","cv"]},{"label":"Virtual Boy","core":"vb","ext":["vb","vboy"]}];window.ROM_SHELF=[{"slug":"tobu-tobu-girl-deluxe","title":"Tobu Tobu Girl Deluxe","core":"gb","file":"/roms/gb/tobu-tobu-girl-deluxe.gb","author":"Tangram Games","license":"MIT (code), CC BY 4.0 (art, text, sound and music)","source":"https://github.com/SimonLarsen/tobutobugirl-dx","text":"An arcade platformer where you bounce off enemies to climb as high and as fast as you can to rescue your cat. This is the Game Boy Color remaster of Tobu Tobu Girl.","controls":"D-pad left and right to move, A to jump in mid-air, B to dash, Start to pause."},{"slug":"ucity","title":"uCity","core":"gb","file":"/roms/gb/ucity.gbc","author":"Antonio Niño Díaz (AntonioND)","license":"GPL-3.0-or-later (code), CC BY-SA 4.0 (graphics and music)","source":"https://github.com/AntonioND/ucity","text":"A city-building game for Game Boy Color. Zone land, lay roads and power lines, set taxes and grow a village into a metropolis while keeping the budget out of the red.","controls":"D-pad to move the cursor, A to build or inspect, hold B to scroll freely, Select for the build menu, Start for the pause menu."},{"slug":"annalog","title":"Annalog","core":"nes","file":"/roms/nes/annalog.nes","author":"Matthew Steele (mdsteele)","license":"GPL-3.0-or-later","source":"https://github.com/mdsteele/annalog","text":"A Metroidvania with programming puzzles. Anna explores the ruins under her village and reprograms the old machines she finds, such as lifts, cranes and cannons, to get past obstacles and bosses.","controls":"D-pad to move and look up or down, A to jump, B to use devices, open doors and talk, Start to pause and see the map, Select to show or hide the machine display."},{"slug":"libbet-and-the-magic-floor","title":"Libbet and the Magic Floor","core":"gb","file":"/roms/gb/libbet-and-the-magic-floor.gb","author":"Damian Yerrick","license":"zlib","source":"https://github.com/pinobatch/libbet","text":"A puzzle game where Libbet the boulder girl rolls and jumps across a floor of shaded tiles. Leave tracks on at least 90 percent of the possible moves, then reach the exit.","controls":"D-pad to roll, A plus D-pad to jump."},{"slug":"miniplanets","title":"Miniplanets","core":"segaMD","file":"/roms/segaMD/miniplanets.md","author":"Javier Degirolmo (Sik)","license":"zlib","source":"https://github.com/sikthehedgehog/miniplanets","text":"A platformer played on the surface of tiny 3D planets. Run around each little world, collect what you need and reach the goal to rescue Qisha's children. This is the REMIX version with upgraded graphics and music.","controls":"D-pad to walk around the planet, face buttons to jump, Start to pause."},{"slug":"thwaite","title":"Thwaite","core":"nes","file":"/roms/nes/thwaite.nes","author":"Damian Yerrick","license":"GPL-3.0-or-later","source":"https://github.com/pinobatch/thwaite-nes","text":"Missiles are falling on a small town. Aim your crosshair and launch fireworks from two silos to blow them up before they hit the houses.","controls":"D-pad to move the crosshair, B to fire from the left silo, A to fire from the right silo, Start to pause."},{"slug":"rebound","title":"Rebound","core":"gb","file":"/roms/gb/rebound.gbc","author":"DevEd","license":"MIT","source":"https://github.com/DevEd2/ReboundGB","text":"A bouncing ball platformer for Game Boy Color. Steer a ball that never stops bouncing through levels full of spikes, gaps and coins.","controls":"D-pad left and right to steer the bouncing ball. A and B are used for extra moves."},{"slug":"big2small","title":"Big2Small","core":"gb","file":"/roms/gb/big2small.gb","author":"Matthew Steele (mdsteele)","license":"GPL-3.0-or-later","source":"https://github.com/mdsteele/big2small","text":"A puzzle game about an elephant, a goat and a mouse. Each animal moves differently, and you must get all three to their goals in every farm puzzle.","controls":"D-pad to move the current animal, A and B to switch animals, Start to pause."},{"slug":"sushi-nights","title":"Sushi Nights","core":"gb","file":"/roms/gb/sushi-nights.gb","author":"Zalo, Kirblue, MaikelOrtega_ and sergiodeprado","license":"MIT","source":"https://github.com/Zal0/SushiNights","text":"Play as a sheep delivering sushi across Neo Sushi City. Swing between buildings with your grappling hook, find the sushi and bring it to hungry customers before time runs out.","controls":"A to jump, B to fire or release the grappling hook, left and right to move or swing, up and down to reel in and out."},{"slug":"geometrix","title":"Geometrix","core":"gb","file":"/roms/gb/geometrix.gbc","author":"Antonio Niño Díaz (AntonioND)","license":"GPL-3.0-or-later","source":"https://github.com/AntonioND/geometrix","text":"A match-three puzzle game. Swap neighbouring shapes to line up three or more of the same kind, and chain combos in three modes: clear the screen, swap limit and time limit.","controls":"D-pad to move the cursor, A to swap the two shapes in the cursor, B to rotate the cursor, Start to pause."},{"slug":"concentration-room","title":"Concentration Room","core":"nes","file":"/roms/nes/concentration-room.nes","author":"Damian Yerrick","license":"GPL-3.0-or-later","source":"https://github.com/pinobatch/croom-nes","text":"A card-matching memory game. Flip two cards at a time to find pairs, alone, in a story mode against computer opponents, or against a second player.","controls":"D-pad to move the cursor, A to flip a card."},{"slug":"2048-gb","title":"2048","core":"gb","file":"/roms/gb/2048-gb.gb","author":"Sanqui","license":"zlib","source":"https://github.com/Sanqui/2048-gb","text":"The sliding number puzzle on Game Boy. Slide all the tiles in one direction, merge equal numbers and try to reach the 2048 tile.","controls":"D-pad to slide the tiles."},{"slug":"waternet","title":"Waternet","core":"segaMS","file":"/roms/segaMS/waternet.sms","author":"Willems Davy (joyrider3774)","license":"MIT","source":"https://github.com/joyrider3774/waternet","text":"A pipe puzzle game. Rotate pipes or slide whole rows and columns until every pipe is connected to the water source, across three game modes and many levels.","controls":"D-pad to move the cursor, button 1 to confirm, rotate or slide, button 2 to go back."},{"slug":"dragons-castle","title":"Dragon's Castle","core":"segaMD","file":"/roms/segaMD/dragons-castle.md","author":"Javier Degirolmo (Sik)","license":"zlib","source":"https://github.com/sikthehedgehog/dragon","text":"A platformer starring Merlina, a young witch who enters a castle to get rid of the dragon that is terrorising her town. The ROM header marks this build as a prototype.","controls":"D-pad to move, A for magic, B to attack, C to jump, Start to pause."},{"slug":"attack-on-voxelburg","title":"Attack on Voxelburg","core":"gba","file":"/roms/gba/attack-on-voxelburg.gba","author":"John Tsiombikas (Mutant Stargoat)","license":"GPL-3.0-or-later","source":"https://github.com/MutantStargoat/voxelburg","text":"Fly over a 3D voxel landscape and find and destroy all the enemy defence pods before they shoot you down. Made for GBA Jam 2022.","controls":"D-pad to turn and look up or down, A to fly forward, B to shoot, L and R to strafe, Start to return to the menu."},{"slug":"kleleatoms-md","title":"KleleAtoms MD","core":"segaMD","file":"/roms/segaMD/kleleatoms-md.md","author":"Nightwolf-47","license":"MIT","source":"https://github.com/Nightwolf-47/KleleAtoms-MD","text":"A chain-reaction strategy game for up to four players or computer opponents. Take turns placing atoms; a full tile explodes into its neighbours and captures them. The last player with atoms wins.","controls":"D-pad to move the cursor, face buttons to place an atom."},{"slug":"retail-clerk-89","title":"Retail Clerk '89","core":"segaMD","file":"/roms/segaMD/retail-clerk-89.md","author":"Hugues Johnson","license":"MIT (code), CC BY-SA 4.0 (story and characters), third-party music CC BY-SA 3.0 and public domain","source":"https://github.com/huguesjohnson/RetailClerk89","text":"A short story-driven adventure set in a shopping mall over the 1989 holiday season. Walk around the stores, talk to people and make choices that lead to one of three endings.","controls":"D-pad to walk and pick menu options, face buttons to talk and confirm."},{"slug":"falling","title":"Falling","core":"nes","file":"/roms/nes/falling.nes","author":"xram64","license":"MIT","source":"https://github.com/xram64/falling-nes","text":"A simple arcade game about falling through the sky. Steer around the obstacles, grab coins and see how long you can last as day turns to night.","controls":"D-pad left and right to steer, Start to begin and pause."}];</script>
 
 <footer class="disclaimer">
 	<p>This site is a collection of open source games intended for fun, personal use only. It is not intended to be used within school in any way. Any use inside school is not intended and is solely the user&#x27;s responsibility.</p>
@@ -196,10 +228,10 @@
 
 </div>
 
-<script src="/assets/js/games-data.js?v=84da9640" defer></script>
-<script src="/assets/js/site.js?v=84da9640" defer></script>
-<script src="/assets/js/fx.js?v=84da9640" defer></script>
-<script src="/assets/js/roms.js?v=84da9640" defer></script>
+<script src="/assets/js/games-data.js?v=13c13f23" defer></script>
+<script src="/assets/js/site.js?v=13c13f23" defer></script>
+<script src="/assets/js/fx.js?v=13c13f23" defer></script>
+<script src="/assets/js/roms.js?v=13c13f23" defer></script>
 
 </body>
 

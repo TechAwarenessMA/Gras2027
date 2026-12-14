@@ -1,0 +1,10 @@
+Source: https://github.com/GrahamTheCoder/jump-n-bump
+Branch: gh-pages
+Folder: /
+Commit: 802756400b0f39de2728cb5a06aedbcecd8ab348
+License: GPL-2.0
+Local changes:
+- index.html: removed the Google Analytics (gtag) snippet.
+- Deleted the twelve fan-made extra levels under levels/ (caves, cocaine, green, jump2, kingofthehill, mario, sgeneral, spring, swamp, thomas, topsy, waterfall) and 'More levels.url': they carry no licence, and one reuses Mario graphics. Only the original level (levels/default) is kept.
+- jump-n-bump.js: removed those twelve entries from the availableLevels list so the level menu only offers 'Original'. Loading a .dat level from a local file still works.
+- Added LICENSE as a copy of from-original-authors/COPYING (GPL v2). The port's repo has no licence file of its own; it is a derivative of the GPL-licensed original.

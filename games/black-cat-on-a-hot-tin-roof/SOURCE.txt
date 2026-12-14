@@ -1,0 +1,7 @@
+Source: https://github.com/tricsi/blackcat
+Branch: (default)
+Folder: build
+Commit: 6c760c3b2b9546b6592023a0b6f10b15dc69547f
+License: MIT (LICENSE)
+Local changes:
+- Deleted dev.html (unminified development build; index.html is the game).

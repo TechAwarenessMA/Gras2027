@@ -1,0 +1,5 @@
+Source: https://github.com/MattiaFortunati/packabunchas
+Branch: (default)
+Folder: /
+Commit: fc4e6331fa4b8c17cc341094e9027bccd02f463f
+License: MIT (LICENSE)

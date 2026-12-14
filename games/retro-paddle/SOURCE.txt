@@ -1,0 +1,9 @@
+Source: https://github.com/jakesgordon/javascript-pong
+Branch: (default)
+Folder: /
+Commit: ca3240536e4f79ab7144388e56ed19de715b6662
+License: MIT (LICENSE)
+Local changes:
+- Deleted part1/ to part5/ (tutorial steps, not used by the game).
+- index.html: removed the sidebar list of links to the tutorial parts (/part1 ... /part5), which pointed at absolute paths that do not exist here.
+- index.html: visible name changed from "Pong" to "Retro Paddle" (page title, sidebar heading and one sentence of the description), because Pong is an Atari trademark; listed on the site as "Retro Paddle". Code and file names (pong.js, pong.css) are unchanged.

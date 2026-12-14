@@ -1,0 +1,10 @@
+Source: https://github.com/luxedo/spacewar-almost-from-scratch
+Branch: (default)
+Folder: /
+Commit: ed53f4d4193e8be60e9fd29bccd2c9c6d5548db1
+License: GPL-3.0 (LICENSE.md)
+Local changes:
+- Deleted report-assets/ (development-diary screenshots used only by the README) and assets/favicon.xcf (image editor source file). The game itself is unchanged.
+Asset notes:
+- Sound effects are from Freesound.org, as credited in README.md: 238283 by meroleroman7 (CC0), 268168 by Shaun105 (CC0), 344511 by jeremysykes (CC0), 334266 "short explosion 1" by ProjectsU012 (CC BY 4.0). Licences checked on the Freesound pages on 2026-12-13.
+- Text is drawn with the Hershey vector font (public domain data in hershey.js).

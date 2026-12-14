@@ -1,0 +1,8 @@
+Source: https://github.com/aeneasr/stargazer
+Branch: (default)
+Folder: app
+Commit: 33a966e72892765e53f0badfe94375caff86174a
+License: GPL-2.0 (LICENSE)
+Local changes:
+- index.html: removed the developer livereload script tag (//localhost:35729/livereload.js).
+- Deleted build/bower_components/jquery/jquery.min.map.

@@ -1,0 +1,5 @@
+Source: https://github.com/tricsi/triska
+Branch: (default)
+Folder: build
+Commit: 781b66ad985ed028014c09c1eb2f9f464d9d69cd
+License: MIT (LICENSE)

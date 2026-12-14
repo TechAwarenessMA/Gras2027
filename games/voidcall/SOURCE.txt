@@ -1,0 +1,9 @@
+Source: https://github.com/phoboslab/voidcall
+Branch: (default)
+Folder: /
+Commit: 4e0ded75f36c99a51d710420862d7b01c58e1230
+License: MIT (LICENSE.md)
+Local changes:
+- Deleted build tooling and source models not used at runtime: build.sh, combine_rmf.php, obj_to_rmf.php, shrinkit.js, package.json, .gitignore, assets/.
+- The game is served from index-debug.html (the unminified source build), because the repo does not commit the packed 13 kB build.
+- source/main.js: the game asks for fullscreen on the first click; added a .catch() to that request so a refusal (for example when the game runs inside a frame) no longer raises an unhandled 'TypeError: not granted'. Behaviour is otherwise unchanged.

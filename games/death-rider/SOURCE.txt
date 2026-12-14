@@ -1,0 +1,7 @@
+Source: https://github.com/tricsi/deathrider
+Branch: (default)
+Folder: build
+Commit: e9cadf80aebcbbc3dae40e8a3c57199034f3cdc4
+License: MIT (LICENSE)
+Notes:
+- No local changes. index.html keeps the author's Web Monetization payment-pointer meta tag (the game gives monetised visitors a golden skull). Nothing is requested from other hosts while playing.
